@@ -1,0 +1,236 @@
+{
+  "trustStrip": {
+    "label": "Join 28,500+ aspirants across partner educator collectives",
+    "institutes": [
+      { "id": "inst-samhita", "name": "Samhita Prep", "subtitle": "GS & Polity" },
+      { "id": "inst-aarohan", "name": "Aarohan Collective", "subtitle": "Mains & Ethics" },
+      { "id": "inst-bodhi", "name": "Bodhi Civil Labs", "subtitle": "Prelims & Economy" },
+      { "id": "inst-manthan", "name": "Manthan Vidyapeeth", "subtitle": "Geography & CSAT" }
+    ]
+  },
+  "benefits": [
+    {
+      "id": "ben-structured",
+      "title": "Structured to the UPSC syllabus",
+      "description": "Every batch maps cleanly to Prelims PYQ trends, Mains paper weights, and weekly active-recall checkpoints."
+    },
+    {
+      "id": "ben-educators",
+      "title": "Independent educator collectives",
+      "description": "Compare transparent schedules, sample lectures, and refund terms across India's specialist UPSC educators."
+    },
+    {
+      "id": "ben-mentorship",
+      "title": "Separate 1-on-1 mentorship",
+      "description": "Keep classroom lectures separate from personal accountability—book a mentor for daily targets and DAF reviews."
+    },
+    {
+      "id": "ben-doubts",
+      "title": "24-hour doubt resolution",
+      "description": "Submit concept questions or answer-sheet photos directly from your lecture player and track educator responses."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "quote": "Having class notes, DPPs, and weekly schedules in one calm layout kept my weekday mornings focused without hopping across five apps.",
+      "studentName": "Siddharth R.",
+      "cohort": "Demo Cohort 2026 — Bengaluru",
+      "program": "Yukti Prarambh Foundation 2027"
+    },
+    {
+      "id": "test-2",
+      "quote": "Separating 1-on-1 mentorship from crowded batches was exactly what I needed. My mentor reviewed my Prelims error log every Friday.",
+      "studentName": "Nandini V.",
+      "cohort": "Demo Cohort 2026 — Pune",
+      "program": "1-on-1 Prelims Strategy"
+    },
+    {
+      "id": "test-3",
+      "quote": "The CSAT Mastery Hindi medium cohort and bilingual notes helped me stabilize Paper II accuracy well above the qualifying mark.",
+      "studentName": "Pranav T.",
+      "cohort": "Demo Cohort 2026 — Jaipur",
+      "program": "Yukti CSAT Mastery"
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "post-1",
+      "slug": "building-a-sustainable-12-month-upsc-study-architecture",
+      "title": "Building a sustainable 12-month UPSC study architecture",
+      "excerpt": "How to balance static NCERT consolidation, daily newspaper synthesis, and timed revision blocks without burning out before Prelims.",
+      "date": "Dec 04, 2026",
+      "readTime": "6 min read",
+      "category": "Strategy",
+      "author": "Arjun Deshmukh (Demo Editorial)",
+      "coverImage": "/images/blog-1.webp",
+      "content": [
+        "Most UPSC study plans collapse in week six not because of a lack of effort, but because they schedule new reading every single day without reserving weekly consolidation slots.",
+        "A durable 12-month architecture divides every week on a 5:2 rhythm: five days of core syllabus progression paired with two dedicated days for active recall, PYQ mapping, and error-notebook updates.",
+        "In Prelims preparation, single-source mastery beats multi-book hoarding. Pick one standard text per pillar, annotate it cleanly, and test your retention through 50-question diagnostic blocks.",
+        "Demo Editorial Note: All schedules, metrics, and cohort examples on Yukti IAS are fictional demo material created to illustrate the marketplace workflow."
+      ]
+    },
+    {
+      "id": "post-2",
+      "slug": "how-directive-words-shape-high-scoring-gs-mains-answers",
+      "title": "How directive words shape clear GS Mains answers",
+      "excerpt": "A practical breakdown of Critically Examine, Elucidate, and Comment — with intro, body, and micro-diagram templates.",
+      "date": "Nov 22, 2026",
+      "readTime": "5 min read",
+      "category": "Mains Writing",
+      "author": "Kavita Nambiar (Demo Editorial)",
+      "coverImage": "/images/blog-2.webp",
+      "content": [
+        "In GS Mains Papers I–III, aspirant scripts often lose marks not from missing facts, but from answering a 'Critically Examine' question as if it asked 'Describe'.",
+        "Every directive word sets a proportion rule: 'Discuss' asks for balanced perspectives across stakeholders; 'Critically Analyse' demands both strengths and structural bottlenecks backed by committee citations or data.",
+        "Aim for 2-line contextual introductions (constitutional article, recent index, or definition), crisp numbered sub-headings, and one forward-looking institutional recommendation.",
+        "Demo Editorial Note: Sample rubrics and turnaround times shown in Yukti IAS reflect fictional demo workflows."
+      ]
+    },
+    {
+      "id": "post-3",
+      "slug": "when-to-choose-1-on-1-mentorship-over-another-foundation-batch",
+      "title": "When to choose 1-on-1 mentorship over another foundation batch",
+      "excerpt": "If you have already completed one reading of GS, re-watching 300 hours of lectures rarely helps — targeted accountability does.",
+      "date": "Nov 10, 2026",
+      "readTime": "4 min read",
+      "category": "Mentorship",
+      "author": "Vikramaditya Joshi (Demo Editorial)",
+      "coverImage": "/images/blog-3.webp",
+      "content": [
+        "First-time aspirants benefit tremendously from structured live batches that translate a vast syllabus into daily classes. However, second- and third-attempt learners often face a very different problem: execution drift and unreviewed mock errors.",
+        "That is why Yukti IAS separates Batches from 1-on-1 & small-group Mentorship. Mentorship focuses on weekly target calibration, personal DAF framing, and line-by-line review of your actual handwritten copies.",
+        "Before enrolling, audit your past three mock scores: if conceptual gaps dominate, pick a targeted batch; if inconsistency and pacing dominate, book a dedicated mentor pod.",
+        "Demo Editorial Note: All mentor listings, slots, and pricing plans on Yukti IAS are fictional demo data."
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "code": "YUKTI10",
+      "title": "10% off on any batch",
+      "type": "percent",
+      "value": 10,
+      "maxDiscount": 1500,
+      "minOrder": 999,
+      "description": "10% instant discount up to ₹1,500 on orders above ₹999."
+    },
+    {
+      "code": "FIRST500",
+      "title": "₹500 off first enrolment",
+      "type": "flat",
+      "value": 500,
+      "minOrder": 1499,
+      "description": "Flat ₹500 off on your first batch or mentorship order of ₹1,499 or more."
+    },
+    {
+      "code": "MAINS15",
+      "title": "15% off Mains & Optional",
+      "type": "percent",
+      "value": 15,
+      "maxDiscount": 1800,
+      "minOrder": 2000,
+      "stageFilter": ["Mains", "Optional"],
+      "description": "15% off up to ₹1,800 on Mains and Optional subject cohorts."
+    },
+    {
+      "code": "YUKTI2025",
+      "title": "Expired archive code",
+      "type": "flat",
+      "value": 1000,
+      "minOrder": 1000,
+      "expired": true,
+      "description": "Expired promotional code from 2025 cycle."
+    }
+  ],
+  "checkoutAddons": [
+    {
+      "id": "addon-printed-notes",
+      "title": "Printed notes courier pack",
+      "description": "Spiral-bound GS & current affairs booklets delivered in 5–7 business days.",
+      "price": 999
+    },
+    {
+      "id": "addon-test-upgrade",
+      "title": "Test series upgrade (+12 full mocks)",
+      "description": "Adds 12 full-length Prelims & Mains mock tests with detailed solution PDFs.",
+      "price": 799
+    },
+    {
+      "id": "addon-mentor-session",
+      "title": "1:1 mentor strategy session (45 min)",
+      "description": "One onboarding call with a subject mentor to customize your weekly timetable.",
+      "price": 599
+    }
+  ],
+  "homeFaqs": [
+    {
+      "q": "How is Yukti IAS different from single-coaching portals?",
+      "a": "Yukti IAS is a multi-educator marketplace. Instead of locking you into one institute, you can compare structured batches across independent UPSC educators and book 1-on-1 mentorship separately."
+    },
+    {
+      "q": "Are batches live, recorded, or both?",
+      "a": "Most cohorts run in Live + Recorded mode so you can attend scheduled sessions and revisit indexed recordings with downloadable PDFs anytime during your validity period."
+    },
+    {
+      "q": "Why is Mentorship a separate section from Batches?",
+      "a": "Batches teach the syllabus at scale; Mentorship provides personal study calibration, daily accountability, answer-copy feedback, and DAF guidance tailored to your attempt."
+    },
+    {
+      "q": "What is the refund policy on Yukti IAS?",
+      "a": "Each educator sets a clear refund window (typically 5 to 14 days depending on classes watched or material dispatched). The exact policy is displayed on every batch page before checkout."
+    },
+    {
+      "q": "Is the data and payment flow on this site live?",
+      "a": "This is an interactive frontend prototype with fictional demo educators, batches, coupons, and simulated UPI/Card/Netbanking checkout so you can test the full learner, educator, and admin workflows."
+    }
+  ],
+  "pricingPlans": [
+    {
+      "id": "plan-batch-pass",
+      "name": "Batch Learner",
+      "tagline": "Pay only for the individual subject or foundation cohorts you join.",
+      "monthlyPrice": 0,
+      "yearlyPrice": 999,
+      "features": [
+        "Individual batch pricing starting from ₹999",
+        "Full lecture recordings, class notes PDFs & DPPs",
+        "24-hour educator doubt board included per batch",
+        "Transparent educator-specific refund policy"
+      ],
+      "ctaLabel": "Explore batches",
+      "targetRoute": "/batches"
+    },
+    {
+      "id": "plan-test-pass",
+      "name": "Test Series & PYQ Pass",
+      "tagline": "All-access Prelims + Mains test simulators across partner institutes.",
+      "monthlyPrice": 799,
+      "yearlyPrice": 4999,
+      "features": [
+        "36 Prelims sectional & full-length mock simulators",
+        "12 Mains question sets with model answer briefs",
+        "Topic-wise accuracy and elimination analytics",
+        "Bilingual English & Hindi question papers"
+      ],
+      "ctaLabel": "Explore Prelims batches",
+      "targetRoute": "/batches?stage=Prelims"
+    },
+    {
+      "id": "plan-mentor-pod",
+      "name": "1-on-1 Mentorship",
+      "tagline": "Personal mentor pairing with weekly calls and answer evaluation.",
+      "monthlyPrice": 3799,
+      "yearlyPrice": 19999,
+      "features": [
+        "Weekly 1-on-1 video strategy & timetable check-ins",
+        "48-hour Mains answer copy evaluation turnaround",
+        "Custom daily target calibration & error-log review",
+        "Monthly, Quarterly, and Until-exam plans"
+      ],
+      "ctaLabel": "Browse mentors",
+      "targetRoute": "/mentorship"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+/* Yukti IAS Design Tokens: PayPal Marketing System (Full-Bleed Colour Surfaces + Archivo Black / Inter) */
+
+:root {
+  /* Core Surface & Brand Palette */
+  --color-ink: #000000;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f0f2f9;
+  --color-sky: #60cdff;
+  --color-royal: #002991;
+  --color-navy: #001c64;
+  --color-badge-yellow: #ffd140;
+
+  /* Text & Line Tokens */
+  --color-slate: #545d68;
+  --color-gray: #696969;
+  --color-border-gray: #929496;
+  --color-silver: #cccccc;
+
+  /* Typography Families */
+  --font-display: 'Archivo Black', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-input: 4px;
+  --radius-badge: 6px;
+  --radius-tile: 12px;
+  --radius-card: 16px;
+  --radius-nav-pill: 25px;
+  --radius-hero-btn: 32px;
+  --radius-feature: 40px;
+  --radius-capsule: 1000px;
+  --radius-full: 9999px;
+
+  /* Elevation (Single shadow tier only) */
+  --shadow-mockup: 0 24px 48px rgba(0, 0, 0, 0.08);
+
+  /* Layout */
+  --nav-height: 64px;
+  --container-max: 1140px;
+
+  /* Motion Tokens */
+  --duration-150: 150ms;
+  --duration-250: 250ms;
+  --duration-400: 400ms;
+  --duration-600: 600ms;
+  --duration-800: 800ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

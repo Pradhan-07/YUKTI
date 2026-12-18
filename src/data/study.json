@@ -1,0 +1,204 @@
+{
+  "lectures": [
+    {
+      "id": "lec-pol-1",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "subject": "Indian Polity",
+      "chapterTitle": "Constitutional Framework & Preamble",
+      "title": "Historical Background & Making of the Constitution",
+      "educator": "Arjun Deshmukh",
+      "duration": "1h 18m",
+      "durationMinutes": 78,
+      "dateLabel": "Today",
+      "timeLabel": "08:00 AM",
+      "isToday": true,
+      "hasNotesPdf": true,
+      "hasDpp": true,
+      "hasDppVideo": true,
+      "summaryPoints": [
+        "Regulating Act 1773 to Government of India Act 1935 structural evolution",
+        "Constituent Assembly composition, committees, and Objectives Resolution",
+        "Prelims PYQ traps on borrowed constitutional features"
+      ]
+    },
+    {
+      "id": "lec-pol-2",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "subject": "Indian Polity",
+      "chapterTitle": "Constitutional Framework & Preamble",
+      "title": "Preamble Keywords, Amendability & Basic Structure",
+      "educator": "Arjun Deshmukh",
+      "duration": "1h 24m",
+      "durationMinutes": 84,
+      "dateLabel": "Yesterday",
+      "hasNotesPdf": true,
+      "hasDpp": true,
+      "hasDppVideo": true,
+      "summaryPoints": [
+        "Sovereign, Socialist, Secular, Democratic, Republic — judicial interpretations",
+        "Berubari Union vs Kesavananda Bharati vs Minerva Mills sequence",
+        "42nd Amendment additions and Mains 15-marker structure"
+      ]
+    },
+    {
+      "id": "lec-eco-1",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "subject": "Indian Economy",
+      "chapterTitle": "Monetary Policy & Banking",
+      "title": "RBI Liquidity Tools, Repo Corridor & Inflation Targeting",
+      "educator": "Vikramaditya Joshi",
+      "duration": "1h 12m",
+      "durationMinutes": 72,
+      "dateLabel": "Today",
+      "timeLabel": "06:30 PM",
+      "isToday": true,
+      "hasNotesPdf": true,
+      "hasDpp": true,
+      "hasDppVideo": false,
+      "summaryPoints": [
+        "LAF corridor: SDF, Repo, MSF and transmission mechanisms",
+        "MPC statutory mandate and flexible inflation targeting band",
+        "CPI vs WPI weights and core inflation reading"
+      ]
+    },
+    {
+      "id": "lec-his-1",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "subject": "Modern History",
+      "chapterTitle": "1857 to 1915 Reform Movements",
+      "title": "Socio-Religious Reformers & Early Nationalist Associations",
+      "educator": "Meera Subramanian",
+      "duration": "1h 05m",
+      "durationMinutes": 65,
+      "dateLabel": "14 Dec",
+      "hasNotesPdf": true,
+      "hasDpp": true,
+      "hasDppVideo": true,
+      "summaryPoints": [
+        "Brahmo Samaj, Arya Samaj, Satyashodhak Samaj comparative timeline",
+        "Pre-Congress associations across Bengal, Bombay, and Madras",
+        "Map-linked centers of the 1857 uprising"
+      ]
+    },
+    {
+      "id": "lec-geo-1",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "subject": "Geography & Environment",
+      "chapterTitle": "Indian Monsoon & Drainage Systems",
+      "title": "Jet Streams, El Nino Modoki & Himalayan River Basins",
+      "educator": "Ananya Kulkarni",
+      "duration": "1h 15m",
+      "durationMinutes": 75,
+      "dateLabel": "12 Dec",
+      "hasNotesPdf": true,
+      "hasDpp": true,
+      "hasDppVideo": true,
+      "summaryPoints": [
+        "Subtropical westerly jet shift and Mascarene High pressure cell",
+        "Indus, Ganga, and Brahmaputra tributary ordering (north to south)",
+        "Ramsar wetlands along the Himalayan foothills"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "test-pol-01",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "title": "Prelims Diagnostic Test 01 — Constitutional Basics",
+      "subject": "Indian Polity",
+      "durationMinutes": 15,
+      "totalMarks": 10,
+      "questions": [
+        {
+          "id": "q1",
+          "subject": "Indian Polity",
+          "prompt": "Which of the following statements about the Preamble of the Indian Constitution is correct?",
+          "options": [
+            "It is directly enforceable by a court of law under Article 32.",
+            "It can be amended under Article 368 without altering the basic structure.",
+            "It was enacted prior to the rest of the Constitution.",
+            "The word 'Integrity' was present in the original 1950 text."
+          ],
+          "correctIndex": 1,
+          "explanation": "In Kesavananda Bharati (1973), the Supreme Court held that the Preamble is part of the Constitution and can be amended under Article 368 subject to the basic structure doctrine."
+        },
+        {
+          "id": "q2",
+          "subject": "Indian Polity",
+          "prompt": "Under the Government of India Act, 1935, residuary powers were vested in:",
+          "options": [
+            "The Federal Legislature",
+            "The Provincial Legislatures",
+            "The Governor-General of India",
+            "The British Crown directly"
+          ],
+          "correctIndex": 2,
+          "explanation": "The Government of India Act 1935 divided powers into three lists and vested residuary powers in the Governor-General."
+        },
+        {
+          "id": "q3",
+          "subject": "Indian Economy",
+          "prompt": "Which instrument serves as the floor of the RBI Liquidity Adjustment Facility (LAF) corridor?",
+          "options": [
+            "Marginal Standing Facility (MSF)",
+            "Standing Deposit Facility (SDF)",
+            "Bank Rate",
+            "Cash Reserve Ratio (CRR)"
+          ],
+          "correctIndex": 1,
+          "explanation": "Introduced in 2022, the Standing Deposit Facility (SDF) allows banks to park funds with RBI without collateral and acts as the floor of the LAF corridor."
+        },
+        {
+          "id": "q4",
+          "subject": "Modern History",
+          "prompt": "Who founded the Satyashodhak Samaj in 1873 to challenge caste-based exclusion?",
+          "options": [
+            "Mahadev Govind Ranade",
+            "Jyotirao Phule",
+            "Narayana Guru",
+            "Gopal Hari Deshmukh"
+          ],
+          "correctIndex": 1,
+          "explanation": "Jyotirao Phule founded the Satyashodhak Samaj in Pune in 1873."
+        },
+        {
+          "id": "q5",
+          "subject": "Geography",
+          "prompt": "Which pair of Himalayan rivers originates close to Lake Mansarovar / Rakshastal in Tibet?",
+          "options": [
+            "Jhelum and Ravi",
+            "Sutlej and Indus",
+            "Beas and Chenab",
+            "Kosi and Gandak"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both the Indus (Bokhar Chu glacier) and Sutlej (Rakshastal near Mansarovar) originate in the Tibetan plateau."
+        }
+      ]
+    }
+  ],
+  "doubts": [
+    {
+      "id": "dbt-101",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "batchTitle": "Yukti Prarambh Foundation 2027",
+      "subject": "Indian Polity",
+      "question": "In Article 13, why are constitutional amendments under Article 368 not treated as ordinary 'law' except when violating Basic Structure?",
+      "status": "Answered",
+      "createdAt": "2026-12-16T09:15:00Z",
+      "slaNote": "Answered in 4h",
+      "answeredBy": "Arjun Deshmukh",
+      "answer": "In Kesavananda Bharati (1973), the Court upheld the 24th Amendment separating constituent power (Art 368) from ordinary legislative power (Art 13(2)), while clarifying that constituent power cannot destroy the Constitution's basic structure."
+    },
+    {
+      "id": "dbt-102",
+      "batchId": "yukti-prarambh-foundation-2027",
+      "batchTitle": "Yukti Prarambh Foundation 2027",
+      "subject": "Indian Economy",
+      "question": "Does a hike in SDF immediately reduce M3 money supply, or only absorb overnight excess banking liquidity?",
+      "status": "Open",
+      "createdAt": "2026-12-18T06:30:00Z",
+      "slaNote": "Faculty response within 24h"
+    }
+  ]
+}

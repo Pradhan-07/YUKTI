@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ORD-YK-4821",
+    "createdAt": "2026-12-08T10:25:00Z",
+    "studentName": "Aarav Sharma (Demo)",
+    "studentPhone": "+91 98765 43210",
+    "items": [
+      {
+        "id": "batch-yukti-prarambh-foundation-2027",
+        "type": "batch",
+        "itemId": "yukti-prarambh-foundation-2027",
+        "title": "Yukti Prarambh Foundation 2027",
+        "subtitle": "Foundation • Hindi+English",
+        "thumbnail": "/images/batches/yukti-prarambh-foundation-2027-400.webp",
+        "price": 7999,
+        "mrp": 19999,
+        "educatorOrMentorName": "Arjun Deshmukh",
+        "validity": "Till Mains 2027",
+        "startDate": "12 Jan 2027",
+        "stage": "Foundation"
+      }
+    ],
+    "addonIds": [],
+    "addonsTotal": 0,
+    "mrpTotal": 19999,
+    "batchDiscount": 12000,
+    "couponCode": "YUKTI10",
+    "couponDiscount": 800,
+    "gstAmount": 1296,
+    "total": 8495,
+    "paymentMethod": "UPI",
+    "status": "Completed"
+  }
+]

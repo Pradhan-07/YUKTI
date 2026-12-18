@@ -1,0 +1,226 @@
+{
+  "currentAffairs": [
+    {
+      "id": "ca-1",
+      "date": "2026-12-18",
+      "title": "Finance Commission Grants & Urban Local Body Fiscal Transfers",
+      "tags": ["GS2", "Polity", "Fiscal Federalism"],
+      "relevance": "Prelims + Mains",
+      "summary": "Review of tied vs untied grants to municipal bodies, property tax digitization benchmarks, and Article 280 constitutional mandate.",
+      "quizQuestion": {
+        "id": "ca-q-1",
+        "subject": "Indian Polity",
+        "prompt": "Under Article 280 of the Constitution, who constitutes the Finance Commission every five years?",
+        "options": [
+          "The Union Finance Minister",
+          "The President of India",
+          "The Parliament by resolution",
+          "The NITI Aayog Governing Council"
+        ],
+        "correctIndex": 1,
+        "explanation": "Article 280(1) vests the power to constitute the Finance Commission in the President of India."
+      }
+    },
+    {
+      "id": "ca-2",
+      "date": "2026-12-18",
+      "title": "Critical Minerals Supply Chain & Offshore Exploration Rules",
+      "tags": ["GS3", "Economy", "Resources"],
+      "relevance": "Prelims + Mains",
+      "summary": "Strategic focus on lithium, cobalt, and rare earth processing partnerships to reduce import dependence in clean-energy manufacturing.",
+      "quizQuestion": {
+        "id": "ca-q-2",
+        "subject": "Geography",
+        "prompt": "Which of the following is classified under India's 30 notified critical minerals?",
+        "options": [
+          "Limestone",
+          "Lithium",
+          "Bauxite",
+          "Ordinary Quartz"
+        ],
+        "correctIndex": 1,
+        "explanation": "Lithium is among the 30 critical minerals identified for clean energy and semiconductor supply chains."
+      }
+    },
+    {
+      "id": "ca-3",
+      "date": "2026-12-17",
+      "title": "Wetland Conservation & Ramsar Site Management Plans",
+      "tags": ["GS3", "Environment", "Prelims"],
+      "relevance": "Prelims",
+      "summary": "Guidelines for ecological character monitoring, buffer zone demarcation, and community-led wetland stewardship.",
+      "quizQuestion": {
+        "id": "ca-q-3",
+        "subject": "Environment",
+        "prompt": "The Montreux Record under the Ramsar Convention maintains a register of:",
+        "options": [
+          "Newly discovered coral reef species",
+          "Ramsar sites facing adverse ecological character changes",
+          "Biosphere reserves managed solely by UNESCO",
+          "Glacial lakes above 4,500 meters"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Montreux Record lists Ramsar wetlands where changes in ecological character have occurred, are occurring, or are likely due to human interference."
+      }
+    }
+  ],
+  "answerPrompts": [
+    {
+      "id": "aw-1",
+      "questionTitle": "Discuss how the 74th Constitutional Amendment can move from structural decentralization to genuine fiscal autonomy for Indian cities. (150 words)",
+      "paper": "GS Paper II — Polity & Governance",
+      "wordLimit": 150,
+      "modelAnswer": "Intro: While the 74th CAA (1992) conferred constitutional status on Urban Local Bodies (ULBs), municipal own-source revenues remain under 1% of GDP. Body: (1) Devolution of 3Fs—Functions, Funds, Functionaries—via active State Finance Commissions; (2) Property tax GIS mapping and user-charge rationalization; (3) Municipal bond readiness for tier-1/2 cities. Conclusion: Empowered Mayors-in-Council paired with predictable SFC transfers are essential for urban service delivery."
+    },
+    {
+      "id": "aw-2",
+      "questionTitle": "Examine the role of digital public infrastructure in expanding formal credit access to MSMEs without compromising asset quality. (250 words)",
+      "paper": "GS Paper III — Indian Economy",
+      "wordLimit": 250,
+      "modelAnswer": "Intro: Account Aggregator (AA) and OCEN frameworks convert cash-flow data into verifiable collateral for MSMEs. Body: (1) GSTN invoice-based underwriting replaces legacy balance-sheet delays; (2) Consent-driven data sharing lowers transaction costs; (3) Risks: algorithmic bias, data privacy, and over-leveraging require RBI supervisory guardrails. Conclusion: Blending DPI cash-flow lending with credit guarantee backstops balances inclusion and banking stability."
+    }
+  ],
+  "educatorApplications": [
+    {
+      "id": "app-edu-1",
+      "instituteName": "Pragyan Civil Academy",
+      "applicantName": "Dr. Siddharth Rao",
+      "email": "siddharth@pragyan.example",
+      "phone": "+91 98110 22334",
+      "subjects": ["Science & Technology", "Internal Security"],
+      "kycDocName": "pragyan-pan-registration.pdf",
+      "bankLast4": "4821",
+      "status": "pending",
+      "submittedAt": "2026-12-16T11:20:00Z"
+    },
+    {
+      "id": "app-edu-2",
+      "instituteName": "Samhita Prep",
+      "applicantName": "Arjun Deshmukh",
+      "email": "arjun@samhita.example",
+      "phone": "+91 98200 11223",
+      "subjects": ["Indian Polity", "Governance", "Public Administration"],
+      "kycDocName": "samhita-kyc-verified.pdf",
+      "bankLast4": "9014",
+      "status": "approved",
+      "submittedAt": "2026-11-02T09:00:00Z"
+    }
+  ],
+  "contentLibrary": [
+    {
+      "id": "lib-1",
+      "title": "Polity Lecture 01 — Making of the Constitution.mp4",
+      "folder": "GS-II Polity",
+      "kind": "Video",
+      "sizeLabel": "640 MB • 1080p",
+      "status": "Ready",
+      "version": "v1.2",
+      "uploadedAt": "14 Dec 2026"
+    },
+    {
+      "id": "lib-2",
+      "title": "Preamble & Basic Structure Annotated Slides.pdf",
+      "folder": "GS-II Polity",
+      "kind": "PDF Notes",
+      "sizeLabel": "4.8 MB",
+      "status": "Ready",
+      "version": "v2.0",
+      "uploadedAt": "15 Dec 2026"
+    },
+    {
+      "id": "lib-3",
+      "title": "RBI Monetary Policy Corridor DPP-04.pdf",
+      "folder": "GS-III Economy",
+      "kind": "DPP Sheet",
+      "sizeLabel": "1.9 MB",
+      "status": "Ready",
+      "version": "v1.0",
+      "uploadedAt": "16 Dec 2026"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "PAY-2026-11",
+      "educatorName": "Arjun Deshmukh",
+      "institute": "Samhita Prep",
+      "period": "Nov 2026",
+      "grossAmount": 420000,
+      "commissionAmount": 63000,
+      "netAmount": 357000,
+      "status": "Processed",
+      "utr": "UTR998120441"
+    },
+    {
+      "id": "PAY-2026-12A",
+      "educatorName": "Kavita Nambiar",
+      "institute": "Aarohan Collective",
+      "period": "Dec 2026 (Cycle 1)",
+      "grossAmount": 285000,
+      "commissionAmount": 42750,
+      "netAmount": 242250,
+      "status": "Pending"
+    },
+    {
+      "id": "PAY-2026-12B",
+      "educatorName": "Vikramaditya Joshi",
+      "institute": "Bodhi Civil Labs",
+      "period": "Dec 2026 (Cycle 1)",
+      "grossAmount": 310000,
+      "commissionAmount": 46500,
+      "netAmount": 263500,
+      "status": "Pending"
+    }
+  ],
+  "supportTickets": [
+    {
+      "id": "TKT-301",
+      "userName": "Aarav Sharma (Demo)",
+      "role": "student",
+      "subject": "Printed notes courier tracking number",
+      "category": "Batch Access",
+      "message": "Where can I check dispatch tracking for optional printed GS notes?",
+      "status": "Open",
+      "createdAt": "2026-12-17T10:00:00Z"
+    },
+    {
+      "id": "TKT-302",
+      "userName": "Meera Subramanian",
+      "role": "educator",
+      "subject": "Enable bilingual caption tracks on History maps batch",
+      "category": "Technical",
+      "message": "Please verify Hindi caption sync for Lecture 4.",
+      "status": "Resolved",
+      "createdAt": "2026-12-14T15:30:00Z",
+      "reply": "Caption track verified and live across all 28 lectures."
+    }
+  ],
+  "studentsDirectory": [
+    {
+      "id": "stu-1",
+      "name": "Aarav Sharma (Demo)",
+      "phone": "+91 98765 43210",
+      "attemptYear": "2027",
+      "batchesCount": 1,
+      "avgScorePercent": 78,
+      "status": "Active"
+    },
+    {
+      "id": "stu-2",
+      "name": "Nandini V. (Demo)",
+      "phone": "+91 98221 44510",
+      "attemptYear": "2027",
+      "batchesCount": 2,
+      "avgScorePercent": 84,
+      "status": "Active"
+    },
+    {
+      "id": "stu-3",
+      "name": "Pranav T. (Demo)",
+      "phone": "+91 97654 11890",
+      "attemptYear": "2026",
+      "batchesCount": 1,
+      "avgScorePercent": 72,
+      "status": "Active"
+    }
+  ]
+}

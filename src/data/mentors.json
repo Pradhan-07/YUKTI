@@ -1,0 +1,305 @@
+[
+  {
+    "id": "men-arjun",
+    "slug": "arjun-deshmukh",
+    "name": "Arjun Deshmukh",
+    "role": "Polity & Governance Mentor",
+    "programTypes": [
+      "Prelims Strategy",
+      "Mains Answer-Writing",
+      "1-on-1 Daily Accountability"
+    ],
+    "languages": [
+      "English",
+      "Hindi+English"
+    ],
+    "optionalSubject": "PSIR",
+    "portrait": "/images/educators/arjun-deshmukh.webp",
+    "rating": 4.9,
+    "menteesCount": 310,
+    "experienceSummary": "9 yrs mentoring (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Helps working professionals and full-time aspirants build crisp Laxmikanth-to-current-affairs revision loops and GS-II constitutional structure.",
+    "achievements": [
+      "Guided 300+ demo cohorts across GS-II and Prelims Polity",
+      "Created the 4-Quadrant Directive Word Answer Matrix",
+      "Former constitutional policy researcher (fictional demo background)"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 4500,
+      "Quarterly": 11999,
+      "Until-exam": 24999
+    },
+    "availableSlots": [
+      {
+        "id": "slot-arjun-1",
+        "dateLabel": "Fri, 19 Dec",
+        "timeLabel": "06:30 PM IST"
+      },
+      {
+        "id": "slot-arjun-2",
+        "dateLabel": "Sun, 21 Dec",
+        "timeLabel": "11:00 AM IST"
+      },
+      {
+        "id": "slot-arjun-3",
+        "dateLabel": "Tue, 23 Dec",
+        "timeLabel": "08:00 PM IST"
+      },
+      {
+        "id": "slot-arjun-4",
+        "dateLabel": "Thu, 25 Dec",
+        "timeLabel": "07:00 PM IST"
+      }
+    ],
+    "surface": "sky"
+  },
+  {
+    "id": "men-kavita",
+    "slug": "kavita-nambiar",
+    "name": "Kavita Nambiar",
+    "role": "Answer Writing & Ethics Coach",
+    "programTypes": [
+      "Mains Answer-Writing",
+      "Optional Subject",
+      "Interview / DAF Guidance"
+    ],
+    "languages": [
+      "English"
+    ],
+    "optionalSubject": "Sociology",
+    "portrait": "/images/educators/kavita-nambiar.webp",
+    "rating": 4.9,
+    "menteesCount": 275,
+    "experienceSummary": "10 yrs coaching (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Specializes in daily timed answer evaluation, GS-IV Ethics case studies, philosophical essays, and Sociology Paper I/II integration.",
+    "achievements": [
+      "Evaluated 12,000+ practice Mains scripts in demo cohorts",
+      "Authored the Stakeholder Matrix template for Ethics Paper IV",
+      "Conducted 180+ DAF personality mock panels (fictional demo)"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 4999,
+      "Quarterly": 13499,
+      "Until-exam": 26999
+    },
+    "availableSlots": [
+      {
+        "id": "slot-kavita-1",
+        "dateLabel": "Sat, 20 Dec",
+        "timeLabel": "05:30 PM IST"
+      },
+      {
+        "id": "slot-kavita-2",
+        "dateLabel": "Mon, 22 Dec",
+        "timeLabel": "07:30 PM IST"
+      },
+      {
+        "id": "slot-kavita-3",
+        "dateLabel": "Wed, 24 Dec",
+        "timeLabel": "10:30 AM IST"
+      }
+    ],
+    "surface": "royal"
+  },
+  {
+    "id": "men-vikram",
+    "slug": "vikramaditya-joshi",
+    "name": "Vikramaditya Joshi",
+    "role": "Economy & GS-III Strategist",
+    "programTypes": [
+      "Prelims Strategy",
+      "Mains Answer-Writing",
+      "Interview / DAF Guidance"
+    ],
+    "languages": [
+      "English",
+      "Hindi+English"
+    ],
+    "optionalSubject": "Economics",
+    "portrait": "/images/educators/vikramaditya-joshi.webp",
+    "rating": 4.9,
+    "menteesCount": 240,
+    "experienceSummary": "11 yrs advisory (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Designs error-reduction blueprints for Prelims Economy, Union Budget synthesis, and data-backed GS-III Mains answers.",
+    "achievements": [
+      "Built the 15-year PYQ elimination diagnostic sheet",
+      "Mentored economics & finance graduates in DAF articulation",
+      "Weekly macro-economic tracker curator (fictional demo)"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 4800,
+      "Quarterly": 12999,
+      "Until-exam": 25999
+    },
+    "availableSlots": [
+      {
+        "id": "slot-vikram-1",
+        "dateLabel": "Fri, 19 Dec",
+        "timeLabel": "07:00 PM IST"
+      },
+      {
+        "id": "slot-vikram-2",
+        "dateLabel": "Sun, 21 Dec",
+        "timeLabel": "04:00 PM IST"
+      },
+      {
+        "id": "slot-vikram-3",
+        "dateLabel": "Tue, 23 Dec",
+        "timeLabel": "06:00 PM IST"
+      }
+    ],
+    "surface": "soft-cloud"
+  },
+  {
+    "id": "men-meera",
+    "slug": "meera-subramanian",
+    "name": "Meera Subramanian",
+    "role": "History & PSIR Optional Mentor",
+    "programTypes": [
+      "Optional Subject",
+      "Mains Answer-Writing",
+      "1-on-1 Daily Accountability"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "optionalSubject": "PSIR",
+    "portrait": "/images/educators/meera-subramanian.webp",
+    "rating": 4.8,
+    "menteesCount": 265,
+    "experienceSummary": "8 yrs mentoring (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Pairs bilingual GS History revision with deep PSIR scholar linkages and daily accountability check-ins.",
+    "achievements": [
+      "Designed chronological memory timelines for Modern India",
+      "Specializes in bilingual Hindi and English conceptual clarity",
+      "Leads small-group 6-aspirant PSIR pods (fictional demo)"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 4200,
+      "Quarterly": 11499,
+      "Until-exam": 23499
+    },
+    "availableSlots": [
+      {
+        "id": "slot-meera-1",
+        "dateLabel": "Sat, 20 Dec",
+        "timeLabel": "06:30 PM IST"
+      },
+      {
+        "id": "slot-meera-2",
+        "dateLabel": "Mon, 22 Dec",
+        "timeLabel": "05:00 PM IST"
+      },
+      {
+        "id": "slot-meera-3",
+        "dateLabel": "Wed, 24 Dec",
+        "timeLabel": "03:00 PM IST"
+      }
+    ],
+    "surface": "black"
+  },
+  {
+    "id": "men-ananya",
+    "slug": "ananya-kulkarni",
+    "name": "Ananya Kulkarni",
+    "role": "Prelims Elimination & Geography Mentor",
+    "programTypes": [
+      "Prelims Strategy",
+      "1-on-1 Daily Accountability"
+    ],
+    "languages": [
+      "English",
+      "Hindi+English"
+    ],
+    "optionalSubject": "Geography",
+    "portrait": "/images/educators/ananya-kulkarni.webp",
+    "rating": 4.8,
+    "menteesCount": 195,
+    "experienceSummary": "7 yrs mentoring (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Focuses on clearing the Prelims threshold through weekly error logs, map accuracy, and daily target accountability.",
+    "achievements": [
+      "Created the 3-tier Prelims Mock Error Log system",
+      "Curates 50-place weekly atlas drills",
+      "Specializes in Geography Optional map-point feedback"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 3999,
+      "Quarterly": 10999,
+      "Until-exam": 21999
+    },
+    "availableSlots": [
+      {
+        "id": "slot-ananya-1",
+        "dateLabel": "Fri, 19 Dec",
+        "timeLabel": "05:00 PM IST"
+      },
+      {
+        "id": "slot-ananya-2",
+        "dateLabel": "Sun, 21 Dec",
+        "timeLabel": "12:00 PM IST"
+      },
+      {
+        "id": "slot-ananya-3",
+        "dateLabel": "Tue, 23 Dec",
+        "timeLabel": "07:30 PM IST"
+      }
+    ],
+    "surface": "sky"
+  },
+  {
+    "id": "men-rohan",
+    "slug": "rohan-chatterjee",
+    "name": "Rohan Chatterjee",
+    "role": "CSAT & Working-Aspirant Coach",
+    "programTypes": [
+      "Prelims Strategy",
+      "1-on-1 Daily Accountability",
+      "Interview / DAF Guidance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "optionalSubject": "Public Administration",
+    "portrait": "/images/educators/rohan-chatterjee.webp",
+    "rating": 4.7,
+    "menteesCount": 220,
+    "experienceSummary": "6 yrs coaching (Demo Profile)",
+    "bio": "Fictional demo mentor profile. Helps working professionals optimize 4-hour weekday study windows and eliminate CSAT Paper-II anxiety.",
+    "achievements": [
+      "Built 4-hour-per-day working aspirant study blueprints",
+      "Trained 1,500+ learners in CSAT comprehension pacing",
+      "Runs Sunday evening accountability check-in pods"
+    ],
+    "status": "approved",
+    "pricing": {
+      "Monthly": 3799,
+      "Quarterly": 9999,
+      "Until-exam": 19999
+    },
+    "availableSlots": [
+      {
+        "id": "slot-rohan-1",
+        "dateLabel": "Sat, 20 Dec",
+        "timeLabel": "08:30 PM IST"
+      },
+      {
+        "id": "slot-rohan-2",
+        "dateLabel": "Mon, 22 Dec",
+        "timeLabel": "08:00 PM IST"
+      },
+      {
+        "id": "slot-rohan-3",
+        "dateLabel": "Thu, 25 Dec",
+        "timeLabel": "09:00 AM IST"
+      }
+    ],
+    "surface": "royal"
+  }
+]

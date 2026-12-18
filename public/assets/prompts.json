@@ -1,0 +1,133 @@
+{
+  "styleNotes": "Close-cropped editorial still life / hands-and-objects photography (no faces for batches), masked at 16px radius on cards and ~40px on hero tiles; no text, no letters, no logos, no emblems, no real people. Portraits: colour studio photography on assigned surface backdrop.",
+  "batches": [
+    {
+      "slug": "yukti-prarambh-foundation-2027",
+      "title": "Yukti Prarambh Foundation 2027",
+      "surface": "sky",
+      "image": "/images/batches/yukti-prarambh-foundation-2027.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Prarambh Foundation 2027, sky blue #60cdff solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-prelims-sureshot-2027",
+      "title": "Yukti Prelims Sureshot 2027",
+      "surface": "royal",
+      "image": "/images/batches/yukti-prelims-sureshot-2027.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Prelims Sureshot 2027, royal blue #002991 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-mains-answer-writing-lab",
+      "title": "Yukti Mains Answer Writing Lab",
+      "surface": "black",
+      "image": "/images/batches/yukti-mains-answer-writing-lab.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Mains Answer Writing Lab, pure black #000000 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-csat-mastery",
+      "title": "Yukti CSAT Mastery",
+      "surface": "soft-cloud",
+      "image": "/images/batches/yukti-csat-mastery.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti CSAT Mastery, soft cloud #f0f2f9 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-polity-and-governance",
+      "title": "Yukti Polity and Governance",
+      "surface": "sky",
+      "image": "/images/batches/yukti-polity-and-governance.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Polity and Governance, sky blue #60cdff solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-modern-history-through-maps",
+      "title": "Yukti Modern History through Maps",
+      "surface": "royal",
+      "image": "/images/batches/yukti-modern-history-through-maps.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Modern History through Maps, royal blue #002991 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-economy-simplified",
+      "title": "Yukti Economy Simplified",
+      "surface": "black",
+      "image": "/images/batches/yukti-economy-simplified.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Economy Simplified, pure black #000000 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-geography-and-environment",
+      "title": "Yukti Geography and Environment",
+      "surface": "soft-cloud",
+      "image": "/images/batches/yukti-geography-and-environment.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Geography and Environment, soft cloud #f0f2f9 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-ethics-case-studies",
+      "title": "Yukti Ethics Case Studies",
+      "surface": "sky",
+      "image": "/images/batches/yukti-ethics-case-studies.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Ethics Case Studies, sky blue #60cdff solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-sociology-optional",
+      "title": "Yukti Sociology Optional",
+      "surface": "royal",
+      "image": "/images/batches/yukti-sociology-optional.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Sociology Optional, royal blue #002991 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-public-administration-optional",
+      "title": "Yukti Public Administration Optional",
+      "surface": "black",
+      "image": "/images/batches/yukti-public-administration-optional.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Public Administration Optional, pure black #000000 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    },
+    {
+      "slug": "yukti-daily-current-affairs",
+      "title": "Yukti Daily Current Affairs",
+      "surface": "soft-cloud",
+      "image": "/images/batches/yukti-daily-current-affairs.webp",
+      "prompt": "Close-cropped editorial still life photography for Yukti Daily Current Affairs, soft cloud #f0f2f9 solid backdrop, crisp directional studio lighting, no text, no letters, no logos, 4:3."
+    }
+  ],
+  "mentors": [
+    {
+      "slug": "arjun-deshmukh",
+      "name": "Arjun Deshmukh",
+      "surface": "sky",
+      "portrait": "/images/educators/arjun-deshmukh.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Arjun Deshmukh against a solid sky blue #60cdff backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    },
+    {
+      "slug": "kavita-nambiar",
+      "name": "Kavita Nambiar",
+      "surface": "royal",
+      "portrait": "/images/educators/kavita-nambiar.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Kavita Nambiar against a solid royal blue #002991 backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    },
+    {
+      "slug": "vikramaditya-joshi",
+      "name": "Vikramaditya Joshi",
+      "surface": "soft-cloud",
+      "portrait": "/images/educators/vikramaditya-joshi.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Vikramaditya Joshi against a solid soft cloud #f0f2f9 backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    },
+    {
+      "slug": "meera-subramanian",
+      "name": "Meera Subramanian",
+      "surface": "black",
+      "portrait": "/images/educators/meera-subramanian.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Meera Subramanian against a solid pure black #000000 backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    },
+    {
+      "slug": "ananya-kulkarni",
+      "name": "Ananya Kulkarni",
+      "surface": "sky",
+      "portrait": "/images/educators/ananya-kulkarni.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Ananya Kulkarni against a solid sky blue #60cdff backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    },
+    {
+      "slug": "rohan-chatterjee",
+      "name": "Rohan Chatterjee",
+      "surface": "royal",
+      "portrait": "/images/educators/rohan-chatterjee.webp",
+      "prompt": "Colour studio portrait photography of Indian UPSC mentor Rohan Chatterjee against a solid royal blue #002991 backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
+    }
+  ]
+}

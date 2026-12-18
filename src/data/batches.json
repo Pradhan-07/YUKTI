@@ -1,0 +1,2285 @@
+[
+  {
+    "id": "batch-prarambh-2027",
+    "slug": "yukti-prarambh-foundation-2027",
+    "title": "Yukti Prarambh Foundation 2027",
+    "subtitle": "Complete Prelims + Mains GS I–IV, CSAT bridge, and NCERT foundation in one structured cohort.",
+    "featured": true,
+    "stage": "Foundation",
+    "categoryTag": "Foundation",
+    "subject": "General Studies Complete",
+    "language": "Hindi+English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 12 Jan",
+    "targetBadge": "UPSC 2027",
+    "startDate": "12 Jan 2027",
+    "validity": "Till Mains 2027",
+    "duration": "320h Live + VOD",
+    "price": 7999,
+    "mrp": 19999,
+    "discountPercent": 60,
+    "rating": 4.9,
+    "reviewsCount": 642,
+    "enrolledCount": 5420,
+    "educatorId": "edu-arjun",
+    "educatorIds": [
+      "edu-arjun",
+      "edu-vikram",
+      "edu-meera",
+      "edu-ananya"
+    ],
+    "instituteName": "Samhita Prep",
+    "image": "/images/batches/yukti-prarambh-foundation-2027.webp",
+    "thumbnail400": "/images/batches/yukti-prarambh-foundation-2027-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund if fewer than 3 live or recorded classes are watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": true
+    },
+    "highlights": [
+      "Live classes Mon–Sat with indexed VOD archive within 2 hours",
+      "Daily 15-question Prelims DPP with step-by-step solutions",
+      "Weekly Mains answer evaluation with rubric annotations",
+      "Includes Prelims + Mains Test Series access"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon, 12 Jan",
+          "time": "08:00 AM – 10:00 AM",
+          "subject": "Indian Polity",
+          "topic": "Historical Background & Making of Constitution",
+          "educator": "Arjun Deshmukh"
+        },
+        {
+          "date": "Tue, 13 Jan",
+          "time": "08:00 AM – 10:00 AM",
+          "subject": "Indian Polity",
+          "topic": "Preamble Keywords & Basic Structure",
+          "educator": "Arjun Deshmukh"
+        },
+        {
+          "date": "Thu, 15 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Indian Economy",
+          "topic": "RBI Liquidity Tools & Inflation Targeting",
+          "educator": "Vikramaditya Joshi"
+        },
+        {
+          "date": "Sat, 17 Jan",
+          "time": "10:00 AM – 12:00 PM",
+          "subject": "Geography",
+          "topic": "Monsoon Mechanism & Himalayan Drainage",
+          "educator": "Ananya Kulkarni"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon, 19 Jan",
+          "time": "08:00 AM – 10:00 AM",
+          "subject": "Indian Polity",
+          "topic": "Fundamental Rights (Articles 12–35)",
+          "educator": "Arjun Deshmukh"
+        },
+        {
+          "date": "Wed, 21 Jan",
+          "time": "08:00 AM – 10:00 AM",
+          "subject": "Modern History",
+          "topic": "1857 to 1915 Reform Movements",
+          "educator": "Meera Subramanian"
+        },
+        {
+          "date": "Fri, 23 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Indian Economy",
+          "topic": "Union Budget & Fiscal Deficit Arithmetic",
+          "educator": "Vikramaditya Joshi"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-pol",
+        "subject": "Indian Polity & Governance (GS II)",
+        "totalHours": 82,
+        "chapters": [
+          {
+            "id": "ch-pol-1",
+            "title": "Constitutional Framework & Preamble",
+            "lecturesCount": 8,
+            "dppsCount": 8,
+            "notesCount": 8,
+            "testsCount": 2,
+            "topics": [
+              "Making of Constitution",
+              "Salient Features",
+              "Preamble & Basic Structure"
+            ]
+          },
+          {
+            "id": "ch-pol-2",
+            "title": "Rights, DPSP & Fundamental Duties",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 2,
+            "topics": [
+              "Articles 12–35",
+              "Directive Principles",
+              "Constitutional Amendments"
+            ]
+          },
+          {
+            "id": "ch-pol-3",
+            "title": "Parliament, Executive & Federalism",
+            "lecturesCount": 14,
+            "dppsCount": 14,
+            "notesCount": 14,
+            "testsCount": 3,
+            "topics": [
+              "Parliamentary Committees",
+              "Centre-State Relations",
+              "Supreme Court & Judicial Review"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-eco",
+        "subject": "Indian Economy & Development (GS III)",
+        "totalHours": 74,
+        "chapters": [
+          {
+            "id": "ch-eco-1",
+            "title": "Monetary Policy & Banking",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 2,
+            "topics": [
+              "RBI LAF Corridor",
+              "Inflation Indices",
+              "Banking Reforms & NPAs"
+            ]
+          },
+          {
+            "id": "ch-eco-2",
+            "title": "Fiscal Policy, Budget & External Sector",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 2,
+            "topics": [
+              "FRBM & Debt Path",
+              "BoP & Exchange Rate",
+              "WTO & Trade Agreements"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-his",
+        "subject": "Modern History & Culture (GS I)",
+        "totalHours": 68,
+        "chapters": [
+          {
+            "id": "ch-his-1",
+            "title": "1857 to 1947 Freedom Struggle",
+            "lecturesCount": 16,
+            "dppsCount": 16,
+            "notesCount": 16,
+            "testsCount": 3,
+            "topics": [
+              "Socio-Religious Reforms",
+              "Gandhian Mass Movements",
+              "Constitutional Negotiations"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-prarambh-1",
+        "title": "How to decode Constitutional Amendments for Prelims & GS-II",
+        "subject": "Indian Polity",
+        "educatorName": "Arjun Deshmukh",
+        "duration": "42m",
+        "durationMinutes": 42,
+        "summary": "Covers Article 368 procedures, basic structure milestones, and 6 PYQ patterns."
+      },
+      {
+        "id": "demo-prarambh-2",
+        "title": "Reading RBI Monetary Policy Statements without jargon",
+        "subject": "Indian Economy",
+        "educatorName": "Vikramaditya Joshi",
+        "duration": "35m",
+        "durationMinutes": 35,
+        "summary": "Walkthrough of SDF, Repo, CRR, and how Prelims frames multi-statement traps."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-1",
+        "title": "Orientation & NCERT Bridge Timetable Released",
+        "date": "16 Dec 2026",
+        "tag": "Batch update",
+        "body": "Download the first 4 weeks' NCERT reading list inside your Study dashboard once enrolled."
+      },
+      {
+        "id": "upd-2",
+        "title": "Prelims + Mains Test Calendar Live",
+        "date": "11 Dec 2026",
+        "tag": "Test schedule",
+        "body": "24 sectional Prelims tests and 16 Mains answer-writing tests scheduled through May 2027."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-1",
+        "studentName": "Anirudh K. (Demo)",
+        "cohort": "Prarambh 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "The Hindi+English bilingual slides made Laxmikanth and Economic Survey transitions seamless."
+      },
+      {
+        "id": "rev-2",
+        "studentName": "Shreya M. (Demo)",
+        "cohort": "Prarambh 2026",
+        "rating": 5,
+        "date": "Oct 2026",
+        "comment": "Daily DPPs take 20 minutes after class and actually catch subtle misconceptions early."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "First-time and second-attempt UPSC 2027 aspirants who want complete GS I–IV + Prelims + Mains coverage from NCERT basics up to exam level."
+      },
+      {
+        "q": "Are classes live or recorded?",
+        "a": "Classes run live Mon–Sat with full HD recorded backups indexed chapter-wise within 2 hours."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "All live classes, recordings, DPPs, and tests run inside the Yukti IAS Study Area (/study) on desktop and mobile web."
+      },
+      {
+        "q": "Where do I get class notes?",
+        "a": "Each lecture row includes a downloadable annotated Class Notes PDF and a printable DPP solution sheet."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Use the Ask Doubt panel inside the video player or visit Study > Doubts. Subject faculty respond within 24 hours."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Samhita Prep offers a 7-day 100% refund if fewer than 3 live or recorded classes have been watched."
+      },
+      {
+        "q": "Who do I contact for batch support?",
+        "a": "Reach our academic counsellors via the Talk to a counsellor modal or email support@yukti-ias.example."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "320h Live Mon–Sat",
+      "recordedArchive": "Included till Mains 2027",
+      "tests": "24 Prelims + 16 Mains tests",
+      "notes": "Bilingual PDFs + Daily DPPs",
+      "mentorship": "Monthly group mentor connect",
+      "doubtSupport": "24h faculty doubt board"
+    },
+    "surface": "sky",
+    "isNew": true
+  },
+  {
+    "id": "batch-prelims-sureshot",
+    "slug": "yukti-prelims-sureshot-2027",
+    "title": "Yukti Prelims Sureshot 2027",
+    "subtitle": "High-yield Prelims crash cohort built around 15 years of UPSC PYQ patterns and elimination logic.",
+    "featured": true,
+    "stage": "Prelims",
+    "categoryTag": "Prelims crash",
+    "subject": "Prelims GS I Integrated",
+    "language": "English",
+    "mode": "Live + Recorded",
+    "statusChip": "Live",
+    "targetBadge": "Prelims 2027",
+    "startDate": "20 Jan 2027",
+    "validity": "Till Prelims 2027",
+    "duration": "140h Live",
+    "price": 2999,
+    "mrp": 6999,
+    "discountPercent": 57,
+    "rating": 4.8,
+    "reviewsCount": 418,
+    "enrolledCount": 3890,
+    "educatorId": "edu-vikram",
+    "educatorIds": [
+      "edu-vikram",
+      "edu-ananya",
+      "edu-arjun"
+    ],
+    "instituteName": "Bodhi Civil Labs",
+    "image": "/images/batches/yukti-prelims-sureshot-2027.webp",
+    "thumbnail400": "/images/batches/yukti-prelims-sureshot-2027-400.webp",
+    "status": "approved",
+    "refundPolicy": "10-day pro-rata refund window from batch start date.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": false,
+      "mentorConnect": true
+    },
+    "highlights": [
+      "Theme-by-theme dissection of 2013–2026 UPSC Prelims PYQs",
+      "Live Budget, Economic Survey & Species Mapping workshops",
+      "30 sectional & full-length OMR mock tests with analytics",
+      "Option-pair & assertion-reasoning accuracy workshops"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon, 20 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Indian Economy",
+          "topic": "15-Year PYQ Patterns in Banking & External Sector",
+          "educator": "Vikramaditya Joshi"
+        },
+        {
+          "date": "Wed, 22 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Environment",
+          "topic": "National Parks, Tiger Reserves & Biosphere Grids",
+          "educator": "Ananya Kulkarni"
+        },
+        {
+          "date": "Fri, 24 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Indian Polity",
+          "topic": "Parliamentary Privileges & Constitutional Bodies",
+          "educator": "Arjun Deshmukh"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon, 27 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Indian Economy",
+          "topic": "Inflation, Subsidies & Agri-Market Reforms",
+          "educator": "Vikramaditya Joshi"
+        },
+        {
+          "date": "Wed, 29 Jan",
+          "time": "06:30 PM – 08:30 PM",
+          "subject": "Science & Tech",
+          "topic": "Biotech, Space Missions & AI Governance",
+          "educator": "Ananya Kulkarni"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-pre-1",
+        "subject": "High-Yield Polity & Economy",
+        "totalHours": 54,
+        "chapters": [
+          {
+            "id": "ch-pre-1",
+            "title": "Constitutional Bodies & Judiciary",
+            "lecturesCount": 9,
+            "dppsCount": 9,
+            "notesCount": 9,
+            "testsCount": 4,
+            "topics": [
+              "CAG, ECI, Finance Commission",
+              "Writ Jurisdiction",
+              "Anti-Defection Law"
+            ]
+          },
+          {
+            "id": "ch-pre-2",
+            "title": "Macro indicators & Banking",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 4,
+            "topics": [
+              "CPI/WPI",
+              "Basel Norms",
+              "External Debt"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-pre-2",
+        "subject": "Environment, Mapping & Science",
+        "totalHours": 46,
+        "chapters": [
+          {
+            "id": "ch-pre-3",
+            "title": "Protected Areas & Treaties",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 5,
+            "topics": [
+              "Ramsar Sites",
+              "CITES & CBD",
+              "Air Quality Index"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-pre-1",
+        "title": "Decoding 'How many of the above pairs' Prelims questions",
+        "subject": "Prelims Strategy",
+        "educatorName": "Vikramaditya Joshi",
+        "duration": "36m",
+        "durationMinutes": 36,
+        "summary": "Systematic breakdown of multi-pair UPSC Prelims questions from 2023–2026."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-pre-1",
+        "title": "30-Test Simulator Schedule Published",
+        "date": "14 Dec 2026",
+        "tag": "Test schedule",
+        "body": "18 sectional tests and 12 full-length Sunday mocks now visible in the Tests tab."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-pre-1",
+        "studentName": "Raghav N. (Demo)",
+        "cohort": "Prelims 2026",
+        "rating": 5,
+        "date": "Oct 2026",
+        "comment": "Eliminated silly negative-marking traps in Economy and Environment."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants who have done at least one GS reading and want focused Prelims 2027 revision, PYQ mastery, and mock calibration."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live evening classes at 6:30 PM IST with instant recorded playback."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area right after checkout."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Crisp 10-page revision cheat-sheets are attached to every lecture."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Use the timestamped Doubt panel inside each class or the Study > Doubts hub."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Bodhi Civil Labs provides a 10-day pro-rata refund window from the batch start date."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page or the Contact page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "140h Live Crash",
+      "recordedArchive": "Included till Prelims 2027",
+      "tests": "30 Prelims mocks",
+      "notes": "Revision cheat-sheets + DPPs",
+      "mentorship": "Weekly strategy Q&A",
+      "doubtSupport": "24h faculty doubt board"
+    },
+    "surface": "royal",
+    "isNew": false
+  },
+  {
+    "id": "batch-mains-lab",
+    "slug": "yukti-mains-answer-writing-lab",
+    "title": "Yukti Mains Answer Writing Lab",
+    "subtitle": "Daily timed 10- & 15-marker answer writing across GS I–IV with 48-hour copy evaluation.",
+    "featured": true,
+    "stage": "Mains",
+    "categoryTag": "Mains",
+    "subject": "GS I–IV & Essay",
+    "language": "English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 25 Jan",
+    "targetBadge": "Mains 2027",
+    "startDate": "25 Jan 2027",
+    "validity": "Till Mains 2027",
+    "duration": "110h Live Workshops",
+    "price": 4499,
+    "mrp": 9999,
+    "discountPercent": 55,
+    "rating": 4.9,
+    "reviewsCount": 295,
+    "enrolledCount": 2140,
+    "educatorId": "edu-kavita",
+    "educatorIds": [
+      "edu-kavita",
+      "edu-arjun",
+      "edu-meera"
+    ],
+    "instituteName": "Aarohan Collective",
+    "image": "/images/batches/yukti-mains-answer-writing-lab.webp",
+    "thumbnail400": "/images/batches/yukti-mains-answer-writing-lab-400.webp",
+    "status": "approved",
+    "refundPolicy": "14-day full refund before your first evaluated Mains script is submitted.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": true
+    },
+    "highlights": [
+      "3 daily timed questions + 1 full GS sectional every Sunday",
+      "Line-by-line annotated PDF copy evaluation within 48 hours",
+      "Directive-word mastery: Critically Examine, Elucidate, Discuss",
+      "Micro-diagram, committee citation & data bank PDFs"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon, 25 Jan",
+          "time": "05:30 PM – 07:00 PM",
+          "subject": "GS II",
+          "topic": "Introductions & Constitutional Citations in 15-Markers",
+          "educator": "Arjun Deshmukh"
+        },
+        {
+          "date": "Wed, 27 Jan",
+          "time": "05:30 PM – 07:00 PM",
+          "subject": "GS IV",
+          "topic": "Stakeholder Matrix for Ethics Case Studies",
+          "educator": "Kavita Nambiar"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon, 01 Feb",
+          "time": "05:30 PM – 07:00 PM",
+          "subject": "GS I",
+          "topic": "Integrating Maps & Timelines in History Answers",
+          "educator": "Meera Subramanian"
+        },
+        {
+          "date": "Sun, 07 Feb",
+          "time": "09:30 AM – 12:30 PM",
+          "subject": "Full Mock",
+          "topic": "GS Paper II Sectional Test + Live Discussion",
+          "educator": "Kavita Nambiar"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-mains-1",
+        "subject": "GS I–III Structural Writing",
+        "totalHours": 64,
+        "chapters": [
+          {
+            "id": "ch-m-1",
+            "title": "Directive Words & Time Budgeting",
+            "lecturesCount": 8,
+            "dppsCount": 12,
+            "notesCount": 8,
+            "testsCount": 4,
+            "topics": [
+              "7-Minute 10-Marker",
+              "11-Minute 15-Marker",
+              "Sub-heading Framing"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-mains-2",
+        "subject": "GS IV Ethics & Philosophical Essays",
+        "totalHours": 46,
+        "chapters": [
+          {
+            "id": "ch-m-2",
+            "title": "Case Study Frameworks & Essay Flow",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 4,
+            "topics": [
+              "Administrative Dilemmas",
+              "Ethical Thinkers",
+              "PESTLE Essay Structure"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-mains-1",
+        "title": "Turning a 3.5/10 GS-II answer into a 6/10 script live",
+        "subject": "Mains Writing",
+        "educatorName": "Kavita Nambiar",
+        "duration": "38m",
+        "durationMinutes": 38,
+        "summary": "Live red-pen walkthrough of two student copies on cooperative federalism."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-mains-1",
+        "title": "48-Hour Evaluation Portal Ready",
+        "date": "15 Dec 2026",
+        "tag": "New batch update",
+        "body": "Upload scanned PDFs directly from your mobile camera inside the Tests tab."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-m-1",
+        "studentName": "Ishita P. (Demo)",
+        "cohort": "Mains Lab 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "The stopwatch drills got me completing 20 Mains questions within 3 hours."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants targeting Mains 2027 who want daily timed practice and personalized copy feedback."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live answer-deconstruction workshops with full recorded archive."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "In the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Model answer briefs and value-addition PDFs unlock after every daily drill."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Comment directly on your evaluated answer copy or submit in Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Aarohan Collective provides a 14-day full refund prior to submitting your first evaluated script."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor or email support@yukti-ias.example."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "110h Live Workshops",
+      "recordedArchive": "Included till Mains 2027",
+      "tests": "12 Full Mains mocks + Daily drills",
+      "notes": "Model answers + data banks",
+      "mentorship": "48h copy evaluation feedback",
+      "doubtSupport": "24h evaluator thread"
+    },
+    "surface": "black",
+    "isNew": true
+  },
+  {
+    "id": "batch-csat-mastery",
+    "slug": "yukti-csat-mastery",
+    "title": "Yukti CSAT Mastery",
+    "subtitle": "Structured Hindi-medium CSAT Paper II program covering numeracy, reasoning, and comprehension.",
+    "featured": true,
+    "stage": "CSAT",
+    "categoryTag": "CSAT",
+    "subject": "CSAT Paper II",
+    "language": "Hindi",
+    "mode": "Live + Recorded",
+    "statusChip": "Live",
+    "targetBadge": "Prelims 2027",
+    "startDate": "18 Jan 2027",
+    "validity": "12 Months",
+    "duration": "75h Live + Drills",
+    "price": 1499,
+    "mrp": 6999,
+    "discountPercent": 79,
+    "rating": 4.8,
+    "reviewsCount": 512,
+    "enrolledCount": 6120,
+    "educatorId": "edu-rohan",
+    "educatorIds": [
+      "edu-rohan"
+    ],
+    "instituteName": "Samhita Prep",
+    "image": "/images/batches/yukti-csat-mastery.webp",
+    "thumbnail400": "/images/batches/yukti-csat-mastery-400.webp",
+    "status": "approved",
+    "refundPolicy": "5-day 100% refund if under 2 classes are watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": false,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Hindi-medium explanations from zero-level arithmetic",
+      "Passage assumption & inference rules for Hindi comprehension",
+      "1,200+ PYQ & practice questions with video solutions",
+      "10 timed 2-hour CSAT qualifying simulators"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon, 18 Jan",
+          "time": "04:00 PM – 05:30 PM",
+          "subject": "CSAT Numeracy",
+          "topic": "Number System & Divisibility Rules (Hindi)",
+          "educator": "Rohan Chatterjee"
+        },
+        {
+          "date": "Thu, 21 Jan",
+          "time": "04:00 PM – 05:30 PM",
+          "subject": "Comprehension",
+          "topic": "Inference vs Corollary in UPSC Passages",
+          "educator": "Rohan Chatterjee"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon, 25 Jan",
+          "time": "04:00 PM – 05:30 PM",
+          "subject": "Reasoning",
+          "topic": "Permutations, Data Sufficiency & Syllogisms",
+          "educator": "Rohan Chatterjee"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-csat-1",
+        "subject": "Quantitative Aptitude & Reasoning",
+        "totalHours": 48,
+        "chapters": [
+          {
+            "id": "ch-c-1",
+            "title": "Number System, Permutations & Ratio",
+            "lecturesCount": 14,
+            "dppsCount": 14,
+            "notesCount": 14,
+            "testsCount": 5,
+            "topics": [
+              "Remainders",
+              "P&C Counting",
+              "Percentage & DI"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-csat-2",
+        "subject": "Reading Comprehension (Hindi)",
+        "totalHours": 27,
+        "chapters": [
+          {
+            "id": "ch-c-2",
+            "title": "Assumptions, Crux & Logical Inference",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 5,
+            "topics": [
+              "Author Tone",
+              "Statement Traps",
+              "Speed Reading"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-csat-1",
+        "title": "Solving 2024–2026 Number System traps without formulas",
+        "subject": "CSAT",
+        "educatorName": "Rohan Chatterjee",
+        "duration": "32m",
+        "durationMinutes": 32,
+        "summary": "Visual logic tricks for non-maths aspirants in Hindi."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-csat-1",
+        "title": "Hindi Formula Sheet PDF Uploaded",
+        "date": "13 Dec 2026",
+        "tag": "Notes update",
+        "body": "Pocket formula and comprehension keyword booklet available under Lecture 1."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-c-1",
+        "studentName": "Deepak S. (Demo)",
+        "cohort": "CSAT 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Cleared my fear of Number System and Permutation questions completely."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Hindi-medium and non-engineering aspirants looking to cross 85+ safely in CSAT Paper II."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes with full recorded access for 12 months."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "On the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Hindi PDF handouts and DPP video solutions are attached to every lecture."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Post a screenshot of any CSAT question in Study > Doubts for 24h resolution."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Samhita Prep offers a 5-day 100% refund if fewer than 2 classes are watched."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor or the Contact page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "75h Live Hindi",
+      "recordedArchive": "12 months unlimited",
+      "tests": "10 CSAT mocks",
+      "notes": "Hindi handouts + 1,200 DPPs",
+      "mentorship": "Group Q&A",
+      "doubtSupport": "24h math/RC doubt board"
+    },
+    "surface": "soft-cloud",
+    "isNew": false
+  },
+  {
+    "id": "batch-polity-governance",
+    "slug": "yukti-polity-and-governance",
+    "title": "Yukti Polity and Governance",
+    "subtitle": "Complete GS Paper II Constitution, Parliament, Federalism, and Governance module with PYQs.",
+    "featured": false,
+    "stage": "GS",
+    "categoryTag": "GS2",
+    "subject": "Polity & Governance (GS2)",
+    "language": "Hindi+English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 28 Jan",
+    "targetBadge": "UPSC 2027",
+    "startDate": "28 Jan 2027",
+    "validity": "12 Months",
+    "duration": "70h Live",
+    "price": 1999,
+    "mrp": 4999,
+    "discountPercent": 60,
+    "rating": 4.9,
+    "reviewsCount": 264,
+    "enrolledCount": 2980,
+    "educatorId": "edu-arjun",
+    "educatorIds": [
+      "edu-arjun"
+    ],
+    "instituteName": "Samhita Prep",
+    "image": "/images/batches/yukti-polity-and-governance.webp",
+    "thumbnail400": "/images/batches/yukti-polity-and-governance-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund if under 3 classes watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Covers Laxmikanth + Bare Act articles + Supreme Court judgments",
+      "GS-II governance & social justice schemes integration",
+      "8 sectional Prelims & Mains tests included"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Tue, 28 Jan",
+          "time": "07:00 PM – 09:00 PM",
+          "subject": "Polity",
+          "topic": "Federalism, GST Council & Governor's Role",
+          "educator": "Arjun Deshmukh"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Tue, 04 Feb",
+          "time": "07:00 PM – 09:00 PM",
+          "subject": "Governance",
+          "topic": "Citizen Charters, RTI & E-Governance Models",
+          "educator": "Arjun Deshmukh"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-gs2-1",
+        "subject": "Constitution & Governance",
+        "totalHours": 70,
+        "chapters": [
+          {
+            "id": "ch-gs2-1",
+            "title": "Union & State Legislature + Executive",
+            "lecturesCount": 14,
+            "dppsCount": 14,
+            "notesCount": 14,
+            "testsCount": 4,
+            "topics": [
+              "Ordinances",
+              "Money Bills",
+              "Judicial Appointments"
+            ]
+          },
+          {
+            "id": "ch-gs2-2",
+            "title": "Governance, Statutory Bodies & Welfare",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 4,
+            "topics": [
+              "ARC II",
+              "SHGs & NGOs",
+              "NITI Aayog"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-gs2-1",
+        "title": "Article 356, Sarkaria & Punchhi Commissions for Mains",
+        "subject": "Polity",
+        "educatorName": "Arjun Deshmukh",
+        "duration": "34m",
+        "durationMinutes": 34,
+        "summary": "High-scoring Mains structure for Centre-State relations."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-gs2-1",
+        "title": "2026 Supreme Court Digest Added",
+        "date": "10 Dec 2026",
+        "tag": "Notes update",
+        "body": "One-page summaries of key constitutional bench verdicts included."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-gs2-1",
+        "studentName": "Megha D. (Demo)",
+        "cohort": "GS2 Cohort",
+        "rating": 5,
+        "date": "Oct 2026",
+        "comment": "Best blend of Prelims article precision and Mains analytical depth."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants wanting complete GS2 Polity & Governance mastery in Hindi+English."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes with 12-month recorded access."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Bilingual PDFs are attached to every lecture."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "24-hour faculty doubt resolution inside Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "7-day full refund if under 3 classes watched."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "70h Live Bilingual",
+      "recordedArchive": "12 months",
+      "tests": "8 GS2 tests",
+      "notes": "Bare Act + Judgment PDFs",
+      "mentorship": "Q&A threads",
+      "doubtSupport": "24h faculty board"
+    },
+    "surface": "sky",
+    "isNew": false
+  },
+  {
+    "id": "batch-modern-history",
+    "slug": "yukti-modern-history-through-maps",
+    "title": "Yukti Modern History through Maps",
+    "subtitle": "Chronological Modern Indian History & National Movement taught via historical maps and timelines.",
+    "featured": false,
+    "stage": "GS",
+    "categoryTag": "GS1",
+    "subject": "Modern History (GS1)",
+    "language": "English",
+    "mode": "Recorded",
+    "statusChip": "Recorded",
+    "targetBadge": "Prelims + Mains",
+    "startDate": "Instant Access",
+    "validity": "12 Months",
+    "duration": "52h HD Recorded",
+    "price": 1799,
+    "mrp": 4999,
+    "discountPercent": 64,
+    "rating": 4.8,
+    "reviewsCount": 192,
+    "enrolledCount": 2410,
+    "educatorId": "edu-meera",
+    "educatorIds": [
+      "edu-meera"
+    ],
+    "instituteName": "Aarohan Collective",
+    "image": "/images/batches/yukti-modern-history-through-maps.webp",
+    "thumbnail400": "/images/batches/yukti-modern-history-through-maps-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund before printed map atlas dispatch or 2+ classes watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": false,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Visual map-plotting of 1757–1947 events, sessions, and uprisings",
+      "Governor-General & Act comparative matrices",
+      "Includes 600 Modern History Prelims & Mains PYQs"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Self-paced",
+          "time": "Anytime",
+          "subject": "Modern History",
+          "topic": "Module 1: Advent of Europeans & Carnatic Maps",
+          "educator": "Meera Subramanian"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Self-paced",
+          "time": "Anytime",
+          "subject": "Modern History",
+          "topic": "Module 2: Tribal, Peasant & 1857 Centers",
+          "educator": "Meera Subramanian"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-his-mod",
+        "subject": "Modern Indian History",
+        "totalHours": 52,
+        "chapters": [
+          {
+            "id": "ch-hm-1",
+            "title": "1757–1857 Expansion & Resistance",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 3,
+            "topics": [
+              "Subsidiary Alliance",
+              "Land Revenue Systems",
+              "1857 Map Grid"
+            ]
+          },
+          {
+            "id": "ch-hm-2",
+            "title": "1885–1947 National Movement",
+            "lecturesCount": 16,
+            "dppsCount": 16,
+            "notesCount": 16,
+            "testsCount": 3,
+            "topics": [
+              "Swadeshi",
+              "Non-Cooperation & Civil Disobedience",
+              "Subhas Chandra Bose & INA"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-his-1",
+        "title": "Mapping Congress Sessions & Revolutionary Centers (1885–1939)",
+        "subject": "Modern History",
+        "educatorName": "Meera Subramanian",
+        "duration": "29m",
+        "durationMinutes": 29,
+        "summary": "How spatial mapping prevents chronology confusion in Prelims."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-his-1",
+        "title": "All 28 HD Map Lectures Unlocked",
+        "date": "05 Dec 2026",
+        "tag": "Recorded",
+        "body": "Watch at your own pace with speed controls and offline PDF atlases."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-his-1",
+        "studentName": "Tanvi R. (Demo)",
+        "cohort": "History Maps",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Finally remembered every land revenue system and tribal revolt without rote memorization."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants who struggle to retain Modern History dates, Congress sessions, and personality contributions."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Self-paced HD recorded batch with weekly live doubt check-ins."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Downloadable visual map atlases and timeline PDFs under each lecture."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Submit anytime in Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "7-day full refund if fewer than 2 classes are watched."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor or the Contact page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "Self-paced Recorded",
+      "recordedArchive": "12 months instant access",
+      "tests": "6 History tests",
+      "notes": "Map Atlases + Timeline PDFs",
+      "mentorship": "Weekly live Q&A",
+      "doubtSupport": "24h doubt board"
+    },
+    "surface": "royal",
+    "isNew": false
+  },
+  {
+    "id": "batch-economy-simplified",
+    "slug": "yukti-economy-simplified",
+    "title": "Yukti Economy Simplified",
+    "subtitle": "Hindi-medium Indian Economy covering macro fundamentals, Budget, Economic Survey & GS3.",
+    "featured": false,
+    "stage": "GS",
+    "categoryTag": "GS3",
+    "subject": "Indian Economy (GS3)",
+    "language": "Hindi",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 02 Feb",
+    "targetBadge": "UPSC 2027",
+    "startDate": "02 Feb 2027",
+    "validity": "12 Months",
+    "duration": "65h Live",
+    "price": 1999,
+    "mrp": 4999,
+    "discountPercent": 60,
+    "rating": 4.9,
+    "reviewsCount": 238,
+    "enrolledCount": 2740,
+    "educatorId": "edu-vikram",
+    "educatorIds": [
+      "edu-vikram"
+    ],
+    "instituteName": "Bodhi Civil Labs",
+    "image": "/images/batches/yukti-economy-simplified.webp",
+    "thumbnail400": "/images/batches/yukti-economy-simplified-400.webp",
+    "status": "approved",
+    "refundPolicy": "10-day pro-rata refund window from batch start date.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Concept-first Hindi terminology paired with English UPSC terms",
+      "Live Union Budget 2027 & Economic Survey line-by-line decoding",
+      "Agriculture, MSP, Infrastructure & Inclusive Growth for GS3"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Tue, 02 Feb",
+          "time": "05:00 PM – 07:00 PM",
+          "subject": "Economy",
+          "topic": "National Income Accounting (GDP, GNP, GVA)",
+          "educator": "Vikramaditya Joshi"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Tue, 09 Feb",
+          "time": "05:00 PM – 07:00 PM",
+          "subject": "Economy",
+          "topic": "RBI Monetary Policy & Digital Rupee",
+          "educator": "Vikramaditya Joshi"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-eco-s",
+        "subject": "Indian Economy (Hindi)",
+        "totalHours": 65,
+        "chapters": [
+          {
+            "id": "ch-es-1",
+            "title": "Macroeconomics, Money & Banking",
+            "lecturesCount": 14,
+            "dppsCount": 14,
+            "notesCount": 14,
+            "testsCount": 3,
+            "topics": [
+              "GDP Deflator",
+              "Repo/SDF",
+              "NBFCs & Bond Markets"
+            ]
+          },
+          {
+            "id": "ch-es-2",
+            "title": "Budget, Agriculture & External Sector",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 3,
+            "topics": [
+              "Capital vs Revenue",
+              "Food Processing",
+              "WTO Amber Box"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-eco-1",
+        "title": "GDP vs GVA and Inflation Indexing explained simply (Hindi)",
+        "subject": "Economy",
+        "educatorName": "Vikramaditya Joshi",
+        "duration": "31m",
+        "durationMinutes": 31,
+        "summary": "Clear Hindi visual graphs for Prelims macro concepts."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-eco-1",
+        "title": "Budget 2027 Special Sessions Included",
+        "date": "12 Dec 2026",
+        "tag": "Batch update",
+        "body": "3 bonus live sessions immediately after Union Budget presentation."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-eco-1",
+        "studentName": "Vikas Y. (Demo)",
+        "cohort": "Economy Hindi",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Having both Hindi explanations and standard English glossary terms solved my translation confusion."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Hindi-medium UPSC aspirants building conceptual mastery in Prelims & GS3 Economy."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes + 12-month recorded access."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Downloadable Hindi PDFs with bilingual key terms."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "24-hour doubt support in Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Bodhi Civil Labs offers a 10-day pro-rata refund window."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "65h Live Hindi",
+      "recordedArchive": "12 months",
+      "tests": "6 Economy tests",
+      "notes": "Hindi + bilingual glossary PDFs",
+      "mentorship": "Budget clinic Q&A",
+      "doubtSupport": "24h faculty board"
+    },
+    "surface": "black",
+    "isNew": false
+  },
+  {
+    "id": "batch-geo-env",
+    "slug": "yukti-geography-and-environment",
+    "title": "Yukti Geography and Environment",
+    "subtitle": "Integrated GS1 Physical/Indian Geography and GS3 Environment, Ecology & Climate Governance.",
+    "featured": false,
+    "stage": "GS",
+    "categoryTag": "GS1/GS3",
+    "subject": "Geography & Environment",
+    "language": "Hindi+English",
+    "mode": "Live + Recorded",
+    "statusChip": "Live",
+    "targetBadge": "UPSC 2027",
+    "startDate": "16 Jan 2027",
+    "validity": "12 Months",
+    "duration": "80h Live",
+    "price": 2299,
+    "mrp": 5499,
+    "discountPercent": 58,
+    "rating": 4.8,
+    "reviewsCount": 215,
+    "enrolledCount": 2310,
+    "educatorId": "edu-ananya",
+    "educatorIds": [
+      "edu-ananya"
+    ],
+    "instituteName": "Manthan Vidyapeeth",
+    "image": "/images/batches/yukti-geography-and-environment.webp",
+    "thumbnail400": "/images/batches/yukti-geography-and-environment-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund if fewer than 2 classes are watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Climatology, Oceanography & Indian Monsoon diagrams",
+      "Complete Wildlife Act, EPA, Ramsar & COP updates",
+      "World & India Places-in-News atlas drills every Saturday"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Wed, 16 Jan",
+          "time": "07:00 PM – 09:00 PM",
+          "subject": "Geography",
+          "topic": "Plate Tectonics, Earthquakes & Indian Physiography",
+          "educator": "Ananya Kulkarni"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Wed, 23 Jan",
+          "time": "07:00 PM – 09:00 PM",
+          "subject": "Environment",
+          "topic": "Biodiversity Hotspots, IUCN & Protected Areas",
+          "educator": "Ananya Kulkarni"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-geo-1",
+        "subject": "Physical & Indian Geography (GS1)",
+        "totalHours": 44,
+        "chapters": [
+          {
+            "id": "ch-g-1",
+            "title": "Geomorphology, Climatology & Monsoon",
+            "lecturesCount": 14,
+            "dppsCount": 14,
+            "notesCount": 14,
+            "testsCount": 3,
+            "topics": [
+              "Jet Streams",
+              "ENSO & IOD",
+              "Soils & Drainage"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-env-1",
+        "subject": "Environment & Ecology (GS3)",
+        "totalHours": 36,
+        "chapters": [
+          {
+            "id": "ch-e-1",
+            "title": "Acts, Conventions & Climate Treaties",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 3,
+            "topics": [
+              "UNFCCC & Loss/Damage",
+              "Biodiversity Act",
+              "EIA"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-geo-1",
+        "title": "Connecting Indian Ocean Dipole & El Nino to Prelims questions",
+        "subject": "Geography",
+        "educatorName": "Ananya Kulkarni",
+        "duration": "33m",
+        "durationMinutes": 33,
+        "summary": "Diagrammatic walkthrough of pressure belts and monsoon shifts."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-geo-1",
+        "title": "2026–27 Species & Ramsar Tracker Live",
+        "date": "11 Dec 2026",
+        "tag": "Notes update",
+        "body": "Printable species flashcard deck added for Prelims 2027."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-geo-1",
+        "studentName": "Karan B. (Demo)",
+        "cohort": "Geo-Env 2026",
+        "rating": 5,
+        "date": "Oct 2026",
+        "comment": "The map-based species notes saved me hours of scattered compilation."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants looking to unify GS1 Geography and GS3 Environment with map recall."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes with 12-month recorded backups."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Diagram-rich bilingual PDFs under each lecture."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "24-hour faculty response in Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Manthan Vidyapeeth offers a 7-day full refund if under 2 classes are watched."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "80h Live Bilingual",
+      "recordedArchive": "12 months",
+      "tests": "6 Sectional tests",
+      "notes": "Atlas PDFs + Species decks",
+      "mentorship": "Weekly map clinics",
+      "doubtSupport": "24h doubt board"
+    },
+    "surface": "soft-cloud",
+    "isNew": false
+  },
+  {
+    "id": "batch-ethics-cases",
+    "slug": "yukti-ethics-case-studies",
+    "title": "Yukti Ethics Case Studies",
+    "subtitle": "GS Paper IV theory, thinker quotes, and 40+ administrative dilemma case studies with evaluation.",
+    "featured": false,
+    "stage": "Mains",
+    "categoryTag": "GS4",
+    "subject": "Ethics, Integrity & Aptitude (GS4)",
+    "language": "English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 05 Feb",
+    "targetBadge": "Mains 2027",
+    "startDate": "05 Feb 2027",
+    "validity": "Till Mains 2027",
+    "duration": "48h Live",
+    "price": 1499,
+    "mrp": 3999,
+    "discountPercent": 63,
+    "rating": 4.9,
+    "reviewsCount": 184,
+    "enrolledCount": 1950,
+    "educatorId": "edu-kavita",
+    "educatorIds": [
+      "edu-kavita"
+    ],
+    "instituteName": "Aarohan Collective",
+    "image": "/images/batches/yukti-ethics-case-studies.webp",
+    "thumbnail400": "/images/batches/yukti-ethics-case-studies-400.webp",
+    "status": "approved",
+    "refundPolicy": "14-day full refund before first case-study evaluation submission.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "40 administrative, corporate & environmental case studies solved live",
+      "Stakeholder, Virtue-Deontology-Consequentialism decision templates",
+      "4 evaluated GS-IV Mains mock tests"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Thu, 05 Feb",
+          "time": "06:00 PM – 08:00 PM",
+          "subject": "GS IV Section B",
+          "topic": "Resolving Whistleblower & Disaster Relief Dilemmas",
+          "educator": "Kavita Nambiar"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Thu, 12 Feb",
+          "time": "06:00 PM – 08:00 PM",
+          "subject": "GS IV Section A",
+          "topic": "Emotional Intelligence & Foundational Civil Service Values",
+          "educator": "Kavita Nambiar"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-gs4-1",
+        "subject": "GS Paper IV Ethics",
+        "totalHours": 48,
+        "chapters": [
+          {
+            "id": "ch-eth-1",
+            "title": "Section A: Thinkers, Attitude & Probity",
+            "lecturesCount": 10,
+            "dppsCount": 10,
+            "notesCount": 10,
+            "testsCount": 2,
+            "topics": [
+              "Foundational Values",
+              "Moral Thinkers",
+              "Citizen's Charter"
+            ]
+          },
+          {
+            "id": "ch-eth-2",
+            "title": "Section B: 40 Case Study Workshops",
+            "lecturesCount": 12,
+            "dppsCount": 12,
+            "notesCount": 12,
+            "testsCount": 2,
+            "topics": [
+              "Conflict of Interest",
+              "Public Fund Allocation",
+              "Crisis Leadership"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-eth-1",
+        "title": "Structuring a 250-word Ethics Case Study in 14 minutes",
+        "subject": "GS IV Ethics",
+        "educatorName": "Kavita Nambiar",
+        "duration": "28m",
+        "durationMinutes": 28,
+        "summary": "Repeatable stakeholder-option-consequence grid for Section B."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-eth-1",
+        "title": "Indian Bureaucrat Example Bank Updated",
+        "date": "09 Dec 2026",
+        "tag": "Notes update",
+        "body": "30 real-world administrative governance examples formatted for Section A."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-eth-1",
+        "studentName": "Nikhil G. (Demo)",
+        "cohort": "Ethics Lab",
+        "rating": 5,
+        "date": "Oct 2026",
+        "comment": "Stopped writing generic sermons in GS4 and started writing crisp administrative options."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Mains aspirants aiming for 120+ in GS Paper IV through structured theory and case studies."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live workshops with recorded access till Mains 2027."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Case study model structures and quote banks are downloadable PDFs."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Via evaluated copy remarks or Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Aarohan Collective provides a 14-day full refund before first evaluation submission."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "48h Live Workshops",
+      "recordedArchive": "Till Mains 2027",
+      "tests": "4 Evaluated GS4 tests",
+      "notes": "40 Case study briefs + quote bank",
+      "mentorship": "Copy evaluation feedback",
+      "doubtSupport": "24h evaluator board"
+    },
+    "surface": "sky",
+    "isNew": false
+  },
+  {
+    "id": "batch-sociology-optional",
+    "slug": "yukti-sociology-optional",
+    "title": "Yukti Sociology Optional",
+    "subtitle": "Paper I Sociological Thinkers & Paper II Indian Society with Paper I–II interlinking.",
+    "featured": false,
+    "stage": "Optional",
+    "categoryTag": "Optional",
+    "subject": "Sociology Optional",
+    "language": "English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 22 Jan",
+    "targetBadge": "Optional 2027",
+    "startDate": "22 Jan 2027",
+    "validity": "18 Months",
+    "duration": "180h Live + Tests",
+    "price": 5999,
+    "mrp": 12999,
+    "discountPercent": 54,
+    "rating": 4.9,
+    "reviewsCount": 276,
+    "enrolledCount": 1820,
+    "educatorId": "edu-kavita",
+    "educatorIds": [
+      "edu-kavita"
+    ],
+    "instituteName": "Aarohan Collective",
+    "image": "/images/batches/yukti-sociology-optional.webp",
+    "thumbnail400": "/images/batches/yukti-sociology-optional-400.webp",
+    "status": "approved",
+    "refundPolicy": "14-day full refund before first optional test copy submission.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": true
+    },
+    "highlights": [
+      "Complete Marx, Durkheim, Weber, Parsons, Merton & Mead mastery",
+      "Indian thinkers (Srinivas, Ghurye, Desai, Dube) linked to current society",
+      "12 sectional + full-length evaluated Optional tests"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Wed, 22 Jan",
+          "time": "03:00 PM – 05:00 PM",
+          "subject": "Sociology Paper I",
+          "topic": "Emergence of Sociology & Positivism Critique",
+          "educator": "Kavita Nambiar"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Wed, 29 Jan",
+          "time": "03:00 PM – 05:00 PM",
+          "subject": "Sociology Paper I",
+          "topic": "Durkheim: Social Facts, Solidarity & Suicide",
+          "educator": "Kavita Nambiar"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-soc-1",
+        "subject": "Paper I: Fundamentals of Sociology",
+        "totalHours": 95,
+        "chapters": [
+          {
+            "id": "ch-soc-1",
+            "title": "Sociological Thinkers & Research Methods",
+            "lecturesCount": 24,
+            "dppsCount": 24,
+            "notesCount": 24,
+            "testsCount": 6,
+            "topics": [
+              "Marx & Alienation",
+              "Weber Ideal Types",
+              "Qualitative vs Quantitative"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-soc-2",
+        "subject": "Paper II: Indian Society",
+        "totalHours": 85,
+        "chapters": [
+          {
+            "id": "ch-soc-2",
+            "title": "Caste, Village, Kinship & Social Change",
+            "lecturesCount": 22,
+            "dppsCount": 22,
+            "notesCount": 22,
+            "testsCount": 6,
+            "topics": [
+              "Sanskritization",
+              "Agrarian Class",
+              "Urbanization & Gender"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-soc-1",
+        "title": "Applying Merton's Anomie to contemporary Indian society",
+        "subject": "Sociology",
+        "educatorName": "Kavita Nambiar",
+        "duration": "39m",
+        "durationMinutes": 39,
+        "summary": "Demonstrates Paper I thinker-to-Paper II empirical interlinking."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-soc-1",
+        "title": "Paper I–II Interlinking Matrix Released",
+        "date": "14 Dec 2026",
+        "tag": "Batch update",
+        "body": "Cross-reference table mapping 35 Indian empirical examples to Paper I theories."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-soc-1",
+        "studentName": "Priyanka A. (Demo)",
+        "cohort": "Sociology 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Interlinking Paper I thinkers into Paper II questions made my answers read like sociology, not GS."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants choosing Sociology Optional for UPSC 2027/2028, including beginners with no prior humanities background."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes with 18 months of recorded access."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Thinker-wise summary booklets and Paper II current-affairs supplements."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "24h doubt board plus monthly optional mentor check-ins."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Aarohan Collective provides a 14-day full refund prior to first test evaluation."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "180h Live Optional",
+      "recordedArchive": "18 months",
+      "tests": "12 Evaluated Optional tests",
+      "notes": "Paper I & II booklets + thinkers",
+      "mentorship": "Monthly Optional pod",
+      "doubtSupport": "24h faculty board"
+    },
+    "surface": "royal",
+    "isNew": false
+  },
+  {
+    "id": "batch-pubad-optional",
+    "slug": "yukti-public-administration-optional",
+    "title": "Yukti Public Administration Optional",
+    "subtitle": "Administrative Theory (Paper I) + Indian Administration (Paper II) with 2nd ARC & Paper-overlap.",
+    "featured": false,
+    "stage": "Optional",
+    "categoryTag": "Optional",
+    "subject": "Public Administration",
+    "language": "English",
+    "mode": "Live + Recorded",
+    "statusChip": "Starts 01 Feb",
+    "targetBadge": "Optional 2027",
+    "startDate": "01 Feb 2027",
+    "validity": "18 Months",
+    "duration": "175h Live + Tests",
+    "price": 5999,
+    "mrp": 12999,
+    "discountPercent": 54,
+    "rating": 4.8,
+    "reviewsCount": 204,
+    "enrolledCount": 1490,
+    "educatorId": "edu-arjun",
+    "educatorIds": [
+      "edu-arjun",
+      "edu-rohan"
+    ],
+    "instituteName": "Samhita Prep",
+    "image": "/images/batches/yukti-public-administration-optional.webp",
+    "thumbnail400": "/images/batches/yukti-public-administration-optional-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund if fewer than 3 live/recorded classes watched.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": true,
+      "mentorConnect": true
+    },
+    "highlights": [
+      "Thinkers from Woodrow Wilson, Taylor, Weber to Simon & Waldo",
+      "2nd ARC recommendations & contemporary administrative reforms",
+      "High synergy with GS Paper II Governance & GS Paper IV Ethics"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon, 01 Feb",
+          "time": "03:00 PM – 05:00 PM",
+          "subject": "PubAd Paper I",
+          "topic": "Classical vs Human Relations Schools",
+          "educator": "Arjun Deshmukh"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon, 08 Feb",
+          "time": "03:00 PM – 05:00 PM",
+          "subject": "PubAd Paper II",
+          "topic": "District Collector, NITI Aayog & Local Governance",
+          "educator": "Rohan Chatterjee"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-pa-1",
+        "subject": "Paper I: Administrative Theory",
+        "totalHours": 90,
+        "chapters": [
+          {
+            "id": "ch-pa-1",
+            "title": "Thinkers, Accountability & Public Policy",
+            "lecturesCount": 22,
+            "dppsCount": 22,
+            "notesCount": 22,
+            "testsCount": 6,
+            "topics": [
+              "New Public Management",
+              "Simon Bounded Rationality",
+              "Personnel Admin"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syl-pa-2",
+        "subject": "Paper II: Indian Administration",
+        "totalHours": 85,
+        "chapters": [
+          {
+            "id": "ch-pa-2",
+            "title": "Constitutional Framework to Urban Reforms",
+            "lecturesCount": 20,
+            "dppsCount": 20,
+            "notesCount": 20,
+            "testsCount": 6,
+            "topics": [
+              "PMO & Cabinet Secretariat",
+              "73rd/74th Amendments",
+              "Disaster & Law-Order"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-pa-1",
+        "title": "Linking Herbert Simon & Riggs directly into Paper II",
+        "subject": "Public Administration",
+        "educatorName": "Arjun Deshmukh",
+        "duration": "37m",
+        "durationMinutes": 37,
+        "summary": "Avoids generic GS writing by embedding administrative theorists."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-pa-1",
+        "title": "2nd ARC Condensed Compendium Ready",
+        "date": "11 Dec 2026",
+        "tag": "Notes update",
+        "body": "15-report ARC summary chart included in Paper II folder."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-pa-1",
+        "studentName": "Saurabh K. (Demo)",
+        "cohort": "PubAd 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Overlapped massively with my GS2 and Ethics prep."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "Aspirants opting for Public Administration Optional seeking strong Paper I–II cross-linkage."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Live classes with 18-month recorded access."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Thinker briefs and 2nd ARC tables attached to every module."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "24-hour faculty doubt board inside Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Samhita Prep offers a 7-day 100% refund if under 3 classes are watched."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "175h Live Optional",
+      "recordedArchive": "18 months",
+      "tests": "12 Evaluated Optional tests",
+      "notes": "Thinker briefs + 2nd ARC digest",
+      "mentorship": "Monthly Optional connect",
+      "doubtSupport": "24h faculty board"
+    },
+    "surface": "black",
+    "isNew": false
+  },
+  {
+    "id": "batch-daily-ca",
+    "slug": "yukti-daily-current-affairs",
+    "title": "Yukti Daily Current Affairs",
+    "subtitle": "Daily 35-minute editorial synthesis + PIB + Sansad TV notes mapped to GS I–IV & Prelims.",
+    "featured": false,
+    "stage": "Current affairs",
+    "categoryTag": "Current affairs",
+    "subject": "Current Affairs & Editorials",
+    "language": "Hindi+English",
+    "mode": "Live + Recorded",
+    "statusChip": "Live",
+    "targetBadge": "Daily 2027",
+    "startDate": "Daily Live",
+    "validity": "12 Months",
+    "duration": "Daily 35m Live",
+    "price": 999,
+    "mrp": 2999,
+    "discountPercent": 67,
+    "rating": 4.8,
+    "reviewsCount": 730,
+    "enrolledCount": 8950,
+    "educatorId": "edu-meera",
+    "educatorIds": [
+      "edu-meera",
+      "edu-vikram",
+      "edu-arjun"
+    ],
+    "instituteName": "Bodhi Civil Labs",
+    "image": "/images/batches/yukti-daily-current-affairs.webp",
+    "thumbnail400": "/images/batches/yukti-daily-current-affairs-400.webp",
+    "status": "approved",
+    "refundPolicy": "7-day 100% refund from subscription start date.",
+    "inclusions": {
+      "liveAndRecorded": true,
+      "classNotesPdf": true,
+      "dppsWithSolutions": true,
+      "prelimsMainsTests": true,
+      "doubtSupport24h": true,
+      "answerEvaluation": false,
+      "mentorConnect": false
+    },
+    "highlights": [
+      "Daily 8:30 AM crisp 35-minute newspaper + PIB synthesis",
+      "10 daily current-affairs Prelims MCQs + 1 Mains editorial prompt",
+      "Monthly consolidated GS-wise revision magazine PDF (Hindi & English)"
+    ],
+    "weeklySchedule": {
+      "thisWeek": [
+        {
+          "date": "Mon–Sat",
+          "time": "08:30 AM – 09:05 AM",
+          "subject": "Current Affairs",
+          "topic": "Daily Editorial, PIB & International Summits Brief",
+          "educator": "Meera Subramanian"
+        },
+        {
+          "date": "Sunday",
+          "time": "10:00 AM – 11:00 AM",
+          "subject": "Weekly Round-up",
+          "topic": "50 Weekly Current Affairs Prelims MCQ Drill",
+          "educator": "Vikramaditya Joshi"
+        }
+      ],
+      "nextWeek": [
+        {
+          "date": "Mon–Sat",
+          "time": "08:30 AM – 09:05 AM",
+          "subject": "Current Affairs",
+          "topic": "Policy Bills, SC Verdicts & Economic Indicators",
+          "educator": "Arjun Deshmukh"
+        }
+      ]
+    },
+    "syllabus": [
+      {
+        "id": "syl-ca-1",
+        "subject": "Daily & Monthly Synthesis",
+        "totalHours": 180,
+        "chapters": [
+          {
+            "id": "ch-ca-1",
+            "title": "Daily 35m Editorial + PIB Briefings",
+            "lecturesCount": 26,
+            "dppsCount": 26,
+            "notesCount": 26,
+            "testsCount": 4,
+            "topics": [
+              "GS1 Society",
+              "GS2 Polity & IR",
+              "GS3 Economy & Env",
+              "GS4 Ethical Cases"
+            ]
+          }
+        ]
+      }
+    ],
+    "demoLectures": [
+      {
+        "id": "demo-ca-1",
+        "title": "How to extract Prelims facts & Mains examples from 2 editorials in 20 mins",
+        "subject": "Current Affairs",
+        "educatorName": "Meera Subramanian",
+        "duration": "24m",
+        "durationMinutes": 24,
+        "summary": "Live demonstration of syllabus-tagging daily news."
+      }
+    ],
+    "updates": [
+      {
+        "id": "upd-ca-1",
+        "title": "November–December Monthly Magazine PDF Live",
+        "date": "15 Dec 2026",
+        "tag": "Monthly PDF",
+        "body": "Bilingual GS-tagged compilation ready for download."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-ca-1",
+        "studentName": "Aditi V. (Demo)",
+        "cohort": "Daily CA 2026",
+        "rating": 5,
+        "date": "Nov 2026",
+        "comment": "Cut my newspaper reading time from 2.5 hours down to 40 minutes with better retention."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is this batch for?",
+        "a": "All UPSC aspirants who want disciplined daily newspaper + PIB coverage without spending 3 hours reading."
+      },
+      {
+        "q": "Live or recorded?",
+        "a": "Daily 8:30 AM live session plus instant recorded replay."
+      },
+      {
+        "q": "Where will classes happen?",
+        "a": "Inside the Yukti IAS Study Area."
+      },
+      {
+        "q": "Where do I get notes?",
+        "a": "Daily 3-page bilingual PDFs + Monthly GS-tagged compendium."
+      },
+      {
+        "q": "How do I ask doubts?",
+        "a": "Post questions on any daily brief in Study > Doubts."
+      },
+      {
+        "q": "What is the refund policy?",
+        "a": "Bodhi Civil Labs offers a 7-day 100% refund window."
+      },
+      {
+        "q": "Who do I contact?",
+        "a": "Use Talk to a counsellor on this page."
+      }
+    ],
+    "compareSpecs": {
+      "liveClasses": "Daily 35m Live",
+      "recordedArchive": "12 months",
+      "tests": "Weekly 50-MCQ drills",
+      "notes": "Daily PDF + Monthly magazine",
+      "mentorship": "Weekly Q&A",
+      "doubtSupport": "24h doubt board"
+    },
+    "surface": "soft-cloud",
+    "isNew": false
+  }
+]
