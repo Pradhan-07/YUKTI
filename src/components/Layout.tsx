@@ -58,7 +58,7 @@ export function Layout({ children }: LayoutProps) {
     <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#000000] overflow-x-clip">
       <Navbar />
       <TopScrollProgressBar />
-      <main className={`flex-1 min-w-0 ${!hideFloatingCounsellor ? 'pb-20' : ''}`}>
+      <main className="flex-1 min-w-0">
         {children}
       </main>
       <Footer />

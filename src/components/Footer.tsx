@@ -68,6 +68,11 @@ export function Footer() {
               <li><Link to="/mentorship" className="hover:text-[#60cdff]">Mentorship</Link></li>
               <li><Link to="/compare" className="hover:text-[#60cdff]">Compare batches</Link></li>
               <li><Link to="/pricing" className="hover:text-[#60cdff]">Pricing</Link></li>
+              <li><Link to="/free" className="hover:text-[#60cdff]">Free resources</Link></li>
+              <li><Link to="/scholarship" className="hover:text-[#60cdff]">Scholarship test</Link></li>
+              <li><Link to="/community" className="hover:text-[#60cdff]">Community</Link></li>
+              <li><Link to="/trust" className="hover:text-[#60cdff]">Trust &amp; safety</Link></li>
+              <li><Link to="/brand" className="hover:text-[#60cdff]">Brand kit</Link></li>
               <li><Link to="/blog" className="hover:text-[#60cdff]">Editorial blog</Link></li>
             </ul>
           </div>
@@ -143,7 +148,6 @@ export function Footer() {
         title="Back to top"
         className="w-full overflow-hidden pt-4 select-none cursor-pointer"
       >
-        <p className="text-center type-ui-md text-[#cccccc] mb-2">Yukti IAS</p>
         <div className="w-full flex items-end justify-center overflow-hidden">
           <div className="flex items-end justify-center whitespace-nowrap translate-y-[9%]">
             {FOOTER_WORDMARK_LETTERS.map((char, idx) => (

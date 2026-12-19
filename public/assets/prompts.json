@@ -129,5 +129,57 @@
       "portrait": "/images/educators/rohan-chatterjee.webp",
       "prompt": "Colour studio portrait photography of Indian UPSC mentor Rohan Chatterjee against a solid royal blue #002991 backdrop, natural skin tones, confident expression, 4:5 vertical, no text."
     }
+  ],
+  "videos": [
+    {
+      "id": "V8",
+      "name": "educator-intro",
+      "aspect": "16:9",
+      "duration": 8,
+      "loop": false,
+      "path": "/videos/educator-intro.mp4",
+      "poster": "/images/educator-1.webp",
+      "captions": "/videos/educator-intro.vtt"
+    },
+    {
+      "id": "V9",
+      "name": "batch-trailer",
+      "aspect": "16:9",
+      "duration": 8,
+      "loop": false,
+      "path": "/videos/batch-trailer.mp4",
+      "poster": "/images/batches/yukti-prarambh-foundation-2027.webp",
+      "captions": "/videos/batch-trailer.vtt"
+    },
+    {
+      "id": "V10",
+      "name": "mentorship-session",
+      "aspect": "16:9",
+      "duration": 8,
+      "loop": true,
+      "path": "/videos/mentorship-session.mp4",
+      "poster": "/images/hero-illustration.webp",
+      "captions": "/videos/mentorship-session.vtt"
+    },
+    {
+      "id": "V11",
+      "name": "scholarship-promo",
+      "aspect": "16:9",
+      "duration": 6,
+      "loop": true,
+      "path": "/videos/scholarship-promo.mp4",
+      "poster": "/images/batches/yukti-prelims-sureshot-2027.webp",
+      "captions": "/videos/scholarship-promo.vtt"
+    },
+    {
+      "id": "V12",
+      "name": "how-it-works",
+      "aspect": "1:1",
+      "duration": 5,
+      "loop": true,
+      "path": "/videos/how-it-works.mp4",
+      "poster": "/images/batches/yukti-mains-answer-writing-lab.webp",
+      "captions": "/videos/how-it-works.vtt"
+    }
   ]
 }

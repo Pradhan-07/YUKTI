@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
 import { Intro } from './components/Intro';
 import { Layout } from './components/Layout';
+import { BrandSpinner } from './components/YuktiLogo';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { MOTION_DURATIONS, MOTION_EASINGS } from './lib/motion';
 import { MotionAppContext } from './lib/motionContext';
@@ -43,11 +44,19 @@ import { StyleguidePage } from './pages/StyleguidePage';
 import { TestSeriesPage } from './pages/TestSeriesPage';
 import { WatchLecturePage } from './pages/WatchLecturePage';
 
+const BrandPage = lazy(() => import('./pages/BrandPage').then((m) => ({ default: m.BrandPage })));
+const EducatorProfilePage = lazy(() => import('./pages/EducatorProfilePage').then((m) => ({ default: m.EducatorProfilePage })));
+const FreeResourcesPage = lazy(() => import('./pages/FreeResourcesPage').then((m) => ({ default: m.FreeResourcesPage })));
+const ScholarshipPage = lazy(() => import('./pages/ScholarshipPage').then((m) => ({ default: m.ScholarshipPage })));
+const CommunityPage = lazy(() => import('./pages/CommunityPage').then((m) => ({ default: m.CommunityPage })));
+const TrustPage = lazy(() => import('./pages/TrustPage').then((m) => ({ default: m.TrustPage })));
+const AnalyticsDevPage = lazy(() => import('./pages/AnalyticsDevPage').then((m) => ({ default: m.AnalyticsDevPage })));
+
 type AppRealm = 'public' | 'student' | 'educator' | 'admin';
 
 function getRealm(pathname: string): AppRealm {
   if (pathname.startsWith('/study')) return 'student';
-  if (pathname.startsWith('/educator')) return 'educator';
+  if (pathname === '/educator' || pathname.startsWith('/educator/')) return 'educator';
   if (pathname.startsWith('/admin')) return 'admin';
   return 'public';
 }
@@ -169,6 +178,62 @@ function AppShellRouter() {
               <Route path="/refund-policy" element={<PrivacyPage />} />
               <Route path="/styleguide" element={<StyleguidePage />} />
               <Route path="/motion" element={<MotionShowcasePage />} />
+              <Route
+                path="/brand"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <BrandPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/educators/:slug"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <EducatorProfilePage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/free"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <FreeResourcesPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/scholarship"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <ScholarshipPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/community"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <CommunityPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/trust"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <TrustPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/analytics"
+                element={
+                  <Suspense fallback={<div className="py-24 flex justify-center"><BrandSpinner /></div>}>
+                    <AnalyticsDevPage />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </m.div>

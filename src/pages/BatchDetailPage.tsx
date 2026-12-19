@@ -9,10 +9,13 @@ import {
   ChevronRight,
   Clock,
   Globe,
+  Heart,
   Minus,
   Pause,
   PhoneCall,
   Play,
+  Printer,
+  Share2,
   ShieldCheck,
   ShoppingBag,
   Star,
@@ -21,6 +24,8 @@ import {
 } from 'lucide-react';
 import { AnimatedAccordionContent } from '../components/MotionPrimitives';
 import { PhotoCard } from '../components/PhotoCard';
+import { SEOHead } from '../components/SEOHead';
+import { trackEvent } from '../lib/analytics';
 import { useToast } from '../lib/toastContext';
 import { formatINR, formatIndianNumber } from '../lib/format';
 import { MOTION_EASINGS } from '../lib/motion';
@@ -77,6 +82,13 @@ export function BatchDetailPage() {
   const [activeDemo, setActiveDemo] = useState<DemoLecture | null>(null);
   const [demoPlaying, setDemoPlaying] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [wishlisted, setWishlisted] = useState(false);
+
+  useEffect(() => {
+    if (batch) {
+      trackEvent('batch_view', { batchId: batch.id, title: batch.title, price: batch.price });
+    }
+  }, [batch?.id]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -175,6 +187,17 @@ export function BatchDetailPage() {
 
   return (
     <div className="bg-[#ffffff] pb-24 lg:pb-0">
+      <SEOHead
+        title={`${batch.title} — Yukti IAS`}
+        description={batch.subtitle}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Course',
+          name: batch.title,
+          description: batch.subtitle,
+          provider: { '@type': 'Organization', name: batch.instituteName },
+        }}
+      />
       {/* HEADER BAND IN BATCH'S OWN SURFACE COLOUR */}
       <section className={`${HEADER_SURFACE_CLASS[surface]} pt-6 pb-12`}>
         <div className="container-page space-y-6">
@@ -217,6 +240,39 @@ export function BatchDetailPage() {
                   <Users className="w-4 h-4" aria-hidden="true" />
                   {formatIndianNumber(batch.enrolledCount)} enrolled
                 </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWishlisted((w) => !w);
+                    pushToast({ title: wishlisted ? 'Removed from wishlist' : 'Saved to wishlist' });
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ffffff] text-[#000000] type-ui-small border border-[#000000] cursor-pointer hover:bg-[#f0f2f9]"
+                >
+                  <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-[#000000]' : ''}`} aria-hidden="true" />
+                  {wishlisted ? 'Wishlisted' : 'Wishlist'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(window.location.href);
+                    pushToast({ title: 'Batch link copied' });
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ffffff] text-[#000000] type-ui-small border border-[#000000] cursor-pointer hover:bg-[#f0f2f9]"
+                >
+                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  Share
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ffffff] text-[#000000] type-ui-small border border-[#000000] cursor-pointer hover:bg-[#f0f2f9]"
+                >
+                  <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                  Print syllabus
+                </button>
               </div>
             </div>
 
@@ -456,7 +512,11 @@ export function BatchDetailPage() {
             <h2 className="type-heading-md text-[#000000]">Know your educators</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {batchEducators.map((edu, idx) => (
-                <div key={edu.id} className="rounded-[16px] border border-[#cccccc] overflow-hidden bg-[#ffffff]">
+                <Link
+                  key={edu.id}
+                  to={`/educators/${edu.id}`}
+                  className="rounded-[16px] border border-[#cccccc] overflow-hidden bg-[#ffffff] hover:border-[#000000] transition-colors block"
+                >
                   <PhotoCard
                     src={edu.portrait}
                     alt={edu.name}
@@ -469,8 +529,9 @@ export function BatchDetailPage() {
                     <h3 className="type-card-title text-[#000000] truncate">{edu.name}</h3>
                     <p className="type-body-md text-[#545d68] truncate">{edu.title}</p>
                     <p className="type-ui-md text-[#545d68] line-clamp-2 pt-1">{edu.bio}</p>
+                    <span className="inline-block pt-2 type-link-label text-[#000000]">View profile →</span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </section>
