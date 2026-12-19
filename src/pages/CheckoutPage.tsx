@@ -45,7 +45,7 @@ export function CheckoutPage() {
   const applyCoupon = useMarketplaceStore((s) => s.applyCoupon);
   const removeCoupon = useMarketplaceStore((s) => s.removeCoupon);
   const setCheckoutItem = useMarketplaceStore((s) => s.setCheckoutItem);
-  const processPayment = useMarketplaceStore((s) => s.processPayment);
+  const processCheckout = useMarketplaceStore((s) => s.processCheckout);
 
   const [couponInput, setCouponInput] = useState(appliedCoupon ?? '');
   const [couponNotice, setCouponNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -104,21 +104,29 @@ export function CheckoutPage() {
     }
 
     setIsPaying(true);
-    window.setTimeout(() => {
-      const order = processPayment({
-        paymentMethod,
-        outcome: simOutcome,
-        failureReason:
-          simOutcome === 'Failed'
-            ? `Mock ${paymentMethod} authorization declined by issuing bank (Demo simulation).`
-            : undefined,
-        orderIdOverride: orderId,
-      });
-      setIsPaying(false);
-      if (order.status === 'Failed') {
-        navigate(`/payment/failed?orderId=${order.id}`);
-      } else {
-        navigate(`/payment/success?orderId=${order.id}`);
+    window.setTimeout(async () => {
+      try {
+        const order = await processCheckout({
+          paymentMethod,
+          outcome: simOutcome,
+          failureReason:
+            simOutcome === 'Failed'
+              ? `Mock ${paymentMethod} authorization declined by issuing bank (Demo simulation).`
+              : undefined,
+          orderIdOverride: orderId,
+        });
+        setIsPaying(false);
+        if (order.status === 'Failed') {
+          navigate(`/payment/failed?orderId=${order.id}`);
+        } else {
+          navigate(`/payment/success?orderId=${order.id}`);
+        }
+      } catch (err) {
+        setIsPaying(false);
+        setCouponNotice({
+          ok: false,
+          text: err instanceof Error ? err.message : 'Checkout failed. Please try again.',
+        });
       }
     }, 650);
   };
@@ -183,7 +191,7 @@ export function CheckoutPage() {
                   {sessionExpiredSim ? 'Session expired (demo test)' : 'Sign in required to link batch access'}
                 </p>
                 <p className="type-caption text-[#545d68]">
-                  Verify your +91 mobile number via 6-digit OTP before completing payment.
+                  Sign in with Google or verify your +91 mobile number via 6-digit OTP before completing payment.
                 </p>
               </div>
             </div>
@@ -195,7 +203,7 @@ export function CheckoutPage() {
               }}
               className="button-capsule px-5 py-2.5 shrink-0"
             >
-              Verify mobile
+              Sign in
             </button>
           </div>
         )}
@@ -622,9 +630,16 @@ export function CheckoutPage() {
               <div className="p-3.5 rounded-[12px] bg-[#f0f2f9] border border-[#cccccc] flex items-center gap-3">
                 <Smartphone className="w-4 h-4 text-[#000000] shrink-0" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="type-caption text-[#545d68]">Verified mobile</p>
-                  <p className="type-ui-md font-bold text-[#000000]">
-                    Access will be linked to {maskPhone(user.phone)}
+                  <p className="type-caption text-[#545d68]">
+                    {user.authProvider === 'google' && user.email
+                      ? 'Verified Google account'
+                      : 'Verified mobile'}
+                  </p>
+                  <p className="type-ui-md font-bold text-[#000000] truncate">
+                    Access will be linked to{' '}
+                    {user.authProvider === 'google' && user.email
+                      ? user.email
+                      : maskPhone(user.phone)}
                   </p>
                 </div>
               </div>

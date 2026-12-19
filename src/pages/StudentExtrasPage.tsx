@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, Bookmark, CheckCircle2, Copy, HelpCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Award, Bookmark, CheckCircle2, Copy, HelpCircle, LogOut } from 'lucide-react';
 import { BatchCard } from '../components/BatchCard';
+import { UserAvatar } from '../components/UserAvatar';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 
 export function StudentWishlistPage() {
@@ -53,8 +54,10 @@ export function StudentWishlistPage() {
 }
 
 export function StudentProfilePage() {
+  const navigate = useNavigate();
   const user = useMarketplaceStore((s) => s.user);
   const updateUserProfile = useMarketplaceStore((s) => s.updateUserProfile);
+  const signOut = useMarketplaceStore((s) => s.signOut);
   const [name, setName] = useState(user.name);
   const [optional, setOptional] = useState(user.optionalSubject);
   const [saved, setSaved] = useState(false);
@@ -67,7 +70,17 @@ export function StudentProfilePage() {
           <span>Back to Study Home</span>
         </Link>
         <div className="bg-[#ffffff] rounded-[16px] border border-[#cccccc] p-6 sm:p-8 space-y-5">
-          <h1 className="type-heading-lg text-[#000000]">Profile &amp; exam preferences</h1>
+          <div className="flex items-center gap-4">
+            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
+            <div className="min-w-0">
+              <h1 className="type-heading-lg text-[#000000]">Profile &amp; exam preferences</h1>
+              {user.email && (
+                <p className="type-ui-md text-[#545d68] truncate">
+                  {user.email} • {user.authProvider === 'google' ? 'Signed in with Google' : 'Account email'}
+                </p>
+              )}
+            </div>
+          </div>
           <div className="floating-field">
             <label htmlFor="prof-name" className="floating-label">Full name</label>
             <input
@@ -89,8 +102,13 @@ export function StudentProfilePage() {
             />
           </div>
           <div className="p-4 rounded-[12px] bg-[#f0f2f9] border border-[#cccccc] space-y-1">
-            <p className="type-ui-small text-[#000000]">Registered mobile &amp; active devices</p>
-            <p className="type-ui-md text-[#545d68]">+91 {user.phone} • Mac Desktop Web (Current session)</p>
+            <p className="type-ui-small text-[#000000]">Registered account &amp; active devices</p>
+            <p className="type-ui-md text-[#545d68]">
+              {user.authProvider === 'google' && user.email
+                ? `${user.email} (Google OAuth)`
+                : `+91 ${user.phone}`}{' '}
+              • Mac Desktop Web (Current session)
+            </p>
           </div>
           {saved && (
             <p className="inline-flex items-center gap-1.5 type-ui-md font-bold text-[#000000]">
@@ -98,16 +116,31 @@ export function StudentProfilePage() {
               <span>Preferences saved</span>
             </p>
           )}
-          <button
-            type="button"
-            onClick={() => {
-              updateUserProfile({ name, optionalSubject: optional });
-              setSaved(true);
-            }}
-            className="button-primary"
-          >
-            Save changes
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                updateUserProfile({ name, optionalSubject: optional });
+                setSaved(true);
+              }}
+              className="button-primary"
+            >
+              Save changes
+            </button>
+            {user.signedIn && (
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  navigate('/');
+                }}
+                className="button-outlined inline-flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span>Sign out</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

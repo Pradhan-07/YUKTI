@@ -1,17 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { isGoogleAuthConfigured, signInWithGooglePopup } from '../lib/googleAuth';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { signInWithSupabaseGoogle } from '../lib/supabaseSync';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 import type { DemoRole } from '../types';
 
 interface OtpLoginFlowProps {
   onSuccess: (role: DemoRole) => void;
   compact?: boolean;
+  redirectPath?: string | null;
 }
 
 const DEMO_OTP = '123456';
 
-export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) {
+export function OtpLoginFlow({
+  onSuccess,
+  compact = false,
+  redirectPath = null,
+}: OtpLoginFlowProps) {
+  const user = useMarketplaceStore((s) => s.user);
   const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
+  const signInWithGoogle = useMarketplaceStore((s) => s.signInWithGoogle);
   const completeOnboarding = useMarketplaceStore((s) => s.completeOnboarding);
 
   const [step, setStep] = useState<'phone' | 'otp' | 'onboarding'>('phone');
@@ -19,6 +29,7 @@ export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) 
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [secondsLeft, setSecondsLeft] = useState(30);
   const [error, setError] = useState<string | null>(null);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [selectedRole, setSelectedRole] = useState<DemoRole>('student');
   const [showRolePicker, setShowRolePicker] = useState(false);
 
@@ -134,17 +145,45 @@ export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) 
     }
   };
 
-  const handleGoogleDemo = () => {
+  const handleGoogleSignIn = async () => {
+    if (googleLoading) return;
     setError(null);
-    signInWithPhone({
-      phone: cleanPhone.length === 10 ? cleanPhone : '9876543210',
-      role: selectedRole,
-      name: 'Aarav Sharma (Demo)',
-    });
-    if (isNewUserSim && selectedRole === 'student') {
-      setStep('onboarding');
-    } else {
-      onSuccess(selectedRole);
+    setGoogleLoading(true);
+    try {
+      if (isSupabaseConfigured()) {
+        const target =
+          redirectPath ||
+          (selectedRole === 'educator'
+            ? '/educator'
+            : selectedRole === 'admin'
+              ? '/admin'
+              : isNewUserSim
+                ? '/study/onboarding'
+                : '/study');
+        await signInWithSupabaseGoogle(target);
+        return;
+      }
+
+      const profile = await signInWithGooglePopup();
+      signInWithGoogle({
+        sub: profile.sub,
+        name: profile.name,
+        email: profile.email,
+        avatarUrl: profile.picture,
+        role: selectedRole,
+      });
+      setGoogleLoading(false);
+      if (isNewUserSim && selectedRole === 'student') {
+        setFullName(profile.name);
+        setStep('onboarding');
+      } else {
+        onSuccess(selectedRole);
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Unable to sign in with Google. Please try again.'
+      );
+      setGoogleLoading(false);
     }
   };
 
@@ -166,7 +205,7 @@ export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) 
               Welcome to Yukti IAS
             </h2>
             <p className="type-ui-md text-[#545d68] mt-2">
-              We&apos;ll send a 6-digit OTP. No password needed.
+              Sign in with Google or a 6-digit mobile OTP. No password needed.
             </p>
           </div>
 
@@ -232,17 +271,40 @@ export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) 
             </button>
             <button
               type="button"
-              onClick={handleGoogleDemo}
-              className="button-outlined w-full inline-flex items-center justify-center gap-2"
+              onClick={handleGoogleSignIn}
+              disabled={googleLoading}
+              className="button-outlined w-full inline-flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <span
-                className="w-5 h-5 rounded-full bg-[#000000] text-[#ffffff] inline-flex items-center justify-center text-[11px] font-bold"
-                aria-hidden="true"
-              >
-                G
-              </span>
-              <span>Continue with Google</span>
+              {googleLoading ? (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.22 7.21 24 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.02 14.03A7.18 7.18 0 0 1 4.64 12c0-.7.13-1.39.38-2.03V6.83H1.01A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.01 5.17l4.01-3.14Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.78 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22Z"
+                  />
+                </svg>
+              )}
+              <span>{googleLoading ? 'Connecting to Google…' : 'Continue with Google'}</span>
             </button>
+            {!isSupabaseConfigured() && !isGoogleAuthConfigured() && (
+              <p className="type-caption text-[#545d68] text-center">
+                Set <code className="font-mono text-[#000000]">VITE_GOOGLE_CLIENT_ID</code> in{' '}
+                <code className="font-mono text-[#000000]">.env</code> to enable Google OAuth.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#cccccc]">
@@ -372,7 +434,11 @@ export function OtpLoginFlow({ onSuccess, compact = false }: OtpLoginFlowProps) 
           <div>
             <div className="inline-flex items-center gap-1.5 type-ui-small text-[#000000] bg-[#f0f2f9] px-3 py-1 rounded-[6px] mb-3">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Mobile verified</span>
+              <span>
+                {user.authProvider === 'google' && user.email
+                  ? `Google verified (${user.email})`
+                  : 'Mobile verified'}
+              </span>
             </div>
             <h2 className="type-heading-md text-[#000000]">Quick study profile</h2>
             <p className="type-ui-md text-[#545d68] mt-1">

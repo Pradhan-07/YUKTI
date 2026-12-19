@@ -4,6 +4,7 @@ import { LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
+  LogOut,
   Menu,
   Search,
   X,
@@ -11,6 +12,7 @@ import {
 import { MOTION_EASINGS } from '../../lib/motion';
 import { useMarketplaceStore } from '../../store/useMarketplaceStore';
 import type { DemoRole } from '../../types';
+import { UserAvatar } from '../UserAvatar';
 import { YuktiLogo } from '../YuktiLogo';
 import { NotificationBell } from './NotificationBell';
 
@@ -44,6 +46,7 @@ export function ConsoleShell({
   const role = useMarketplaceStore((s) => s.role);
   const setRole = useMarketplaceStore((s) => s.setRole);
   const setCommandPaletteOpen = useMarketplaceStore((s) => s.setCommandPaletteOpen);
+  const signOut = useMarketplaceStore((s) => s.signOut);
 
   const switchRole = (r: DemoRole) => {
     setRole(r);
@@ -191,13 +194,29 @@ export function ConsoleShell({
               Public site
             </Link>
 
-            <div className="w-10 h-10 rounded-full bg-[#000000] text-[#ffffff] inline-flex items-center justify-center type-ui-small">
-              {user.name
-                .split(' ')
-                .map((p) => p[0])
-                .slice(0, 2)
-                .join('')}
-            </div>
+            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
+
+            {user.signedIn ? (
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  navigate('/');
+                }}
+                aria-label="Sign out"
+                className="button-nav-pill-outlined inline-flex items-center gap-1.5 !px-3.5 !min-h-[40px] cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Sign out</span>
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className="button-nav-pill-black inline-flex items-center !px-4 !min-h-[40px]"
+              >
+                Sign in
+              </Link>
+            )}
           </div>
         </header>
 

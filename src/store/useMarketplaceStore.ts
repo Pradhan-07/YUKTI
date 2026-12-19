@@ -1,5 +1,28 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { revokeGoogleSession } from '../lib/googleAuth';
+import {
+  deleteLectureNoteInSupabase,
+  type HydratedCatalog,
+  type HydratedUserWorkspace,
+  processCheckoutInSupabase,
+  signOutSupabase,
+  syncAnswerSubmissionToSupabase,
+  syncCounsellorRequestToSupabase,
+  syncCurrentAffairBookmarkToSupabase,
+  syncDoubtReplyToSupabase,
+  syncDoubtToSupabase,
+  syncDoubtUpvoteToSupabase,
+  syncLectureNoteToSupabase,
+  syncLectureProgressToSupabase,
+  syncMentorSessionToSupabase,
+  syncPlannerTaskToggleInSupabase,
+  syncPlannerTasksToSupabase,
+  syncProfileToSupabase,
+  syncSupportTicketToSupabase,
+  syncTestAttemptToSupabase,
+  syncWishlistToSupabase,
+} from '../lib/supabaseSync';
 import {
   initialBatches,
   initialEducators,
@@ -39,6 +62,10 @@ import type {
 
 export interface DemoUser {
   name: string;
+  email?: string;
+  avatarUrl?: string;
+  authProvider?: 'phone' | 'google';
+  googleSub?: string;
   phone: string;
   attemptYear: '2026' | '2027' | '2028';
   optionalSubject: string;
@@ -111,6 +138,8 @@ interface MarketplaceState {
   counsellorBatchTitle: string | null;
   commandPaletteOpen: boolean;
 
+  applySupabaseCatalog: (catalog: HydratedCatalog) => void;
+  applySupabaseWorkspace: (workspace: HydratedUserWorkspace) => void;
   setRole: (role: DemoRole) => void;
   setUiLanguage: (lang: 'English' | 'Hindi') => void;
   dismissCookie: () => void;
@@ -120,6 +149,13 @@ interface MarketplaceState {
     name?: string;
     attemptYear?: '2026' | '2027' | '2028';
     language?: 'English' | 'Hindi' | 'Hindi+English';
+  }) => void;
+  signInWithGoogle: (payload: {
+    sub: string;
+    name: string;
+    email: string;
+    avatarUrl?: string;
+    role?: DemoRole;
   }) => void;
   completeOnboarding: (payload: {
     name?: string;
@@ -156,6 +192,12 @@ interface MarketplaceState {
     failureReason?: string;
     orderIdOverride?: string;
   }) => OrderRecord;
+  processCheckout: (payload: {
+    paymentMethod: 'UPI' | 'Card' | 'Netbanking' | 'Wallets' | 'EMI';
+    outcome: 'Completed' | 'Failed' | 'Pending';
+    failureReason?: string;
+    orderIdOverride?: string;
+  }) => Promise<OrderRecord>;
   refundOrder: (orderId: string) => void;
 
   toggleLectureComplete: (lectureId: string) => void;
@@ -596,6 +638,48 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       counsellorBatchTitle: null,
       commandPaletteOpen: false,
 
+      applySupabaseCatalog: (catalog) =>
+        set((state) => ({
+          educators: catalog.educators ?? state.educators,
+          batches: catalog.batches ?? state.batches,
+          mentors: catalog.mentors ?? state.mentors,
+          coupons: catalog.coupons ?? state.coupons,
+          cms: catalog.cms ?? state.cms,
+          homeFaqs: catalog.homeFaqs ?? state.homeFaqs,
+        })),
+
+      applySupabaseWorkspace: (workspace) =>
+        set((state) => ({
+          role: workspace.role,
+          user: workspace.user,
+          enrolledBatchIds:
+            workspace.enrolledBatchIds.length > 0
+              ? workspace.enrolledBatchIds
+              : state.enrolledBatchIds,
+          wishlistIds: workspace.wishlistIds,
+          orders: workspace.orders.length > 0 ? workspace.orders : state.orders,
+          bookedSessions:
+            workspace.bookedSessions.length > 0
+              ? workspace.bookedSessions
+              : state.bookedSessions,
+          takenSlotIds: workspace.takenSlotIds,
+          completedLectureIds: workspace.completedLectureIds,
+          bookmarkedLectureIds: workspace.bookmarkedLectureIds,
+          lectureNotes: workspace.lectureNotes,
+          doubts: workspace.doubts.length > 0 ? workspace.doubts : state.doubts,
+          testAttempts: workspace.testAttempts,
+          answerSubmissions: workspace.answerSubmissions,
+          plannerTasks:
+            workspace.plannerTasks.length > 0
+              ? workspace.plannerTasks
+              : state.plannerTasks,
+          currentAffairsBookmarks: workspace.currentAffairsBookmarks,
+          notifications:
+            workspace.notifications.length > 0
+              ? workspace.notifications
+              : state.notifications,
+        })),
+
       setRole: (role) => set({ role }),
       setUiLanguage: (uiLanguage) => set({ uiLanguage }),
       dismissCookie: () => set({ cookieDismissed: true }),
@@ -605,6 +689,10 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           role: role ?? state.role,
           user: {
             ...state.user,
+            email: undefined,
+            avatarUrl: undefined,
+            googleSub: undefined,
+            authProvider: 'phone',
             phone: phone.replace(/\D/g, '').slice(-10) || '9876543210',
             name: name?.trim() || state.user.name || 'Aarav Sharma (Demo)',
             attemptYear: attemptYear ?? state.user.attemptYear,
@@ -613,7 +701,21 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           },
         })),
 
-      completeOnboarding: ({ name, attemptYear, optionalSubject, language, hoursPerDay }) =>
+      signInWithGoogle: ({ sub, name, email, avatarUrl, role }) =>
+        set((state) => ({
+          role: role ?? state.role,
+          user: {
+            ...state.user,
+            name: name.trim() || email.split('@')[0] || 'Aspirant',
+            email,
+            avatarUrl,
+            googleSub: sub,
+            authProvider: 'google',
+            signedIn: true,
+          },
+        })),
+
+      completeOnboarding: ({ name, attemptYear, optionalSubject, language, hoursPerDay }) => {
         set((state) => ({
           user: {
             ...state.user,
@@ -625,15 +727,44 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             onboardingDone: true,
             signedIn: true,
           },
-        })),
+        }));
+        void syncProfileToSupabase({
+          name,
+          attemptYear,
+          optionalSubject,
+          language,
+          hoursPerDay,
+          onboardingDone: true,
+        });
+      },
 
-      updateUserProfile: (patch) =>
-        set((state) => ({ user: { ...state.user, ...patch } })),
+      updateUserProfile: (patch) => {
+        set((state) => ({ user: { ...state.user, ...patch } }));
+        void syncProfileToSupabase({
+          name: patch.name,
+          phone: patch.phone,
+          attemptYear: patch.attemptYear,
+          optionalSubject: patch.optionalSubject,
+          language: patch.language,
+          hoursPerDay: patch.hoursPerDay,
+          onboardingDone: patch.onboardingDone,
+        });
+      },
 
-      signOut: () =>
+      signOut: () => {
+        revokeGoogleSession();
+        void signOutSupabase();
         set((state) => ({
-          user: { ...state.user, signedIn: false },
-        })),
+          user: {
+            ...state.user,
+            email: undefined,
+            avatarUrl: undefined,
+            googleSub: undefined,
+            authProvider: undefined,
+            signedIn: false,
+          },
+        }));
+      },
 
       openLoginModal: (redirectPath = null) =>
         set({ loginModalOpen: true, loginRedirectPath: redirectPath }),
@@ -649,7 +780,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
 
       setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
 
-      submitCounsellorRequest: (req) =>
+      submitCounsellorRequest: (req) => {
         set((state) => ({
           counsellorRequests: [
             {
@@ -659,14 +790,19 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             },
             ...state.counsellorRequests,
           ],
-        })),
+        }));
+        void syncCounsellorRequestToSupabase(req);
+      },
 
-      toggleWishlist: (batchId) =>
+      toggleWishlist: (batchId) => {
+        const willSave = !get().wishlistIds.includes(batchId);
         set((state) => ({
           wishlistIds: state.wishlistIds.includes(batchId)
             ? state.wishlistIds.filter((id) => id !== batchId)
             : [batchId, ...state.wishlistIds],
-        })),
+        }));
+        void syncWishlistToSupabase(batchId, willSave);
+      },
 
       recordRecentlyViewed: (batchId) =>
         set((state) => ({
@@ -788,7 +924,10 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           id: orderId,
           createdAt: new Date().toISOString(),
           studentName: state.user.name,
-          studentPhone: `+91 ${state.user.phone.slice(0, 5)} ${state.user.phone.slice(5)}`,
+          studentPhone:
+            state.user.authProvider === 'google' && state.user.email
+              ? state.user.email
+              : `+91 ${state.user.phone.slice(0, 5)} ${state.user.phone.slice(5)}`,
           items: [...state.cart],
           addonIds: [...state.selectedAddonIds],
           addonsTotal: breakdown.addonsTotal,
@@ -871,6 +1010,71 @@ export const useMarketplaceStore = create<MarketplaceState>()(
         return order;
       },
 
+      processCheckout: async (payload) => {
+        const state = get();
+        const remoteOrder = await processCheckoutInSupabase({
+          items: state.cart,
+          addonIds: state.selectedAddonIds,
+          couponCode: state.appliedCoupon,
+          paymentMethod: payload.paymentMethod,
+          outcome: payload.outcome,
+          failureReason: payload.failureReason,
+        });
+
+        if (!remoteOrder) {
+          return get().processPayment(payload);
+        }
+
+        if (remoteOrder.status === 'Completed') {
+          const newBatchIds = [...state.enrolledBatchIds];
+          const newSessions = [...state.bookedSessions];
+          const newTakenSlots = [...state.takenSlotIds];
+
+          for (const item of remoteOrder.items) {
+            if (item.type === 'batch' && !newBatchIds.includes(item.itemId)) {
+              newBatchIds.push(item.itemId);
+            } else if (item.type === 'mentorship') {
+              const mentor = state.mentors.find((m) => m.id === item.itemId);
+              if (item.slotId && !newTakenSlots.includes(item.slotId)) {
+                newTakenSlots.push(item.slotId);
+              }
+              newSessions.unshift({
+                id: `sess-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                mentorId: item.itemId,
+                mentorName: item.educatorOrMentorName,
+                mentorRole: mentor?.role ?? 'UPSC Mentor',
+                programType: mentor?.programTypes[0] ?? '1-on-1 Daily Accountability',
+                tier: item.tier ?? 'Monthly',
+                slotId: item.slotId ?? 'slot-flex',
+                slotLabel: item.slotLabel ?? 'Flexible onboarding slot',
+                bookedAt: new Date().toISOString(),
+                goalTracker: [
+                  { id: 'gt-1', label: 'Complete onboarding timetable review', done: false },
+                ],
+              });
+            }
+          }
+
+          set({
+            orders: [remoteOrder, ...state.orders.filter((o) => o.id !== remoteOrder.id)],
+            enrolledBatchIds: newBatchIds,
+            bookedSessions: newSessions,
+            takenSlotIds: newTakenSlots,
+            cart: [],
+            selectedAddonIds: [],
+            appliedCoupon: null,
+            lastOrderId: remoteOrder.id,
+          });
+        } else {
+          set({
+            orders: [remoteOrder, ...state.orders.filter((o) => o.id !== remoteOrder.id)],
+            lastOrderId: remoteOrder.id,
+          });
+        }
+
+        return remoteOrder;
+      },
+
       refundOrder: (orderId) =>
         set((state) => ({
           orders: state.orders.map((o) =>
@@ -889,54 +1093,66 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           ],
         })),
 
-      toggleLectureComplete: (lectureId) =>
-        set((state) => {
-          const exists = state.completedLectureIds.includes(lectureId);
-          return {
-            completedLectureIds: exists
-              ? state.completedLectureIds.filter((id) => id !== lectureId)
-              : [...state.completedLectureIds, lectureId],
-          };
-        }),
+      toggleLectureComplete: (lectureId) => {
+        const state = get();
+        const nextCompleted = !state.completedLectureIds.includes(lectureId);
+        const bookmarked = state.bookmarkedLectureIds.includes(lectureId);
+        set({
+          completedLectureIds: nextCompleted
+            ? [...state.completedLectureIds, lectureId]
+            : state.completedLectureIds.filter((id) => id !== lectureId),
+        });
+        void syncLectureProgressToSupabase(lectureId, nextCompleted, bookmarked);
+      },
 
-      toggleLectureBookmark: (lectureId) =>
-        set((state) => {
-          const exists = state.bookmarkedLectureIds.includes(lectureId);
-          return {
-            bookmarkedLectureIds: exists
-              ? state.bookmarkedLectureIds.filter((id) => id !== lectureId)
-              : [...state.bookmarkedLectureIds, lectureId],
-          };
-        }),
+      toggleLectureBookmark: (lectureId) => {
+        const state = get();
+        const nextBookmarked = !state.bookmarkedLectureIds.includes(lectureId);
+        const completed = state.completedLectureIds.includes(lectureId);
+        set({
+          bookmarkedLectureIds: nextBookmarked
+            ? [...state.bookmarkedLectureIds, lectureId]
+            : state.bookmarkedLectureIds.filter((id) => id !== lectureId),
+        });
+        void syncLectureProgressToSupabase(lectureId, completed, nextBookmarked);
+      },
 
-      addLectureNote: (lectureId, timestamp, text) =>
+      addLectureNote: (lectureId, timestamp, text) => {
+        const noteId = crypto.randomUUID();
+        const trimmed = text.trim();
         set((state) => ({
           lectureNotes: [
             {
-              id: `note-${Date.now()}`,
+              id: noteId,
               lectureId,
               timestamp,
-              text: text.trim(),
+              text: trimmed,
               createdAt: new Date().toISOString(),
             },
             ...state.lectureNotes,
           ],
-        })),
+        }));
+        void syncLectureNoteToSupabase(lectureId, timestamp, trimmed, noteId);
+      },
 
-      deleteLectureNote: (noteId) =>
+      deleteLectureNote: (noteId) => {
         set((state) => ({
           lectureNotes: state.lectureNotes.filter((n) => n.id !== noteId),
-        })),
+        }));
+        void deleteLectureNoteInSupabase(noteId);
+      },
 
-      addDoubt: ({ batchId, batchTitle, subject, question, attachmentName }) =>
+      addDoubt: ({ batchId, batchTitle, subject, question, attachmentName }) => {
+        const doubtId = crypto.randomUUID();
+        const trimmed = question.trim();
         set((state) => ({
           doubts: [
             {
-              id: `dbt-${Date.now()}`,
+              id: doubtId,
               batchId,
               batchTitle,
               subject,
-              question: question.trim(),
+              question: trimmed,
               attachmentName,
               status: 'Open',
               createdAt: new Date().toISOString(),
@@ -945,16 +1161,26 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             },
             ...state.doubts,
           ],
-        })),
+        }));
+        void syncDoubtToSupabase({
+          id: doubtId,
+          batchId,
+          batchTitle,
+          subject,
+          question: trimmed,
+          attachmentName,
+        });
+      },
 
-      replyToDoubt: (doubtId, answer, answeredBy) =>
+      replyToDoubt: (doubtId, answer, answeredBy) => {
+        const trimmed = answer.trim();
         set((state) => ({
           doubts: state.doubts.map((d) =>
             d.id === doubtId
               ? {
                   ...d,
                   status: 'Answered',
-                  answer: answer.trim(),
+                  answer: trimmed,
                   answeredBy,
                   slaNote: 'Answered by Educator',
                 }
@@ -972,22 +1198,28 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             },
             ...state.notifications,
           ],
-        })),
+        }));
+        void syncDoubtReplyToSupabase(doubtId, trimmed, answeredBy);
+      },
 
-      upvoteDoubt: (doubtId) =>
+      upvoteDoubt: (doubtId) => {
         set((state) => ({
           doubts: state.doubts.map((d) =>
             d.id === doubtId ? { ...d, upvotes: (d.upvotes ?? 0) + 1 } : d
           ),
-        })),
+        }));
+        void syncDoubtUpvoteToSupabase(doubtId);
+      },
 
-      submitTestAttempt: (attempt) =>
+      submitTestAttempt: (attempt) => {
         set((state) => ({
           testAttempts: {
             ...state.testAttempts,
             [attempt.testId]: attempt,
           },
-        })),
+        }));
+        void syncTestAttemptToSupabase(attempt);
+      },
 
       submitAnswerWriting: ({
         questionTitle,
@@ -996,7 +1228,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
         answerText,
         attachmentName,
         modelAnswer,
-      }) =>
+      }) => {
         set((state) => ({
           answerSubmissions: [
             {
@@ -1013,7 +1245,16 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             },
             ...state.answerSubmissions,
           ],
-        })),
+        }));
+        void syncAnswerSubmissionToSupabase({
+          questionTitle,
+          paper,
+          wordLimit,
+          answerText,
+          attachmentName,
+          modelAnswer,
+        });
+      },
 
       evaluateAnswerSubmission: (id, marks, comment) =>
         set((state) => ({
@@ -1024,24 +1265,26 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           ),
         })),
 
-      toggleCurrentAffairBookmark: (id) =>
+      toggleCurrentAffairBookmark: (id) => {
+        const willSave = !get().currentAffairsBookmarks.includes(id);
         set((state) => ({
-          currentAffairsBookmarks: state.currentAffairsBookmarks.includes(id)
-            ? state.currentAffairsBookmarks.filter((i) => i !== id)
-            : [...state.currentAffairsBookmarks, id],
-        })),
+          currentAffairsBookmarks: willSave
+            ? [...state.currentAffairsBookmarks, id]
+            : state.currentAffairsBookmarks.filter((i) => i !== id),
+        }));
+        void syncCurrentAffairBookmarkToSupabase(id, willSave);
+      },
 
       generatePlannerTasks: ({ subjects, hoursPerDay, examDate }) => {
         const chosen = subjects.length > 0 ? subjects : ['Indian Polity', 'Indian Economy'];
         const totalMinutes = Math.max(2, hoursPerDay) * 60;
         const generated: PlannerTask[] = [];
         let acc = 0;
-        let idx = 1;
 
         for (const subj of chosen) {
           if (acc + 65 <= totalMinutes) {
             generated.push({
-              id: `pt-gen-${Date.now()}-${idx++}`,
+              id: crypto.randomUUID(),
               subject: subj,
               kind: 'Lecture',
               title: `${subj}: Core concept lecture & class notes review`,
@@ -1052,7 +1295,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           }
           if (acc + 30 <= totalMinutes) {
             generated.push({
-              id: `pt-gen-${Date.now()}-${idx++}`,
+              id: crypto.randomUUID(),
               subject: subj,
               kind: 'DPP',
               title: `${subj}: Solve 15-question daily DPP + error log`,
@@ -1064,7 +1307,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
         }
         if (acc + 30 <= totalMinutes || generated.length < 2) {
           generated.push({
-            id: `pt-gen-${Date.now()}-${idx++}`,
+            id: crypto.randomUUID(),
             subject: chosen[0],
             kind: 'Test',
             title: `Timed 15-MCQ revision test & PYQ recall`,
@@ -1082,30 +1325,42 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           },
           plannerTasks: generated,
         }));
+        void syncPlannerTasksToSupabase(generated);
       },
 
-      togglePlannerTask: (taskId) =>
+      togglePlannerTask: (taskId) => {
+        const target = get().plannerTasks.find((t) => t.id === taskId);
+        const nextDone = target ? !target.done : true;
         set((state) => ({
           plannerTasks: state.plannerTasks.map((t) =>
             t.id === taskId ? { ...t, done: !t.done } : t
           ),
-        })),
+        }));
+        void syncPlannerTaskToggleInSupabase(taskId, nextDone);
+      },
 
-      saveMentorSessionNote: (sessionId, notes) =>
+      saveMentorSessionNote: (sessionId, notes) => {
         set((state) => ({
           bookedSessions: state.bookedSessions.map((s) =>
             s.id === sessionId ? { ...s, sharedNotes: notes } : s
           ),
-        })),
+        }));
+        void syncMentorSessionToSupabase(sessionId, { sharedNotes: notes });
+      },
 
-      submitMentorFeedback: (sessionId, rating, comment) =>
+      submitMentorFeedback: (sessionId, rating, comment) => {
         set((state) => ({
           bookedSessions: state.bookedSessions.map((s) =>
             s.id === sessionId
               ? { ...s, feedbackRating: rating, feedbackComment: comment }
               : s
           ),
-        })),
+        }));
+        void syncMentorSessionToSupabase(sessionId, {
+          feedbackRating: rating,
+          feedbackComment: comment,
+        });
+      },
 
       createOrUpdateBatch: (batch) =>
         set((state) => {
@@ -1227,18 +1482,21 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           ),
         })),
 
-      addSupportTicket: (ticket) =>
+      addSupportTicket: (ticket) => {
+        const id = `TKT-${Math.floor(400 + Math.random() * 599)}`;
         set((state) => ({
           supportTickets: [
             {
               ...ticket,
-              id: `TKT-${Math.floor(400 + Math.random() * 599)}`,
+              id,
               status: 'Open',
               createdAt: new Date().toISOString(),
             },
             ...state.supportTickets,
           ],
-        })),
+        }));
+        void syncSupportTicketToSupabase({ ...ticket, id });
+      },
 
       resolveSupportTicket: (ticketId, reply) =>
         set((state) => ({
@@ -1272,11 +1530,16 @@ export const useMarketplaceStore = create<MarketplaceState>()(
 
       updateHomeFaqs: (homeFaqs) => set({ homeFaqs }),
 
-      resetDemoState: () =>
+      resetDemoState: () => {
+        revokeGoogleSession();
         set({
           role: 'student',
           user: {
             name: 'Aarav Sharma (Demo)',
+            email: undefined,
+            avatarUrl: undefined,
+            googleSub: undefined,
+            authProvider: undefined,
             phone: '9876543210',
             attemptYear: '2027',
             optionalSubject: 'Sociology',
@@ -1315,7 +1578,8 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           payouts: initialExtraData.payouts,
           supportTickets: initialExtraData.supportTickets,
           notifications: initialNotifications,
-        }),
+        });
+      },
     }),
     {
       name: 'yukti-ias-marketplace-v3',

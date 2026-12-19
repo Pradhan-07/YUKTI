@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
-import { BookOpen, LogOut, Menu, ShoppingBag, User, X } from 'lucide-react';
+import { BookOpen, LogOut, Menu, ShoppingBag, X } from 'lucide-react';
 import { MOTION_DURATIONS, MOTION_EASINGS, MOTION_STAGGER } from '../lib/motion';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
+import { UserAvatar } from './UserAvatar';
 import { YuktiLogo } from './YuktiLogo';
 
 const NAV_LINKS = [
@@ -119,7 +120,7 @@ export function Navbar() {
                 to="/purchases"
                 className="px-3 py-2 rounded-[25px] type-ui-md text-[#000000] hover:bg-[#f0f2f9] min-h-[44px] inline-flex items-center gap-2"
               >
-                <User className="w-4 h-4" aria-hidden="true" />
+                <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" />
                 <span>{user.name.split(' ')[0]}</span>
               </Link>
               <button
@@ -129,9 +130,10 @@ export function Navbar() {
                   navigate('/');
                 }}
                 aria-label="Sign out"
-                className="w-11 h-11 rounded-full border border-[#000000] bg-[#ffffff] hover:bg-[#f0f2f9] inline-flex items-center justify-center cursor-pointer"
+                className="button-nav-pill-outlined inline-flex items-center gap-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4 text-[#000000]" aria-hidden="true" />
+                <span>Sign out</span>
               </button>
             </>
           ) : (
@@ -148,7 +150,20 @@ export function Navbar() {
 
         {/* Mobile / Tablet controls */}
         <div className="flex min-[1024px]:hidden items-center gap-2">
-          {!user.signedIn && (
+          {user.signedIn ? (
+            <button
+              type="button"
+              onClick={() => {
+                signOut();
+                navigate('/');
+              }}
+              aria-label="Sign out"
+              className="button-nav-pill-outlined inline-flex items-center gap-1.5 text-[13px] px-3.5 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Sign out</span>
+            </button>
+          ) : (
             <Link to="/login" className="button-nav-pill-black inline-flex items-center text-[13px] px-4">
               Sign up
             </Link>
@@ -210,6 +225,7 @@ export function Navbar() {
                   onClick={() => {
                     signOut();
                     setMobileOpen(false);
+                    navigate('/');
                   }}
                   className="button-nav-pill-outlined w-full py-3"
                 >

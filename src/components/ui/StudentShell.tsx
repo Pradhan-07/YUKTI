@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import {
   Calendar,
@@ -6,10 +6,12 @@ import {
   FileCheck2,
   HelpCircle,
   Home,
+  LogOut,
   Search,
 } from 'lucide-react';
 import { MOTION_EASINGS } from '../../lib/motion';
 import { useMarketplaceStore } from '../../store/useMarketplaceStore';
+import { UserAvatar } from '../UserAvatar';
 import { YuktiLogo } from '../YuktiLogo';
 import { NotificationBell } from './NotificationBell';
 
@@ -23,11 +25,13 @@ const STUDENT_TABS = [
 
 export function StudentShell({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
   const user = useMarketplaceStore((s) => s.user);
   const uiLanguage = useMarketplaceStore((s) => s.uiLanguage);
   const setUiLanguage = useMarketplaceStore((s) => s.setUiLanguage);
   const setCommandPaletteOpen = useMarketplaceStore((s) => s.setCommandPaletteOpen);
+  const signOut = useMarketplaceStore((s) => s.signOut);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f0f2f9] text-[#000000] pb-20 lg:pb-0">
@@ -96,14 +100,32 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           <Link
             to="/study/profile"
             aria-label="Student profile and settings"
-            className="w-10 h-10 rounded-full bg-[#000000] text-[#ffffff] inline-flex items-center justify-center type-ui-small"
+            className="inline-flex items-center justify-center rounded-full"
           >
-            {user.name
-              .split(' ')
-              .map((p) => p[0])
-              .slice(0, 2)
-              .join('')}
+            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
           </Link>
+
+          {user.signedIn ? (
+            <button
+              type="button"
+              onClick={() => {
+                signOut();
+                navigate('/');
+              }}
+              aria-label="Sign out"
+              className="button-nav-pill-outlined inline-flex items-center gap-1.5 !px-3.5 !min-h-[40px] cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="button-nav-pill-black inline-flex items-center !px-4 !min-h-[40px]"
+            >
+              Sign in
+            </Link>
+          )}
         </div>
       </header>
 

@@ -115,7 +115,7 @@ export function StudyHomePage() {
                 onClick={() => openLoginModal('/study')}
                 className="button-outlined"
               >
-                Sign in (OTP)
+                Sign in
               </button>
             )}
             {resumeTarget && (

@@ -55,6 +55,7 @@ export function LoginModal() {
 
             <OtpLoginFlow
               compact
+              redirectPath={redirectPath}
               onSuccess={(role) => {
                 closeLoginModal();
                 if (redirectPath) {

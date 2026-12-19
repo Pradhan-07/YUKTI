@@ -84,7 +84,7 @@ export function Footer() {
               <li><Link to="/study/planner" className="hover:text-[#60cdff]">Study planner</Link></li>
               <li><Link to="/study/doubts" className="hover:text-[#60cdff]">Doubt board</Link></li>
               <li><Link to="/purchases" className="hover:text-[#60cdff]">My purchases</Link></li>
-              <li><Link to="/login" className="hover:text-[#60cdff]">Log in (OTP)</Link></li>
+              <li><Link to="/login" className="hover:text-[#60cdff]">Log in</Link></li>
             </ul>
           </div>
 

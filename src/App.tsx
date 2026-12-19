@@ -7,6 +7,12 @@ import { BrandSpinner } from './components/YuktiLogo';
 import { ToastProvider } from './components/ui/ToastProvider';
 import { MOTION_DURATIONS, MOTION_EASINGS } from './lib/motion';
 import { MotionAppContext } from './lib/motionContext';
+import { getSupabaseClient, isSupabaseConfigured } from './lib/supabase';
+import {
+  hydratePublicCatalogFromSupabase,
+  hydrateUserWorkspaceFromSupabase,
+} from './lib/supabaseSync';
+import { useMarketplaceStore } from './store/useMarketplaceStore';
 import { AdminPanel } from './pages/admin/AdminPanel';
 import { AnswerWritingPage } from './pages/AnswerWritingPage';
 import { BatchDetailPage } from './pages/BatchDetailPage';
@@ -258,6 +264,57 @@ function AppShellRouter() {
   );
 }
 
+function SupabaseBootstrap() {
+  const applySupabaseCatalog = useMarketplaceStore((s) => s.applySupabaseCatalog);
+  const applySupabaseWorkspace = useMarketplaceStore((s) => s.applySupabaseWorkspace);
+  const signOut = useMarketplaceStore((s) => s.signOut);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    let active = true;
+
+    void hydratePublicCatalogFromSupabase().then((catalog) => {
+      if (active && catalog) {
+        applySupabaseCatalog(catalog);
+      }
+    });
+
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!active || !data.session) return;
+      void hydrateUserWorkspaceFromSupabase(data.session).then((workspace) => {
+        if (active && workspace) {
+          applySupabaseWorkspace(workspace);
+        }
+      });
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (session) {
+        void hydrateUserWorkspaceFromSupabase(session).then((workspace) => {
+          if (active && workspace) {
+            applySupabaseWorkspace(workspace);
+          }
+        });
+      } else if (event === 'SIGNED_OUT' && useMarketplaceStore.getState().user.signedIn) {
+        signOut();
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [applySupabaseCatalog, applySupabaseWorkspace, signOut]);
+
+  return null;
+}
+
 export function App() {
   const skipViaFlag =
     typeof window !== 'undefined' &&
@@ -299,6 +356,7 @@ export function App() {
         }}
       >
         <ToastProvider>
+          <SupabaseBootstrap />
           <div aria-live="polite" className="sr-only">
             {srStatus}
           </div>
