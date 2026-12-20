@@ -22,10 +22,12 @@ export function OtpLoginFlow({
   onStepChange,
 }: OtpLoginFlowProps) {
   const user = useMarketplaceStore((s) => s.user);
+  const authError = useMarketplaceStore((s) => s.authError);
   const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
   const signInWithGoogle = useMarketplaceStore((s) => s.signInWithGoogle);
   const completeOnboarding = useMarketplaceStore((s) => s.completeOnboarding);
   const closeLoginModal = useMarketplaceStore((s) => s.closeLoginModal);
+  const setAuthError = useMarketplaceStore((s) => s.setAuthError);
 
   const [step, setStepState] = useState<'phone' | 'otp' | 'onboarding'>('phone');
   const setStep = (next: 'phone' | 'otp' | 'onboarding') => {
@@ -68,6 +70,7 @@ export function OtpLoginFlow({
 
   const handleGetOtp = (e: React.FormEvent) => {
     e.preventDefault();
+    setAuthError(null);
     if (cleanPhone.length !== 10) {
       setError('Enter a valid 10-digit Indian mobile number.');
       return;
@@ -88,6 +91,7 @@ export function OtpLoginFlow({
       return;
     }
     setError(null);
+    setAuthError(null);
     signInWithPhone({
       phone: cleanPhone,
       role: selectedRole,
@@ -155,6 +159,7 @@ export function OtpLoginFlow({
   const handleGoogleSignIn = async () => {
     if (googleLoading) return;
     setError(null);
+    setAuthError(null);
     setGoogleLoading(true);
     try {
       if (isSupabaseConfigured()) {
@@ -188,9 +193,10 @@ export function OtpLoginFlow({
         onSuccess(selectedRole);
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Unable to sign in with Google. Please try again.'
-      );
+      const msg =
+        err instanceof Error ? err.message : 'Unable to sign in with Google. Please try again.';
+      setError(msg);
+      setAuthError(msg);
       setGoogleLoading(false);
     }
   };
@@ -263,13 +269,13 @@ export function OtpLoginFlow({
             </div>
           </div>
 
-          {error && (
+          {(error || authError) && (
             <div
               role="alert"
               className="flex items-start gap-2 p-3 rounded-[4px] bg-[#f0f2f9] border border-[#929496] text-[#000000] type-ui-md"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{error}</span>
+              <span>{error || authError}</span>
             </div>
           )}
 
@@ -394,13 +400,13 @@ export function OtpLoginFlow({
             </div>
           </div>
 
-          {error && (
+          {(error || authError) && (
             <div
               role="alert"
               className="flex items-start gap-2 p-3 rounded-[4px] bg-[#f0f2f9] border border-[#929496] text-[#000000] type-ui-md"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{error}</span>
+              <span>{error || authError}</span>
             </div>
           )}
 

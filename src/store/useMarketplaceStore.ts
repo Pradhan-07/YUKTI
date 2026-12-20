@@ -139,8 +139,10 @@ interface MarketplaceState {
   counsellorBatchTitle: string | null;
   commandPaletteOpen: boolean;
   authChecking: boolean;
+  authError: string | null;
 
   setAuthChecking: (checking: boolean) => void;
+  setAuthError: (error: string | null) => void;
   applySupabaseCatalog: (catalog: HydratedCatalog) => void;
   applySupabaseSession: (sessionUser: {
     id: string;
@@ -640,8 +642,10 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       counsellorBatchTitle: null,
       commandPaletteOpen: false,
       authChecking: false,
+      authError: null,
 
       setAuthChecking: (authChecking) => set({ authChecking }),
+      setAuthError: (authError) => set({ authError }),
 
       applySupabaseCatalog: (catalog) =>
         set((state) => ({
@@ -662,6 +666,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           return {
             loginModalOpen: false,
             loginRedirectPath: null,
+            authError: null,
             ...(isDifferentAccount
               ? {
                   role: 'student' as DemoRole,
@@ -1681,6 +1686,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           counsellorBatchTitle: _counsellorBatchTitle,
           commandPaletteOpen: _commandPaletteOpen,
           authChecking: _authChecking,
+          authError: _authError,
           ...persisted
         } = state;
         return persisted;
@@ -1715,6 +1721,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           counsellorBatchTitle: null,
           commandPaletteOpen: false,
           authChecking: false,
+          authError: null,
         };
       },
     }

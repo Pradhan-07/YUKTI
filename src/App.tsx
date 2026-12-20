@@ -274,6 +274,7 @@ function SupabaseBootstrap() {
   const applySupabaseSession = useMarketplaceStore((s) => s.applySupabaseSession);
   const applySupabaseWorkspace = useMarketplaceStore((s) => s.applySupabaseWorkspace);
   const setAuthChecking = useMarketplaceStore((s) => s.setAuthChecking);
+  const setAuthError = useMarketplaceStore((s) => s.setAuthError);
   const signOut = useMarketplaceStore((s) => s.signOut);
   const hadOAuthParamsRef = useRef(
     typeof window !== 'undefined' &&
@@ -292,13 +293,15 @@ function SupabaseBootstrap() {
       searchParams.get('error') ||
       hashParams.get('error');
     if (oauthErr) {
+      setAuthError(oauthErr);
       pushToast({
         title: 'Google sign-in failed',
         description: oauthErr,
+        durationMs: 8000,
       });
       window.history.replaceState({}, document.title, window.location.pathname);
     }
-  }, [pushToast]);
+  }, [pushToast, setAuthError]);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -348,11 +351,13 @@ function SupabaseBootstrap() {
         const initRes = await supabase.auth.initialize();
         if (!active) return;
         if (initRes.error) {
+          setAuthError(initRes.error.message);
           pushToast({
             title: 'Google sign-in failed',
             description: initRes.error.message,
+            durationMs: 8000,
           });
-          if (window.location.search.includes('code=')) {
+          if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
             window.history.replaceState({}, document.title, window.location.pathname);
           }
           return;
@@ -360,9 +365,11 @@ function SupabaseBootstrap() {
         const { data, error } = await supabase.auth.getSession();
         if (!active) return;
         if (error) {
+          setAuthError(error.message);
           pushToast({
             title: 'Sign-in could not complete',
             description: error.message,
+            durationMs: 8000,
           });
           return;
         }
@@ -396,6 +403,7 @@ function SupabaseBootstrap() {
     navigate,
     pushToast,
     setAuthChecking,
+    setAuthError,
     signOut,
   ]);
 
@@ -405,7 +413,11 @@ function SupabaseBootstrap() {
 export function App() {
   const skipViaFlag =
     typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('nointro') === '1';
+    (new URLSearchParams(window.location.search).get('nointro') === '1' ||
+      window.location.search.includes('code=') ||
+      window.location.search.includes('error=') ||
+      window.location.hash.includes('access_token=') ||
+      window.location.hash.includes('error='));
 
   const [showIntro, setShowIntro] = useState(!skipViaFlag);
   const [introDoneOrRevealing, setIntroDoneOrRevealing] = useState(skipViaFlag);

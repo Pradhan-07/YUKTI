@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertCircle,
   ArrowRight,
   Award,
   Bookmark,
@@ -30,6 +31,7 @@ import { useMarketplaceStore } from '../store/useMarketplaceStore';
 export function StudyHomePage() {
   const user = useMarketplaceStore((s) => s.user);
   const authChecking = useMarketplaceStore((s) => s.authChecking);
+  const authError = useMarketplaceStore((s) => s.authError);
   const batches = useMarketplaceStore((s) => s.batches);
   const enrolledBatchIds = useMarketplaceStore((s) => s.enrolledBatchIds);
   const wishlistIds = useMarketplaceStore((s) => s.wishlistIds);
@@ -112,6 +114,15 @@ export function StudyHomePage() {
             <p className="type-body-lg text-[#000000] max-w-[640px]">
               Log in with Google or mobile OTP to access your enrolled batches, live classes, timestamped notes, and study planner.
             </p>
+            {authError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3 rounded-[4px] bg-[#f0f2f9] border border-[#000000]/25 text-[#000000] type-ui-md max-w-[640px]"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{authError}</span>
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
