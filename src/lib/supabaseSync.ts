@@ -294,6 +294,32 @@ export async function hydratePublicCatalogFromSupabase(): Promise<HydratedCatalo
   return result;
 }
 
+export function extractBasicUserFromSession(session: Session): {
+  name: string;
+  email?: string;
+  avatarUrl?: string;
+  authProvider: 'phone' | 'google';
+} {
+  const meta = session.user.user_metadata ?? {};
+  const appMeta = session.user.app_metadata ?? {};
+  const name =
+    (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
+    (typeof meta.name === 'string' && meta.name.trim()) ||
+    session.user.email?.split('@')[0] ||
+    'Aspirant';
+  const avatarUrl =
+    (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
+    (typeof meta.picture === 'string' && meta.picture) ||
+    undefined;
+
+  return {
+    name,
+    email: session.user.email || undefined,
+    avatarUrl,
+    authProvider: appMeta.provider === 'phone' ? 'phone' : 'google',
+  };
+}
+
 export async function hydrateUserWorkspaceFromSupabase(
   session: Session
 ): Promise<HydratedUserWorkspace | null> {
@@ -301,183 +327,176 @@ export async function hydrateUserWorkspaceFromSupabase(
   if (!supabase) return null;
 
   const uid = session.user.id;
-  const meta = session.user.user_metadata ?? {};
+  const fallback = extractBasicUserFromSession(session);
 
-  const [
-    profileRes,
-    enrollRes,
-    wishRes,
-    ordersRes,
-    sessionsRes,
-    progressRes,
-    notesRes,
-    doubtsRes,
-    testsRes,
-    answersRes,
-    plannerRes,
-    caRes,
-    notifRes,
-  ] = await Promise.all([
-    supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
-    supabase.from('enrollments').select('batch_id').eq('user_id', uid),
-    supabase.from('wishlists').select('batch_id').eq('user_id', uid),
-    supabase.from('orders').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
-    supabase.from('booked_sessions').select('*').eq('user_id', uid).order('booked_at', { ascending: false }),
-    supabase.from('lecture_progress').select('*').eq('user_id', uid),
-    supabase.from('lecture_notes').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
-    supabase.from('doubts').select('*').order('created_at', { ascending: false }).limit(50),
-    supabase.from('test_attempts').select('*').eq('user_id', uid),
-    supabase.from('answer_submissions').select('*').eq('user_id', uid).order('submitted_at', { ascending: false }),
-    supabase.from('planner_tasks').select('*').eq('user_id', uid).order('created_at', { ascending: true }),
-    supabase.from('current_affairs_bookmarks').select('article_id').eq('user_id', uid),
-    supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(30),
-  ]);
+  try {
+    const [
+      profileRes,
+      enrollRes,
+      wishRes,
+      ordersRes,
+      sessionsRes,
+      progressRes,
+      notesRes,
+      doubtsRes,
+      testsRes,
+      answersRes,
+      plannerRes,
+      caRes,
+      notifRes,
+    ] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
+      supabase.from('enrollments').select('batch_id').eq('user_id', uid),
+      supabase.from('wishlists').select('batch_id').eq('user_id', uid),
+      supabase.from('orders').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
+      supabase.from('booked_sessions').select('*').eq('user_id', uid).order('booked_at', { ascending: false }),
+      supabase.from('lecture_progress').select('*').eq('user_id', uid),
+      supabase.from('lecture_notes').select('*').eq('user_id', uid).order('created_at', { ascending: false }),
+      supabase.from('doubts').select('*').order('created_at', { ascending: false }).limit(50),
+      supabase.from('test_attempts').select('*').eq('user_id', uid),
+      supabase.from('answer_submissions').select('*').eq('user_id', uid).order('submitted_at', { ascending: false }),
+      supabase.from('planner_tasks').select('*').eq('user_id', uid).order('created_at', { ascending: true }),
+      supabase.from('current_affairs_bookmarks').select('article_id').eq('user_id', uid),
+      supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(30),
+    ]);
 
-  const prof = (profileRes.data ?? {}) as Record<string, unknown>;
-  const fallbackName =
-    (typeof meta.full_name === 'string' && meta.full_name) ||
-    (typeof meta.name === 'string' && meta.name) ||
-    session.user.email?.split('@')[0] ||
-    'Aspirant';
+    const prof = (profileRes.data ?? {}) as Record<string, unknown>;
+    const progressRows = (progressRes.data ?? []) as Array<Record<string, unknown>>;
+    const testAttempts: Record<string, TestAttempt> = {};
+    for (const row of (testsRes.data ?? []) as Array<Record<string, unknown>>) {
+      const testId = String(row.test_id);
+      testAttempts[testId] = {
+        testId,
+        score: Number(row.score),
+        totalMarks: Number(row.total_marks),
+        accuracyPercent: Number(row.accuracy_percent),
+        answers: (row.answers as Record<string, number>) ?? {},
+        completedAt: String(row.completed_at),
+        percentile: row.percentile ? Number(row.percentile) : undefined,
+        rank: row.rank ? Number(row.rank) : undefined,
+      };
+    }
 
-  const fallbackAvatar =
-    (typeof meta.avatar_url === 'string' && meta.avatar_url) ||
-    (typeof meta.picture === 'string' && meta.picture) ||
-    undefined;
+    const bookedSessions: BookedSession[] = (sessionsRes.data ?? []).map((r) => {
+      const row = r as Record<string, unknown>;
+      return {
+        id: String(row.id),
+        mentorId: String(row.mentor_id),
+        mentorName: String(row.mentor_name),
+        mentorRole: String(row.mentor_role),
+        programType: row.program_type as BookedSession['programType'],
+        tier: row.tier as BookedSession['tier'],
+        slotId: String(row.slot_id),
+        slotLabel: String(row.slot_label),
+        bookedAt: String(row.booked_at),
+        sharedNotes: row.shared_notes ? String(row.shared_notes) : undefined,
+        goalTracker: (row.goal_tracker as BookedSession['goalTracker']) ?? [],
+        feedbackRating: row.feedback_rating ? Number(row.feedback_rating) : undefined,
+        feedbackComment: row.feedback_comment ? String(row.feedback_comment) : undefined,
+      };
+    });
 
-  const progressRows = (progressRes.data ?? []) as Array<Record<string, unknown>>;
-  const testAttempts: Record<string, TestAttempt> = {};
-  for (const row of (testsRes.data ?? []) as Array<Record<string, unknown>>) {
-    const testId = String(row.test_id);
-    testAttempts[testId] = {
-      testId,
-      score: Number(row.score),
-      totalMarks: Number(row.total_marks),
-      accuracyPercent: Number(row.accuracy_percent),
-      answers: (row.answers as Record<string, number>) ?? {},
-      completedAt: String(row.completed_at),
-      percentile: row.percentile ? Number(row.percentile) : undefined,
-      rank: row.rank ? Number(row.rank) : undefined,
-    };
-  }
-
-  const bookedSessions: BookedSession[] = (sessionsRes.data ?? []).map((r) => {
-    const row = r as Record<string, unknown>;
     return {
-      id: String(row.id),
-      mentorId: String(row.mentor_id),
-      mentorName: String(row.mentor_name),
-      mentorRole: String(row.mentor_role),
-      programType: row.program_type as BookedSession['programType'],
-      tier: row.tier as BookedSession['tier'],
-      slotId: String(row.slot_id),
-      slotLabel: String(row.slot_label),
-      bookedAt: String(row.booked_at),
-      sharedNotes: row.shared_notes ? String(row.shared_notes) : undefined,
-      goalTracker: (row.goal_tracker as BookedSession['goalTracker']) ?? [],
-      feedbackRating: row.feedback_rating ? Number(row.feedback_rating) : undefined,
-      feedbackComment: row.feedback_comment ? String(row.feedback_comment) : undefined,
+      role: (prof.role as DemoRole) || 'student',
+      user: {
+        name: (typeof prof.name === 'string' && prof.name.trim()) || fallback.name,
+        email: (typeof prof.email === 'string' && prof.email) || fallback.email,
+        avatarUrl: (typeof prof.avatar_url === 'string' && prof.avatar_url) || fallback.avatarUrl,
+        authProvider: prof.auth_provider === 'phone' ? 'phone' : fallback.authProvider,
+        phone: (typeof prof.phone === 'string' && prof.phone) || '9876543210',
+        attemptYear: (prof.attempt_year as '2026' | '2027' | '2028') || '2027',
+        optionalSubject: (typeof prof.optional_subject === 'string' && prof.optional_subject) || 'Sociology',
+        language: (prof.language as 'English' | 'Hindi' | 'Hindi+English') || 'Hindi+English',
+        hoursPerDay: Number(prof.hours_per_day ?? 6),
+        signedIn: true,
+        onboardingDone: Boolean(prof.onboarding_done ?? true),
+      },
+      enrolledBatchIds: (enrollRes.data ?? []).map((r) => String((r as Record<string, unknown>).batch_id)),
+      wishlistIds: (wishRes.data ?? []).map((r) => String((r as Record<string, unknown>).batch_id)),
+      orders: (ordersRes.data ?? []).map((r) => mapOrder(r as Record<string, unknown>)),
+      bookedSessions,
+      takenSlotIds: bookedSessions.map((s) => s.slotId).filter((id) => id !== 'slot-flex'),
+      completedLectureIds: progressRows.filter((r) => Boolean(r.completed)).map((r) => String(r.lecture_id)),
+      bookmarkedLectureIds: progressRows.filter((r) => Boolean(r.bookmarked)).map((r) => String(r.lecture_id)),
+      lectureNotes: (notesRes.data ?? []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return {
+          id: String(row.id),
+          lectureId: String(row.lecture_id),
+          timestamp: String(row.timestamp_label),
+          text: String(row.note_text),
+          createdAt: String(row.created_at),
+        };
+      }),
+      doubts: (doubtsRes.data ?? []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return {
+          id: String(row.id),
+          batchId: String(row.batch_id),
+          batchTitle: String(row.batch_title),
+          subject: String(row.subject),
+          question: String(row.question),
+          attachmentName: row.attachment_path ? String(row.attachment_path) : undefined,
+          status: row.status as DoubtItem['status'],
+          createdAt: String(row.created_at),
+          slaNote: String(row.sla_note),
+          answer: row.answer ? String(row.answer) : undefined,
+          answeredBy: row.answered_by ? String(row.answered_by) : undefined,
+          assignedTo: row.assigned_to ? String(row.assigned_to) : undefined,
+          upvotes: Number(row.upvotes ?? 1),
+        };
+      }),
+      testAttempts,
+      answerSubmissions: (answersRes.data ?? []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return {
+          id: String(row.id),
+          questionTitle: String(row.question_title),
+          paper: String(row.paper),
+          wordLimit: Number(row.word_limit),
+          answerText: String(row.answer_text),
+          attachmentName: row.attachment_path ? String(row.attachment_path) : undefined,
+          submittedAt: String(row.submitted_at),
+          status: row.status as AnswerSubmission['status'],
+          marks: row.marks !== null && row.marks !== undefined ? Number(row.marks) : undefined,
+          maxMarks: Number(row.max_marks ?? 10),
+          evaluatorComment: row.evaluator_comment ? String(row.evaluator_comment) : undefined,
+          modelAnswer: String(row.model_answer),
+        };
+      }),
+      plannerTasks: (plannerRes.data ?? []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return {
+          id: String(row.id),
+          subject: String(row.subject),
+          kind: row.kind as PlannerTask['kind'],
+          title: String(row.title),
+          durationMinutes: Number(row.duration_minutes),
+          done: Boolean(row.done),
+        };
+      }),
+      currentAffairsBookmarks: (caRes.data ?? []).map((r) => String((r as Record<string, unknown>).article_id)),
+      notifications: (notifRes.data ?? []).map((r) => {
+        const row = r as Record<string, unknown>;
+        return {
+          id: String(row.id),
+          title: String(row.title),
+          body: String(row.body),
+          createdAt: new Date(String(row.created_at)).toLocaleString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+          read: Boolean(row.read),
+          targetRole: row.target_role as AppNotification['targetRole'],
+          linkTo: row.link_to ? String(row.link_to) : undefined,
+        };
+      }),
     };
-  });
-
-  return {
-    role: (prof.role as DemoRole) || 'student',
-    user: {
-      name: (typeof prof.name === 'string' && prof.name.trim()) || fallbackName,
-      email: (typeof prof.email === 'string' && prof.email) || session.user.email || undefined,
-      avatarUrl: (typeof prof.avatar_url === 'string' && prof.avatar_url) || fallbackAvatar,
-      authProvider: prof.auth_provider === 'phone' ? 'phone' : 'google',
-      phone: (typeof prof.phone === 'string' && prof.phone) || '9876543210',
-      attemptYear: (prof.attempt_year as '2026' | '2027' | '2028') || '2027',
-      optionalSubject: (typeof prof.optional_subject === 'string' && prof.optional_subject) || 'Sociology',
-      language: (prof.language as 'English' | 'Hindi' | 'Hindi+English') || 'Hindi+English',
-      hoursPerDay: Number(prof.hours_per_day ?? 6),
-      signedIn: true,
-      onboardingDone: Boolean(prof.onboarding_done ?? true),
-    },
-    enrolledBatchIds: (enrollRes.data ?? []).map((r) => String((r as Record<string, unknown>).batch_id)),
-    wishlistIds: (wishRes.data ?? []).map((r) => String((r as Record<string, unknown>).batch_id)),
-    orders: (ordersRes.data ?? []).map((r) => mapOrder(r as Record<string, unknown>)),
-    bookedSessions,
-    takenSlotIds: bookedSessions.map((s) => s.slotId).filter((id) => id !== 'slot-flex'),
-    completedLectureIds: progressRows.filter((r) => Boolean(r.completed)).map((r) => String(r.lecture_id)),
-    bookmarkedLectureIds: progressRows.filter((r) => Boolean(r.bookmarked)).map((r) => String(r.lecture_id)),
-    lectureNotes: (notesRes.data ?? []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id),
-        lectureId: String(row.lecture_id),
-        timestamp: String(row.timestamp_label),
-        text: String(row.note_text),
-        createdAt: String(row.created_at),
-      };
-    }),
-    doubts: (doubtsRes.data ?? []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id),
-        batchId: String(row.batch_id),
-        batchTitle: String(row.batch_title),
-        subject: String(row.subject),
-        question: String(row.question),
-        attachmentName: row.attachment_path ? String(row.attachment_path) : undefined,
-        status: row.status as DoubtItem['status'],
-        createdAt: String(row.created_at),
-        slaNote: String(row.sla_note),
-        answer: row.answer ? String(row.answer) : undefined,
-        answeredBy: row.answered_by ? String(row.answered_by) : undefined,
-        assignedTo: row.assigned_to ? String(row.assigned_to) : undefined,
-        upvotes: Number(row.upvotes ?? 1),
-      };
-    }),
-    testAttempts,
-    answerSubmissions: (answersRes.data ?? []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id),
-        questionTitle: String(row.question_title),
-        paper: String(row.paper),
-        wordLimit: Number(row.word_limit),
-        answerText: String(row.answer_text),
-        attachmentName: row.attachment_path ? String(row.attachment_path) : undefined,
-        submittedAt: String(row.submitted_at),
-        status: row.status as AnswerSubmission['status'],
-        marks: row.marks !== null && row.marks !== undefined ? Number(row.marks) : undefined,
-        maxMarks: Number(row.max_marks ?? 10),
-        evaluatorComment: row.evaluator_comment ? String(row.evaluator_comment) : undefined,
-        modelAnswer: String(row.model_answer),
-      };
-    }),
-    plannerTasks: (plannerRes.data ?? []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id),
-        subject: String(row.subject),
-        kind: row.kind as PlannerTask['kind'],
-        title: String(row.title),
-        durationMinutes: Number(row.duration_minutes),
-        done: Boolean(row.done),
-      };
-    }),
-    currentAffairsBookmarks: (caRes.data ?? []).map((r) => String((r as Record<string, unknown>).article_id)),
-    notifications: (notifRes.data ?? []).map((r) => {
-      const row = r as Record<string, unknown>;
-      return {
-        id: String(row.id),
-        title: String(row.title),
-        body: String(row.body),
-        createdAt: new Date(String(row.created_at)).toLocaleString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-        read: Boolean(row.read),
-        targetRole: row.target_role as AppNotification['targetRole'],
-        linkTo: row.link_to ? String(row.link_to) : undefined,
-      };
-    }),
-  };
+  } catch {
+    return null;
+  }
 }
 
 export async function processCheckoutInSupabase(payload: {

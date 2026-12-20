@@ -8,10 +8,17 @@ import { OtpLoginFlow } from './OtpLoginFlow';
 
 export function LoginModal() {
   const open = useMarketplaceStore((s) => s.loginModalOpen);
+  const signedIn = useMarketplaceStore((s) => s.user.signedIn);
   const redirectPath = useMarketplaceStore((s) => s.loginRedirectPath);
   const closeLoginModal = useMarketplaceStore((s) => s.closeLoginModal);
   const shouldReduceMotion = useReducedMotion();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (open && signedIn) {
+      closeLoginModal();
+    }
+  }, [open, signedIn, closeLoginModal]);
 
   useEffect(() => {
     if (!open) return;

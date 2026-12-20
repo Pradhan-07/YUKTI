@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
 import { Intro } from './components/Intro';
 import { Layout } from './components/Layout';
@@ -9,9 +9,11 @@ import { MOTION_DURATIONS, MOTION_EASINGS } from './lib/motion';
 import { MotionAppContext } from './lib/motionContext';
 import { getSupabaseClient, isSupabaseConfigured } from './lib/supabase';
 import {
+  extractBasicUserFromSession,
   hydratePublicCatalogFromSupabase,
   hydrateUserWorkspaceFromSupabase,
 } from './lib/supabaseSync';
+import { useToast } from './lib/toastContext';
 import { useMarketplaceStore } from './store/useMarketplaceStore';
 import { AdminPanel } from './pages/admin/AdminPanel';
 import { AnswerWritingPage } from './pages/AnswerWritingPage';
@@ -265,9 +267,37 @@ function AppShellRouter() {
 }
 
 function SupabaseBootstrap() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { pushToast } = useToast();
   const applySupabaseCatalog = useMarketplaceStore((s) => s.applySupabaseCatalog);
+  const applySupabaseSession = useMarketplaceStore((s) => s.applySupabaseSession);
   const applySupabaseWorkspace = useMarketplaceStore((s) => s.applySupabaseWorkspace);
   const signOut = useMarketplaceStore((s) => s.signOut);
+  const hadOAuthParamsRef = useRef(
+    typeof window !== 'undefined' &&
+      (window.location.search.includes('code=') ||
+        window.location.hash.includes('access_token='))
+  );
+  const initialPathRef = useRef(location.pathname);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const oauthErr =
+      searchParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      searchParams.get('error') ||
+      hashParams.get('error');
+    if (oauthErr) {
+      pushToast({
+        title: 'Google sign-in failed',
+        description: oauthErr,
+      });
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, [pushToast]);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -282,13 +312,33 @@ function SupabaseBootstrap() {
       }
     });
 
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!active || !data.session) return;
-      void hydrateUserWorkspaceFromSupabase(data.session).then((workspace) => {
+    const syncSession = (session: Parameters<typeof extractBasicUserFromSession>[0] | null, isSignInEvent = false) => {
+      if (!active || !session) return;
+      applySupabaseSession(extractBasicUserFromSession(session));
+
+      if (
+        isSignInEvent &&
+        hadOAuthParamsRef.current &&
+        (initialPathRef.current === '/' || initialPathRef.current === '/login')
+      ) {
+        hadOAuthParamsRef.current = false;
+        navigate('/study', { replace: true });
+      } else if (hadOAuthParamsRef.current && window.location.search.includes('code=')) {
+        hadOAuthParamsRef.current = false;
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      void hydrateUserWorkspaceFromSupabase(session).then((workspace) => {
         if (active && workspace) {
           applySupabaseWorkspace(workspace);
         }
       });
+    };
+
+    void supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        syncSession(data.session, true);
+      }
     });
 
     const {
@@ -296,11 +346,7 @@ function SupabaseBootstrap() {
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
       if (session) {
-        void hydrateUserWorkspaceFromSupabase(session).then((workspace) => {
-          if (active && workspace) {
-            applySupabaseWorkspace(workspace);
-          }
-        });
+        syncSession(session, event === 'SIGNED_IN' || event === 'INITIAL_SESSION');
       } else if (event === 'SIGNED_OUT' && useMarketplaceStore.getState().user.signedIn) {
         signOut();
       }
@@ -310,7 +356,7 @@ function SupabaseBootstrap() {
       active = false;
       subscription.unsubscribe();
     };
-  }, [applySupabaseCatalog, applySupabaseWorkspace, signOut]);
+  }, [applySupabaseCatalog, applySupabaseSession, applySupabaseWorkspace, navigate, signOut]);
 
   return null;
 }
@@ -356,13 +402,13 @@ export function App() {
         }}
       >
         <ToastProvider>
-          <SupabaseBootstrap />
           <div aria-live="polite" className="sr-only">
             {srStatus}
           </div>
 
           <div ref={appWrapperRef}>
             <BrowserRouter>
+              <SupabaseBootstrap />
               <AppShellRouter />
             </BrowserRouter>
           </div>

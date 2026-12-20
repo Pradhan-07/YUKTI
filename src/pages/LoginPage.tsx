@@ -1,10 +1,20 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { OtpLoginFlow } from '../components/OtpLoginFlow';
 import { PhotoCard } from '../components/PhotoCard';
+import { useMarketplaceStore } from '../store/useMarketplaceStore';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const signedIn = useMarketplaceStore((s) => s.user.signedIn);
+  const role = useMarketplaceStore((s) => s.role);
+  const [inOnboarding, setInOnboarding] = useState(false);
+
+  if (signedIn && !inOnboarding) {
+    const dest = role === 'educator' ? '/educator' : role === 'admin' ? '/admin' : '/study';
+    return <Navigate to={dest} replace />;
+  }
 
   return (
     <div className="bg-[#f0f2f9] py-12 sm:py-16 px-4 min-h-[calc(100vh-72px)] flex items-center">
@@ -20,9 +30,10 @@ export function LoginPage() {
         <div className="bg-[#ffffff] rounded-[16px] border border-[#cccccc] overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-mockup">
           <div className="md:col-span-6 p-6 sm:p-8 flex items-center">
             <OtpLoginFlow
-              onSuccess={(role) => {
-                if (role === 'educator') navigate('/educator');
-                else if (role === 'admin') navigate('/admin');
+              onStepChange={(step) => setInOnboarding(step === 'onboarding')}
+              onSuccess={(nextRole) => {
+                if (nextRole === 'educator') navigate('/educator');
+                else if (nextRole === 'admin') navigate('/admin');
                 else navigate('/study');
               }}
             />

@@ -10,6 +10,7 @@ interface OtpLoginFlowProps {
   onSuccess: (role: DemoRole) => void;
   compact?: boolean;
   redirectPath?: string | null;
+  onStepChange?: (step: 'phone' | 'otp' | 'onboarding') => void;
 }
 
 const DEMO_OTP = '123456';
@@ -18,13 +19,19 @@ export function OtpLoginFlow({
   onSuccess,
   compact = false,
   redirectPath = null,
+  onStepChange,
 }: OtpLoginFlowProps) {
   const user = useMarketplaceStore((s) => s.user);
   const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
   const signInWithGoogle = useMarketplaceStore((s) => s.signInWithGoogle);
   const completeOnboarding = useMarketplaceStore((s) => s.completeOnboarding);
+  const closeLoginModal = useMarketplaceStore((s) => s.closeLoginModal);
 
-  const [step, setStep] = useState<'phone' | 'otp' | 'onboarding'>('phone');
+  const [step, setStepState] = useState<'phone' | 'otp' | 'onboarding'>('phone');
+  const setStep = (next: 'phone' | 'otp' | 'onboarding') => {
+    setStepState(next);
+    onStepChange?.(next);
+  };
   const [phone, setPhone] = useState('9876543210');
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [secondsLeft, setSecondsLeft] = useState(30);
@@ -160,6 +167,7 @@ export function OtpLoginFlow({
               : isNewUserSim
                 ? '/study/onboarding'
                 : '/study');
+        closeLoginModal();
         await signInWithSupabaseGoogle(target);
         return;
       }

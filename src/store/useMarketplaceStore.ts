@@ -139,6 +139,12 @@ interface MarketplaceState {
   commandPaletteOpen: boolean;
 
   applySupabaseCatalog: (catalog: HydratedCatalog) => void;
+  applySupabaseSession: (sessionUser: {
+    name: string;
+    email?: string;
+    avatarUrl?: string;
+    authProvider: 'phone' | 'google';
+  }) => void;
   applySupabaseWorkspace: (workspace: HydratedUserWorkspace) => void;
   setRole: (role: DemoRole) => void;
   setUiLanguage: (lang: 'English' | 'Hindi') => void;
@@ -648,8 +654,24 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           homeFaqs: catalog.homeFaqs ?? state.homeFaqs,
         })),
 
+      applySupabaseSession: (sessionUser) =>
+        set((state) => ({
+          loginModalOpen: false,
+          loginRedirectPath: null,
+          user: {
+            ...state.user,
+            name: sessionUser.name || state.user.name,
+            email: sessionUser.email ?? state.user.email,
+            avatarUrl: sessionUser.avatarUrl ?? state.user.avatarUrl,
+            authProvider: sessionUser.authProvider,
+            signedIn: true,
+          },
+        })),
+
       applySupabaseWorkspace: (workspace) =>
         set((state) => ({
+          loginModalOpen: false,
+          loginRedirectPath: null,
           role: workspace.role,
           user: workspace.user,
           enrolledBatchIds:
@@ -686,6 +708,8 @@ export const useMarketplaceStore = create<MarketplaceState>()(
 
       signInWithPhone: ({ phone, role, name, attemptYear, language }) =>
         set((state) => ({
+          loginModalOpen: false,
+          loginRedirectPath: null,
           role: role ?? state.role,
           user: {
             ...state.user,
@@ -703,6 +727,8 @@ export const useMarketplaceStore = create<MarketplaceState>()(
 
       signInWithGoogle: ({ sub, name, email, avatarUrl, role }) =>
         set((state) => ({
+          loginModalOpen: false,
+          loginRedirectPath: null,
           role: role ?? state.role,
           user: {
             ...state.user,
@@ -1583,6 +1609,26 @@ export const useMarketplaceStore = create<MarketplaceState>()(
     }),
     {
       name: 'yukti-ias-marketplace-v3',
+      partialize: (state) => {
+        const {
+          loginModalOpen: _loginModalOpen,
+          loginRedirectPath: _loginRedirectPath,
+          counsellorModalOpen: _counsellorModalOpen,
+          counsellorBatchTitle: _counsellorBatchTitle,
+          commandPaletteOpen: _commandPaletteOpen,
+          ...persisted
+        } = state;
+        return persisted;
+      },
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...(persistedState as Partial<MarketplaceState>),
+        loginModalOpen: false,
+        loginRedirectPath: null,
+        counsellorModalOpen: false,
+        counsellorBatchTitle: null,
+        commandPaletteOpen: false,
+      }),
     }
   )
 );
