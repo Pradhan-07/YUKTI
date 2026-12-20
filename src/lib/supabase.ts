@@ -32,3 +32,21 @@ export function getSupabaseClient(): SupabaseClient | null {
 
   return clientInstance;
 }
+
+export function clearLocalSupabaseStorage(): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const keysToDelete: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith('sb-') && key.includes('-auth-token')) {
+        keysToDelete.push(key);
+      }
+    }
+    for (const key of keysToDelete) {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+}

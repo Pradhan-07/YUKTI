@@ -17,7 +17,7 @@ import type {
   PlannerTask,
   TestAttempt,
 } from '../types';
-import { getSupabaseClient, isSupabaseConfigured } from './supabase';
+import { clearLocalSupabaseStorage, getSupabaseClient, isSupabaseConfigured } from './supabase';
 
 export interface HydratedCatalog {
   educators?: Educator[];
@@ -31,6 +31,7 @@ export interface HydratedCatalog {
 export interface HydratedUserWorkspace {
   role: DemoRole;
   user: {
+    id: string;
     name: string;
     email?: string;
     avatarUrl?: string;
@@ -184,6 +185,15 @@ export async function signInWithSupabaseGoogle(redirectPath = '/study'): Promise
     throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
   }
 
+  // Clear any previous Supabase session locally before starting a new Google OAuth flow
+  // so account switching never falls back to a prior user's cached session.
+  try {
+    await supabase.auth.signOut({ scope: 'local' });
+  } catch {
+    // Best-effort clear
+  }
+  clearLocalSupabaseStorage();
+
   const safePath = redirectPath.startsWith('/') ? redirectPath : '/study';
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
@@ -201,13 +211,15 @@ export async function signInWithSupabaseGoogle(redirectPath = '/study'): Promise
 }
 
 export async function signOutSupabase(): Promise<void> {
+  clearLocalSupabaseStorage();
   const supabase = getSupabaseClient();
   if (!supabase) return;
   try {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'local' });
   } catch {
     // Best-effort sign-out
   }
+  clearLocalSupabaseStorage();
 }
 
 async function getActiveSessionUserId(): Promise<string | null> {
@@ -295,6 +307,7 @@ export async function hydratePublicCatalogFromSupabase(): Promise<HydratedCatalo
 }
 
 export function extractBasicUserFromSession(session: Session): {
+  id: string;
   name: string;
   email?: string;
   avatarUrl?: string;
@@ -313,6 +326,7 @@ export function extractBasicUserFromSession(session: Session): {
     undefined;
 
   return {
+    id: session.user.id,
     name,
     email: session.user.email || undefined,
     avatarUrl,
@@ -399,6 +413,7 @@ export async function hydrateUserWorkspaceFromSupabase(
     return {
       role: (prof.role as DemoRole) || 'student',
       user: {
+        id: uid,
         name: (typeof prof.name === 'string' && prof.name.trim()) || fallback.name,
         email: (typeof prof.email === 'string' && prof.email) || fallback.email,
         avatarUrl: (typeof prof.avatar_url === 'string' && prof.avatar_url) || fallback.avatarUrl,

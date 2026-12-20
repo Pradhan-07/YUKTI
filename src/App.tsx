@@ -335,7 +335,18 @@ function SupabaseBootstrap() {
       });
     };
 
-    void supabase.auth.getSession().then(({ data }) => {
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (error) {
+        pushToast({
+          title: 'Sign-in could not complete',
+          description: error.message,
+        });
+        if (window.location.search.includes('code=')) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        return;
+      }
       if (data.session) {
         syncSession(data.session, true);
       }
@@ -356,7 +367,7 @@ function SupabaseBootstrap() {
       active = false;
       subscription.unsubscribe();
     };
-  }, [applySupabaseCatalog, applySupabaseSession, applySupabaseWorkspace, navigate, signOut]);
+  }, [applySupabaseCatalog, applySupabaseSession, applySupabaseWorkspace, navigate, pushToast, signOut]);
 
   return null;
 }

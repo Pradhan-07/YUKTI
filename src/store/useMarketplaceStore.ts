@@ -61,6 +61,7 @@ import type {
 } from '../types';
 
 export interface DemoUser {
+  id?: string;
   name: string;
   email?: string;
   avatarUrl?: string;
@@ -140,6 +141,7 @@ interface MarketplaceState {
 
   applySupabaseCatalog: (catalog: HydratedCatalog) => void;
   applySupabaseSession: (sessionUser: {
+    id: string;
     name: string;
     email?: string;
     avatarUrl?: string;
@@ -655,18 +657,43 @@ export const useMarketplaceStore = create<MarketplaceState>()(
         })),
 
       applySupabaseSession: (sessionUser) =>
-        set((state) => ({
-          loginModalOpen: false,
-          loginRedirectPath: null,
-          user: {
-            ...state.user,
-            name: sessionUser.name || state.user.name,
-            email: sessionUser.email ?? state.user.email,
-            avatarUrl: sessionUser.avatarUrl ?? state.user.avatarUrl,
-            authProvider: sessionUser.authProvider,
-            signedIn: true,
-          },
-        })),
+        set((state) => {
+          const isDifferentAccount =
+            (state.user.id && state.user.id !== sessionUser.id) ||
+            (state.user.email && sessionUser.email && state.user.email !== sessionUser.email);
+
+          return {
+            loginModalOpen: false,
+            loginRedirectPath: null,
+            ...(isDifferentAccount
+              ? {
+                  role: 'student' as DemoRole,
+                  enrolledBatchIds: [],
+                  wishlistIds: [],
+                  orders: [],
+                  bookedSessions: [],
+                  takenSlotIds: [],
+                  completedLectureIds: [],
+                  bookmarkedLectureIds: [],
+                  lectureNotes: [],
+                  testAttempts: {},
+                  answerSubmissions: [],
+                  plannerTasks: [],
+                  currentAffairsBookmarks: [],
+                  lastOrderId: null,
+                }
+              : {}),
+            user: {
+              ...state.user,
+              id: sessionUser.id,
+              name: sessionUser.name || 'Aspirant',
+              email: sessionUser.email,
+              avatarUrl: sessionUser.avatarUrl,
+              authProvider: sessionUser.authProvider,
+              signedIn: true,
+            },
+          };
+        }),
 
       applySupabaseWorkspace: (workspace) =>
         set((state) => ({
@@ -674,16 +701,10 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           loginRedirectPath: null,
           role: workspace.role,
           user: workspace.user,
-          enrolledBatchIds:
-            workspace.enrolledBatchIds.length > 0
-              ? workspace.enrolledBatchIds
-              : state.enrolledBatchIds,
+          enrolledBatchIds: workspace.enrolledBatchIds,
           wishlistIds: workspace.wishlistIds,
-          orders: workspace.orders.length > 0 ? workspace.orders : state.orders,
-          bookedSessions:
-            workspace.bookedSessions.length > 0
-              ? workspace.bookedSessions
-              : state.bookedSessions,
+          orders: workspace.orders,
+          bookedSessions: workspace.bookedSessions,
           takenSlotIds: workspace.takenSlotIds,
           completedLectureIds: workspace.completedLectureIds,
           bookmarkedLectureIds: workspace.bookmarkedLectureIds,
@@ -691,10 +712,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           doubts: workspace.doubts.length > 0 ? workspace.doubts : state.doubts,
           testAttempts: workspace.testAttempts,
           answerSubmissions: workspace.answerSubmissions,
-          plannerTasks:
-            workspace.plannerTasks.length > 0
-              ? workspace.plannerTasks
-              : state.plannerTasks,
+          plannerTasks: workspace.plannerTasks,
           currentAffairsBookmarks: workspace.currentAffairsBookmarks,
           notifications:
             workspace.notifications.length > 0
@@ -706,24 +724,27 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       setUiLanguage: (uiLanguage) => set({ uiLanguage }),
       dismissCookie: () => set({ cookieDismissed: true }),
 
-      signInWithPhone: ({ phone, role, name, attemptYear, language }) =>
+      signInWithPhone: ({ phone, role, name, attemptYear, language }) => {
+        void signOutSupabase();
         set((state) => ({
           loginModalOpen: false,
           loginRedirectPath: null,
           role: role ?? state.role,
           user: {
             ...state.user,
+            id: undefined,
             email: undefined,
             avatarUrl: undefined,
             googleSub: undefined,
             authProvider: 'phone',
             phone: phone.replace(/\D/g, '').slice(-10) || '9876543210',
-            name: name?.trim() || state.user.name || 'Aarav Sharma (Demo)',
+            name: name?.trim() || 'Aarav Sharma (Demo)',
             attemptYear: attemptYear ?? state.user.attemptYear,
             language: language ?? state.user.language,
             signedIn: true,
           },
-        })),
+        }));
+      },
 
       signInWithGoogle: ({ sub, name, email, avatarUrl, role }) =>
         set((state) => ({
@@ -732,6 +753,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           role: role ?? state.role,
           user: {
             ...state.user,
+            id: undefined,
             name: name.trim() || email.split('@')[0] || 'Aspirant',
             email,
             avatarUrl,
@@ -780,16 +802,41 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       signOut: () => {
         revokeGoogleSession();
         void signOutSupabase();
-        set((state) => ({
+        set({
+          role: 'student',
+          loginModalOpen: false,
+          loginRedirectPath: null,
           user: {
-            ...state.user,
+            id: undefined,
+            name: 'Aarav Sharma (Demo)',
             email: undefined,
             avatarUrl: undefined,
             googleSub: undefined,
             authProvider: undefined,
+            phone: '9876543210',
+            attemptYear: '2027',
+            optionalSubject: 'Sociology',
+            language: 'Hindi+English',
+            hoursPerDay: 6,
             signedIn: false,
+            onboardingDone: true,
           },
-        }));
+          orders: initialOrders,
+          enrolledBatchIds: ['batch-prarambh-2027'],
+          wishlistIds: ['batch-mains-lab'],
+          bookedSessions: initialBookedSessions,
+          takenSlotIds: [],
+          completedLectureIds: ['lec-pol-2'],
+          bookmarkedLectureIds: ['lec-pol-1'],
+          lectureNotes: [],
+          doubts: initialStudyData.doubts,
+          testAttempts: {},
+          answerSubmissions: initialAnswers,
+          plannerTasks: initialPlannerTasks,
+          currentAffairsBookmarks: ['ca-1'],
+          notifications: initialNotifications,
+          lastOrderId: null,
+        });
       },
 
       openLoginModal: (redirectPath = null) =>

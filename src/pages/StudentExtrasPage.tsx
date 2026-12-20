@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Award, Bookmark, CheckCircle2, Copy, HelpCircle, LogOut } from 'lucide-react';
+import { ArrowLeft, Award, Bookmark, CheckCircle2, Copy, HelpCircle, LogOut, RefreshCw } from 'lucide-react';
 import { BatchCard } from '../components/BatchCard';
 import { UserAvatar } from '../components/UserAvatar';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { signInWithSupabaseGoogle } from '../lib/supabaseSync';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 
 export function StudentWishlistPage() {
@@ -54,6 +56,15 @@ export function StudentWishlistPage() {
 }
 
 export function StudentProfilePage() {
+  const user = useMarketplaceStore((s) => s.user);
+  return (
+    <StudentProfileForm
+      key={`${user.id ?? 'local'}-${user.email ?? user.phone}-${user.name}`}
+    />
+  );
+}
+
+function StudentProfileForm() {
   const navigate = useNavigate();
   const user = useMarketplaceStore((s) => s.user);
   const updateUserProfile = useMarketplaceStore((s) => s.updateUserProfile);
@@ -61,6 +72,8 @@ export function StudentProfilePage() {
   const [name, setName] = useState(user.name);
   const [optional, setOptional] = useState(user.optionalSubject);
   const [saved, setSaved] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [switchError, setSwitchError] = useState<string | null>(null);
 
   return (
     <div className="bg-[#f0f2f9] py-8 sm:py-12 min-h-[calc(100vh-72px)]">
@@ -116,6 +129,11 @@ export function StudentProfilePage() {
               <span>Preferences saved</span>
             </p>
           )}
+          {switchError && (
+            <p className="type-ui-md text-[#000000] bg-[#f0f2f9] border border-[#929496] rounded-[4px] p-3">
+              {switchError}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -127,6 +145,29 @@ export function StudentProfilePage() {
             >
               Save changes
             </button>
+            {user.signedIn && isSupabaseConfigured() && (
+              <button
+                type="button"
+                disabled={switching}
+                onClick={async () => {
+                  setSwitchError(null);
+                  setSwitching(true);
+                  try {
+                    signOut();
+                    await signInWithSupabaseGoogle('/study/profile');
+                  } catch (err) {
+                    setSwitching(false);
+                    setSwitchError(
+                      err instanceof Error ? err.message : 'Could not switch account.'
+                    );
+                  }
+                }}
+                className="button-outlined inline-flex items-center gap-2 disabled:opacity-60"
+              >
+                <RefreshCw className={`w-4 h-4 ${switching ? 'animate-spin' : ''}`} aria-hidden="true" />
+                <span>{switching ? 'Switching…' : 'Switch Google account'}</span>
+              </button>
+            )}
             {user.signedIn && (
               <button
                 type="button"
