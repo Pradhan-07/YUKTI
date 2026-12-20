@@ -185,13 +185,8 @@ export async function signInWithSupabaseGoogle(redirectPath = '/study'): Promise
     throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
   }
 
-  // Clear any previous Supabase session locally before starting a new Google OAuth flow
-  // so account switching never falls back to a prior user's cached session.
-  try {
-    await supabase.auth.signOut({ scope: 'local' });
-  } catch {
-    // Best-effort clear
-  }
+  // Clear only prior session tokens synchronously (preserving any new PKCE verifier)
+  // without firing an async SIGNED_OUT event that races with the OAuth redirect.
   clearLocalSupabaseStorage();
 
   const safePath = redirectPath.startsWith('/') ? redirectPath : '/study';

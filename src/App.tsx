@@ -273,6 +273,7 @@ function SupabaseBootstrap() {
   const applySupabaseCatalog = useMarketplaceStore((s) => s.applySupabaseCatalog);
   const applySupabaseSession = useMarketplaceStore((s) => s.applySupabaseSession);
   const applySupabaseWorkspace = useMarketplaceStore((s) => s.applySupabaseWorkspace);
+  const setAuthChecking = useMarketplaceStore((s) => s.setAuthChecking);
   const signOut = useMarketplaceStore((s) => s.signOut);
   const hadOAuthParamsRef = useRef(
     typeof window !== 'undefined' &&
@@ -306,13 +307,20 @@ function SupabaseBootstrap() {
 
     let active = true;
 
+    if (hadOAuthParamsRef.current) {
+      setAuthChecking(true);
+    }
+
     void hydratePublicCatalogFromSupabase().then((catalog) => {
       if (active && catalog) {
         applySupabaseCatalog(catalog);
       }
     });
 
-    const syncSession = (session: Parameters<typeof extractBasicUserFromSession>[0] | null, isSignInEvent = false) => {
+    const syncSession = (
+      session: Parameters<typeof extractBasicUserFromSession>[0] | null,
+      isSignInEvent = false
+    ) => {
       if (!active || !session) return;
       applySupabaseSession(extractBasicUserFromSession(session));
 
@@ -335,22 +343,36 @@ function SupabaseBootstrap() {
       });
     };
 
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        pushToast({
-          title: 'Sign-in could not complete',
-          description: error.message,
-        });
-        if (window.location.search.includes('code=')) {
-          window.history.replaceState({}, document.title, window.location.pathname);
+    void (async () => {
+      try {
+        const initRes = await supabase.auth.initialize();
+        if (!active) return;
+        if (initRes.error) {
+          pushToast({
+            title: 'Google sign-in failed',
+            description: initRes.error.message,
+          });
+          if (window.location.search.includes('code=')) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+          return;
         }
-        return;
+        const { data, error } = await supabase.auth.getSession();
+        if (!active) return;
+        if (error) {
+          pushToast({
+            title: 'Sign-in could not complete',
+            description: error.message,
+          });
+          return;
+        }
+        if (data.session) {
+          syncSession(data.session, true);
+        }
+      } finally {
+        setAuthChecking(false);
       }
-      if (data.session) {
-        syncSession(data.session, true);
-      }
-    });
+    })();
 
     const {
       data: { subscription },
@@ -367,7 +389,15 @@ function SupabaseBootstrap() {
       active = false;
       subscription.unsubscribe();
     };
-  }, [applySupabaseCatalog, applySupabaseSession, applySupabaseWorkspace, navigate, pushToast, signOut]);
+  }, [
+    applySupabaseCatalog,
+    applySupabaseSession,
+    applySupabaseWorkspace,
+    navigate,
+    pushToast,
+    setAuthChecking,
+    signOut,
+  ]);
 
   return null;
 }

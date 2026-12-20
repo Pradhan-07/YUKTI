@@ -95,29 +95,31 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
             {uiLanguage}
           </button>
 
-          <NotificationBell />
-
-          <Link
-            to="/study/profile"
-            aria-label="Student profile and settings"
-            className="inline-flex items-center justify-center rounded-full"
-          >
-            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
-          </Link>
-
           {user.signedIn ? (
-            <button
-              type="button"
-              onClick={() => {
-                signOut();
-                navigate('/');
-              }}
-              aria-label="Sign out"
-              className="button-nav-pill-outlined inline-flex items-center gap-1.5 !px-3.5 !min-h-[40px] cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Sign out</span>
-            </button>
+            <>
+              <NotificationBell />
+
+              <Link
+                to="/study/profile"
+                aria-label="Student profile and settings"
+                className="inline-flex items-center justify-center rounded-full"
+              >
+                <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  navigate('/');
+                }}
+                aria-label="Sign out"
+                className="button-nav-pill-outlined inline-flex items-center gap-1.5 !px-3.5 !min-h-[40px] cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Sign out</span>
+              </button>
+            </>
           ) : (
             <Link
               to="/login"

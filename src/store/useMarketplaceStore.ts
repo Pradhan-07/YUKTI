@@ -138,7 +138,9 @@ interface MarketplaceState {
   counsellorModalOpen: boolean;
   counsellorBatchTitle: string | null;
   commandPaletteOpen: boolean;
+  authChecking: boolean;
 
+  setAuthChecking: (checking: boolean) => void;
   applySupabaseCatalog: (catalog: HydratedCatalog) => void;
   applySupabaseSession: (sessionUser: {
     id: string;
@@ -558,7 +560,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
     (set, get) => ({
       role: 'student',
       user: {
-        name: 'Aarav Sharma (Demo)',
+        name: 'Guest',
         phone: '9876543210',
         attemptYear: '2027',
         optionalSubject: 'Sociology',
@@ -572,40 +574,32 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       educators: initialEducators.map((e) => ({ ...e, status: 'approved', commissionPercent: 15 })),
       batches: [...initialBatches, seedPendingBatch],
       mentors: [...initialMentors, seedPendingMentor],
-      orders: initialOrders,
+      orders: [],
       coupons: siteContent.coupons.map((c) => ({ ...c, usageCount: 42, scope: 'global' })),
       cart: [],
       selectedAddonIds: [],
       appliedCoupon: null,
       lastOrderId: null,
 
-      enrolledBatchIds: ['batch-prarambh-2027'],
-      wishlistIds: ['batch-mains-lab'],
-      recentlyViewedIds: ['batch-prarambh-2027', 'batch-prelims-sureshot'],
-      completedLectureIds: ['lec-pol-2'],
-      bookmarkedLectureIds: ['lec-pol-1'],
-      lectureNotes: [
-        {
-          id: 'note-seed-1',
-          lectureId: 'lec-pol-1',
-          timestamp: '14:20',
-          text: 'Regulating Act 1773 created Governor-General of Bengal with 4-member Executive Council.',
-          createdAt: '2026-12-16T08:20:00Z',
-        },
-      ],
+      enrolledBatchIds: [],
+      wishlistIds: [],
+      recentlyViewedIds: [],
+      completedLectureIds: [],
+      bookmarkedLectureIds: [],
+      lectureNotes: [],
       doubts: initialStudyData.doubts,
       testAttempts: {},
-      answerSubmissions: initialAnswers,
-      currentAffairsBookmarks: ['ca-1'],
+      answerSubmissions: [],
+      currentAffairsBookmarks: [],
       plannerConfig: {
         subjects: ['Indian Polity', 'Indian Economy', 'Modern History'],
         hoursPerDay: 6,
         examDate: '2027-05-23',
         streakDays: 5,
       },
-      plannerTasks: initialPlannerTasks,
+      plannerTasks: [],
 
-      bookedSessions: initialBookedSessions,
+      bookedSessions: [],
       takenSlotIds: [],
       counsellorRequests: [],
 
@@ -645,6 +639,9 @@ export const useMarketplaceStore = create<MarketplaceState>()(
       counsellorModalOpen: false,
       counsellorBatchTitle: null,
       commandPaletteOpen: false,
+      authChecking: false,
+
+      setAuthChecking: (authChecking) => set({ authChecking }),
 
       applySupabaseCatalog: (catalog) =>
         set((state) => ({
@@ -730,6 +727,26 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           loginModalOpen: false,
           loginRedirectPath: null,
           role: role ?? state.role,
+          enrolledBatchIds:
+            state.user.authProvider === 'google' || state.enrolledBatchIds.length === 0
+              ? ['batch-prarambh-2027']
+              : state.enrolledBatchIds,
+          wishlistIds:
+            state.user.authProvider === 'google' || state.wishlistIds.length === 0
+              ? ['batch-mains-lab']
+              : state.wishlistIds,
+          orders:
+            state.user.authProvider === 'google' || state.orders.length === 0
+              ? initialOrders
+              : state.orders,
+          bookedSessions:
+            state.user.authProvider === 'google' || state.bookedSessions.length === 0
+              ? initialBookedSessions
+              : state.bookedSessions,
+          plannerTasks:
+            state.user.authProvider === 'google' || state.plannerTasks.length === 0
+              ? initialPlannerTasks
+              : state.plannerTasks,
           user: {
             ...state.user,
             id: undefined,
@@ -808,7 +825,7 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           loginRedirectPath: null,
           user: {
             id: undefined,
-            name: 'Aarav Sharma (Demo)',
+            name: 'Guest',
             email: undefined,
             avatarUrl: undefined,
             googleSub: undefined,
@@ -821,20 +838,20 @@ export const useMarketplaceStore = create<MarketplaceState>()(
             signedIn: false,
             onboardingDone: true,
           },
-          orders: initialOrders,
-          enrolledBatchIds: ['batch-prarambh-2027'],
-          wishlistIds: ['batch-mains-lab'],
-          bookedSessions: initialBookedSessions,
+          orders: [],
+          enrolledBatchIds: [],
+          wishlistIds: [],
+          bookedSessions: [],
           takenSlotIds: [],
-          completedLectureIds: ['lec-pol-2'],
-          bookmarkedLectureIds: ['lec-pol-1'],
+          completedLectureIds: [],
+          bookmarkedLectureIds: [],
           lectureNotes: [],
           doubts: initialStudyData.doubts,
           testAttempts: {},
-          answerSubmissions: initialAnswers,
-          plannerTasks: initialPlannerTasks,
-          currentAffairsBookmarks: ['ca-1'],
-          notifications: initialNotifications,
+          answerSubmissions: [],
+          plannerTasks: [],
+          currentAffairsBookmarks: [],
+          notifications: [],
           lastOrderId: null,
         });
       },
@@ -1663,19 +1680,43 @@ export const useMarketplaceStore = create<MarketplaceState>()(
           counsellorModalOpen: _counsellorModalOpen,
           counsellorBatchTitle: _counsellorBatchTitle,
           commandPaletteOpen: _commandPaletteOpen,
+          authChecking: _authChecking,
           ...persisted
         } = state;
         return persisted;
       },
-      merge: (persistedState, currentState) => ({
-        ...currentState,
-        ...(persistedState as Partial<MarketplaceState>),
-        loginModalOpen: false,
-        loginRedirectPath: null,
-        counsellorModalOpen: false,
-        counsellorBatchTitle: null,
-        commandPaletteOpen: false,
-      }),
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<MarketplaceState> | undefined;
+        const isSignedIn = Boolean(persisted?.user?.signedIn);
+        return {
+          ...currentState,
+          ...persisted,
+          ...(isSignedIn
+            ? {}
+            : {
+                role: 'student' as DemoRole,
+                user: currentState.user,
+                orders: [],
+                enrolledBatchIds: [],
+                wishlistIds: [],
+                bookedSessions: [],
+                takenSlotIds: [],
+                completedLectureIds: [],
+                bookmarkedLectureIds: [],
+                lectureNotes: [],
+                testAttempts: {},
+                answerSubmissions: [],
+                plannerTasks: [],
+                currentAffairsBookmarks: [],
+              }),
+          loginModalOpen: false,
+          loginRedirectPath: null,
+          counsellorModalOpen: false,
+          counsellorBatchTitle: null,
+          commandPaletteOpen: false,
+          authChecking: false,
+        };
+      },
     }
   )
 );

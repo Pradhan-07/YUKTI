@@ -22,12 +22,14 @@ import {
   SubtleReveal,
 } from '../components/MotionPrimitives';
 import { PhotoCard } from '../components/PhotoCard';
+import { BrandSpinner } from '../components/YuktiLogo';
 import { initialExtraData } from '../data';
 import { getLecturesForBatch } from '../lib/studyHelpers';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 
 export function StudyHomePage() {
   const user = useMarketplaceStore((s) => s.user);
+  const authChecking = useMarketplaceStore((s) => s.authChecking);
   const batches = useMarketplaceStore((s) => s.batches);
   const enrolledBatchIds = useMarketplaceStore((s) => s.enrolledBatchIds);
   const wishlistIds = useMarketplaceStore((s) => s.wishlistIds);
@@ -36,6 +38,7 @@ export function StudyHomePage() {
   const plannerTasks = useMarketplaceStore((s) => s.plannerTasks);
   const bookedSessions = useMarketplaceStore((s) => s.bookedSessions);
   const openLoginModal = useMarketplaceStore((s) => s.openLoginModal);
+  const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
 
   const enrolledBatches = useMemo(
     () => batches.filter((b) => enrolledBatchIds.includes(b.id)),
@@ -86,6 +89,89 @@ export function StudyHomePage() {
   const todayCA = initialExtraData.currentAffairs[0];
   const plannerDone = plannerTasks.filter((t) => t.done).length;
 
+  if (authChecking) {
+    return (
+      <div className="bg-[#f0f2f9] min-h-[calc(100vh-64px)] flex flex-col items-center justify-center gap-3 p-6">
+        <BrandSpinner />
+        <p className="type-ui-md text-[#545d68]">Signing you in…</p>
+      </div>
+    );
+  }
+
+  if (!user.signedIn) {
+    return (
+      <div className="bg-[#f0f2f9] min-h-[calc(100vh-64px)]">
+        <section className="bg-[#60cdff] text-[#000000] py-12 sm:py-16 border-b border-[#cccccc]">
+          <div className="container-page max-w-[920px] space-y-5">
+            <span className="inline-block px-2.5 py-1 rounded-[6px] bg-[#000000] text-[#ffffff] type-ui-small">
+              Study Workspace
+            </span>
+            <h1 className="type-heading-xl text-[#000000]">
+              Sign in to view your personalized workspace
+            </h1>
+            <p className="type-body-lg text-[#000000] max-w-[640px]">
+              Log in with Google or mobile OTP to access your enrolled batches, live classes, timestamped notes, and study planner.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => openLoginModal('/study')}
+                className="button-primary"
+              >
+                Sign in / Continue with Google
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  signInWithPhone({
+                    phone: '9876543210',
+                    role: 'student',
+                    name: 'Aarav Sharma (Demo)',
+                  })
+                }
+                className="button-outlined"
+              >
+                Preview demo student
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {recommendedBatches.length > 0 && (
+          <div className="container-page py-10 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="type-heading-md text-[#000000]">Popular batches</h2>
+              <Link to="/batches" className="type-link-label text-[#000000] hover:underline">
+                Browse catalog →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {recommendedBatches.map((b) => (
+                <div
+                  key={b.id}
+                  className="rounded-[16px] border border-[#cccccc] p-5 bg-[#ffffff] flex items-center justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <span className="type-caption text-[#545d68]">{b.categoryTag} • {b.language}</span>
+                    <p className="type-body-strong text-[#000000] truncate">{b.title}</p>
+                    <Link to={`/batches/${b.slug}`} className="type-caption text-[#000000] underline font-bold">
+                      View batch →
+                    </Link>
+                  </div>
+                  <img
+                    src={b.thumbnail400 || b.image}
+                    alt={b.title}
+                    className="w-16 h-12 rounded-[6px] object-cover shrink-0"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#f0f2f9] min-h-[calc(100vh-64px)]">
       {/* SKY WELCOME BAND */}
@@ -99,9 +185,14 @@ export function StudyHomePage() {
               <span className="px-2.5 py-1 rounded-[6px] bg-[#ffffff] text-[#000000] type-ui-small border border-[#000000]">
                 UPSC {user.attemptYear} • {user.optionalSubject}
               </span>
+              {user.email && (
+                <span className="px-2.5 py-1 rounded-[6px] bg-[#ffffff] text-[#000000] type-ui-small border border-[#000000]">
+                  {user.email}
+                </span>
+              )}
             </div>
             <h1 className="type-heading-lg text-[#000000]">
-              {user.signedIn ? `Welcome back, ${user.name.split(' ')[0]}` : 'Student Study Workspace'}
+              Welcome back, {user.name.split(' ')[0]}
             </h1>
             <p className="type-body-md text-[#000000]">
               {plannerDone} of {plannerTasks.length} daily tasks done • {enrolledBatches.length} active batches
@@ -109,15 +200,9 @@ export function StudyHomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {!user.signedIn && (
-              <button
-                type="button"
-                onClick={() => openLoginModal('/study')}
-                className="button-outlined"
-              >
-                Sign in
-              </button>
-            )}
+            <Link to="/study/profile" className="button-outlined">
+              Account &amp; preferences
+            </Link>
             {resumeTarget && (
               <Link
                 to={`/study/${resumeTarget.batch.id}/watch/${resumeTarget.lecture.id}`}
@@ -166,7 +251,20 @@ export function StudyHomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {todaysClasses.map((cls) => (
+            {todaysClasses.length === 0 ? (
+              <div className="md:col-span-2 rounded-[16px] border border-[#cccccc] bg-[#ffffff] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="type-body-strong text-[#000000]">No classes scheduled today</p>
+                  <p className="type-ui-md text-[#545d68]">
+                    Explore batches to enroll in live classes or open your daily study planner.
+                  </p>
+                </div>
+                <Link to="/batches" className="button-outlined shrink-0">
+                  Browse batches
+                </Link>
+              </div>
+            ) : (
+              todaysClasses.map((cls) => (
               <div
                 key={cls.lectureId}
                 className="rounded-[16px] border border-[#cccccc] bg-[#ffffff] p-6 flex flex-col justify-between gap-4"
@@ -201,7 +299,8 @@ export function StudyHomePage() {
                   </Link>
                 </div>
               </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
 
@@ -214,7 +313,23 @@ export function StudyHomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {enrolledBatches.length === 0 ? (
+            <div className="rounded-[16px] border border-[#cccccc] bg-[#ffffff] p-8 text-center space-y-3">
+              <p className="type-heading-md text-[#000000]">No enrolled batches yet</p>
+              <p className="type-body-md text-[#545d68] max-w-md mx-auto">
+                Your account is active. Pick a UPSC GS, Prelims, Mains, or Optional cohort to start learning.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Link to="/batches" className="button-primary">
+                  Explore batches
+                </Link>
+                <Link to="/mentorship" className="button-outlined">
+                  Explore 1-on-1 mentorship
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {enrolledBatches.map((batch, idx) => {
               const lectures = getLecturesForBatch(batch);
               const done = lectures.filter((l) => completedLectureIds.includes(l.id)).length;
@@ -265,7 +380,8 @@ export function StudyHomePage() {
                 </SubtleReveal>
               );
             })}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* SNAPSHOT ROW: PLANNER, MENTOR SESSION, CURRENT AFFAIRS */}

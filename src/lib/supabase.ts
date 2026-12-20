@@ -39,7 +39,12 @@ export function clearLocalSupabaseStorage(): void {
     const keysToDelete: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const key = window.localStorage.key(i);
-      if (key && key.startsWith('sb-') && key.includes('-auth-token')) {
+      if (
+        key &&
+        key.startsWith('sb-') &&
+        !key.endsWith('-code-verifier') &&
+        (key.endsWith('-auth-token') || key.endsWith('-auth-token-user'))
+      ) {
         keysToDelete.push(key);
       }
     }
