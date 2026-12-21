@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { m, useReducedMotion } from 'framer-motion';
-import { PhoneCall } from 'lucide-react';
+import { AlertCircle, PhoneCall, X } from 'lucide-react';
 import { MOTION_DURATIONS, MOTION_EASINGS } from '../lib/motion';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 import { CounsellorModal } from './CounsellorModal';
@@ -20,6 +20,8 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
   const openCounsellorModal = useMarketplaceStore((s) => s.openCounsellorModal);
+  const authError = useMarketplaceStore((s) => s.authError);
+  const setAuthError = useMarketplaceStore((s) => s.setAuthError);
 
   const shouldReduceMotion = useReducedMotion();
   const isConsoleRoute = pathname.startsWith('/educator') || pathname.startsWith('/admin');
@@ -58,6 +60,27 @@ export function Layout({ children }: LayoutProps) {
     <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#000000] overflow-x-clip">
       <Navbar />
       <TopScrollProgressBar />
+      {authError && !pathname.startsWith('/study') && pathname !== '/login' && (
+        <div
+          role="alert"
+          className="bg-[#f0f2f9] border-b border-[#cccccc] px-4 py-3 text-[#000000] type-ui-md"
+        >
+          <div className="container-page flex items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{authError}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAuthError(null)}
+              aria-label="Dismiss sign-in error"
+              className="p-1 rounded-[4px] hover:bg-[#ffffff] cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
       <main className="flex-1 min-w-0">
         {children}
       </main>

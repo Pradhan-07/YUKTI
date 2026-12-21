@@ -26,7 +26,6 @@ export function OtpLoginFlow({
   const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
   const signInWithGoogle = useMarketplaceStore((s) => s.signInWithGoogle);
   const completeOnboarding = useMarketplaceStore((s) => s.completeOnboarding);
-  const closeLoginModal = useMarketplaceStore((s) => s.closeLoginModal);
   const setAuthError = useMarketplaceStore((s) => s.setAuthError);
 
   const [step, setStepState] = useState<'phone' | 'otp' | 'onboarding'>('phone');
@@ -172,7 +171,6 @@ export function OtpLoginFlow({
               : isNewUserSim
                 ? '/study/onboarding'
                 : '/study');
-        closeLoginModal();
         await signInWithSupabaseGoogle(target);
         return;
       }
