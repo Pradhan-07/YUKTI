@@ -76,7 +76,7 @@ export function FreeResourcesPage() {
   const completedCount = Object.values(checkedSyllabus).filter(Boolean).length;
 
   const handleDownloadNote = (title: string) => {
-    if (!user) {
+    if (!user.signedIn) {
       openLoginModal('/free');
       return;
     }
@@ -203,7 +203,7 @@ export function FreeResourcesPage() {
           <div className="rounded-[16px] border border-[#cccccc] bg-[#ffffff] p-6 space-y-4">
             <h2 className="type-heading-md text-[#000000]">Downloadable notes</h2>
             <p className="type-caption text-[#545d68]">
-              {user ? 'Signed in — instant PDF access.' : 'Sign in with mobile OTP to unlock free PDFs.'}
+              {user.signedIn ? 'Signed in — instant PDF access.' : 'Sign in with Google to unlock free PDFs.'}
             </p>
             <div className="space-y-3">
               {NOTES.map((note) => (
@@ -217,8 +217,8 @@ export function FreeResourcesPage() {
                     onClick={() => handleDownloadNote(note.title)}
                     className="btn-capsule shrink-0"
                   >
-                    {user ? <Download className="w-4 h-4" aria-hidden="true" /> : <Lock className="w-4 h-4" aria-hidden="true" />}
-                    {user ? 'PDF' : 'Unlock'}
+                    {user.signedIn ? <Download className="w-4 h-4" aria-hidden="true" /> : <Lock className="w-4 h-4" aria-hidden="true" />}
+                    {user.signedIn ? 'PDF' : 'Unlock'}
                   </button>
                 </div>
               ))}

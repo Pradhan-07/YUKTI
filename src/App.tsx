@@ -298,6 +298,7 @@ function SupabaseBootstrap() {
         title: 'Google sign-in failed',
         description: oauthErr,
         durationMs: 8000,
+        variant: 'error',
       });
       window.history.replaceState({}, document.title, window.location.pathname);
     }
@@ -356,6 +357,7 @@ function SupabaseBootstrap() {
             title: 'Google sign-in failed',
             description: initRes.error.message,
             durationMs: 8000,
+            variant: 'error',
           });
           if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
             window.history.replaceState({}, document.title, window.location.pathname);
@@ -370,6 +372,7 @@ function SupabaseBootstrap() {
             title: 'Sign-in could not complete',
             description: error.message,
             durationMs: 8000,
+            variant: 'error',
           });
           return;
         }

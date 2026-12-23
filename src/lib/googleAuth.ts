@@ -32,6 +32,25 @@ interface GoogleAccountsNamespace {
     revoke: (token: string, done?: () => void) => void;
   };
   id?: {
+    initialize: (config: {
+      client_id: string;
+      callback: (response: { credential?: string; select_by?: string }) => void;
+      nonce?: string;
+      auto_select?: boolean;
+      use_fedcm_for_prompt?: boolean;
+      use_fedcm_for_button?: boolean;
+    }) => void;
+    renderButton: (
+      parent: HTMLElement,
+      options: {
+        theme?: 'outline' | 'filled_blue' | 'filled_black';
+        size?: 'large' | 'medium' | 'small';
+        text?: 'signin_with' | 'signup_with' | 'continue_with' | 'signin';
+        shape?: 'rectangular' | 'pill' | 'circle' | 'square';
+        width?: number;
+        logo_alignment?: 'left' | 'center';
+      }
+    ) => void;
     disableAutoSelect: () => void;
   };
 }
@@ -122,6 +141,35 @@ function loadGoogleIdentityScript(): Promise<void> {
   });
 
   return gsiLoadPromise;
+}
+
+export async function ensureGoogleIdentityLoaded(): Promise<void> {
+  await loadGoogleIdentityScript();
+  if (!window.google?.accounts?.id) {
+    throw new Error('Google Identity Services loaded, but Sign-In client is unavailable.');
+  }
+}
+
+export async function createGoogleNoncePair(): Promise<{
+  rawNonce: string;
+  hashedNonce: string;
+}> {
+  if (typeof window === 'undefined' || !window.crypto?.getRandomValues || !window.crypto?.subtle) {
+    throw new Error(
+      'Web Crypto API is unavailable in this context. Open the site over HTTPS or http://localhost.'
+    );
+  }
+  const bytes = new Uint8Array(32);
+  window.crypto.getRandomValues(bytes);
+  const rawNonce = Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  const encoded = new TextEncoder().encode(rawNonce);
+  const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+  const hashedNonce = Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return { rawNonce, hashedNonce };
 }
 
 export async function signInWithGooglePopup(): Promise<GoogleUserProfile> {

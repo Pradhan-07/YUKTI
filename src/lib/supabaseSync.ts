@@ -205,6 +205,30 @@ export async function signInWithSupabaseGoogle(redirectPath = '/study'): Promise
   }
 }
 
+export async function signInWithSupabaseGoogleToken(
+  idToken: string,
+  rawNonce: string
+): Promise<Session> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+  }
+
+  clearLocalSupabaseStorage();
+
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: 'google',
+    token: idToken,
+    nonce: rawNonce,
+  });
+
+  if (error || !data.session) {
+    throw new Error(error?.message || 'Unable to verify Google account with Supabase.');
+  }
+
+  return data.session;
+}
+
 export async function signOutSupabase(): Promise<void> {
   clearLocalSupabaseStorage();
   const supabase = getSupabaseClient();

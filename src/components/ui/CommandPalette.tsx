@@ -8,7 +8,7 @@ const STATIC_COMMANDS = [
   { label: 'Explore Batches', group: 'Public', to: '/batches' },
   { label: 'Compare Batches', group: 'Public', to: '/compare' },
   { label: 'Mentorship Directory', group: 'Public', to: '/mentorship' },
-  { label: 'Login (Mobile + OTP)', group: 'Public', to: '/login' },
+  { label: 'Login (Google Sign-In)', group: 'Public', to: '/login' },
   { label: 'Student Study Dashboard', group: 'Student', to: '/study' },
   { label: 'Daily Study Planner', group: 'Student', to: '/study/planner' },
   { label: 'Doubt Board', group: 'Student', to: '/study/doubts' },

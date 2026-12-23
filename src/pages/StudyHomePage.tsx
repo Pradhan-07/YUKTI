@@ -22,6 +22,7 @@ import {
   AnimatedProgressRing,
   SubtleReveal,
 } from '../components/MotionPrimitives';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { PhotoCard } from '../components/PhotoCard';
 import { BrandSpinner } from '../components/YuktiLogo';
 import { initialExtraData } from '../data';
@@ -39,7 +40,6 @@ export function StudyHomePage() {
   const plannerConfig = useMarketplaceStore((s) => s.plannerConfig);
   const plannerTasks = useMarketplaceStore((s) => s.plannerTasks);
   const bookedSessions = useMarketplaceStore((s) => s.bookedSessions);
-  const openLoginModal = useMarketplaceStore((s) => s.openLoginModal);
   const signInWithPhone = useMarketplaceStore((s) => s.signInWithPhone);
 
   const enrolledBatches = useMemo(
@@ -112,7 +112,7 @@ export function StudyHomePage() {
               Sign in to view your personalized workspace
             </h1>
             <p className="type-body-lg text-[#000000] max-w-[640px]">
-              Log in with Google or mobile OTP to access your enrolled batches, live classes, timestamped notes, and study planner.
+              Sign in with Google to access your enrolled batches, live classes, timestamped notes, and study planner.
             </p>
             {authError && (
               <div
@@ -123,14 +123,8 @@ export function StudyHomePage() {
                 <span>{authError}</span>
               </div>
             )}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => openLoginModal('/study')}
-                className="button-primary"
-              >
-                Sign in / Continue with Google
-              </button>
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3 pt-1">
+              <GoogleSignInButton redirectPath="/study" tone="sky" />
               <button
                 type="button"
                 onClick={() =>
@@ -140,7 +134,7 @@ export function StudyHomePage() {
                     name: 'Aarav Sharma (Demo)',
                   })
                 }
-                className="button-outlined"
+                className="button-outlined shrink-0"
               >
                 Preview demo student
               </button>

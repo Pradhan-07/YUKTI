@@ -3,8 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Award, Bookmark, CheckCircle2, Copy, HelpCircle, LogOut, RefreshCw } from 'lucide-react';
 import { BatchCard } from '../components/BatchCard';
 import { UserAvatar } from '../components/UserAvatar';
-import { isSupabaseConfigured } from '../lib/supabase';
-import { signInWithSupabaseGoogle } from '../lib/supabaseSync';
 import { useMarketplaceStore } from '../store/useMarketplaceStore';
 
 export function StudentWishlistPage() {
@@ -68,12 +66,11 @@ function StudentProfileForm() {
   const navigate = useNavigate();
   const user = useMarketplaceStore((s) => s.user);
   const updateUserProfile = useMarketplaceStore((s) => s.updateUserProfile);
+  const openLoginModal = useMarketplaceStore((s) => s.openLoginModal);
   const signOut = useMarketplaceStore((s) => s.signOut);
   const [name, setName] = useState(user.name);
   const [optional, setOptional] = useState(user.optionalSubject);
   const [saved, setSaved] = useState(false);
-  const [switching, setSwitching] = useState(false);
-  const [switchError, setSwitchError] = useState<string | null>(null);
 
   return (
     <div className="bg-[#f0f2f9] py-8 sm:py-12 min-h-[calc(100vh-72px)]">
@@ -129,11 +126,6 @@ function StudentProfileForm() {
               <span>Preferences saved</span>
             </p>
           )}
-          {switchError && (
-            <p className="type-ui-md text-[#000000] bg-[#f0f2f9] border border-[#929496] rounded-[4px] p-3">
-              {switchError}
-            </p>
-          )}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -145,27 +137,17 @@ function StudentProfileForm() {
             >
               Save changes
             </button>
-            {user.signedIn && isSupabaseConfigured() && (
+            {user.signedIn && (
               <button
                 type="button"
-                disabled={switching}
-                onClick={async () => {
-                  setSwitchError(null);
-                  setSwitching(true);
-                  try {
-                    signOut();
-                    await signInWithSupabaseGoogle('/study/profile');
-                  } catch (err) {
-                    setSwitching(false);
-                    setSwitchError(
-                      err instanceof Error ? err.message : 'Could not switch account.'
-                    );
-                  }
+                onClick={() => {
+                  signOut();
+                  openLoginModal('/study/profile');
                 }}
-                className="button-outlined inline-flex items-center gap-2 disabled:opacity-60"
+                className="button-outlined inline-flex items-center gap-2"
               >
-                <RefreshCw className={`w-4 h-4 ${switching ? 'animate-spin' : ''}`} aria-hidden="true" />
-                <span>{switching ? 'Switching…' : 'Switch Google account'}</span>
+                <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                <span>Switch Google account</span>
               </button>
             )}
             {user.signedIn && (

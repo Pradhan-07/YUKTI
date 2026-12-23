@@ -191,7 +191,7 @@ export function CheckoutPage() {
                   {sessionExpiredSim ? 'Session expired (demo test)' : 'Sign in required to link batch access'}
                 </p>
                 <p className="type-caption text-[#545d68]">
-                  Sign in with Google or verify your +91 mobile number via 6-digit OTP before completing payment.
+                  Sign in with Google before completing payment and unlocking batch access.
                 </p>
               </div>
             </div>

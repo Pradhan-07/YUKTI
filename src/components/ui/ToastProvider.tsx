@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { MOTION_DURATIONS, MOTION_EASINGS } from '../../lib/motion';
 import { ToastContext } from '../../lib/toastContext';
 import type { ToastItem } from '../../lib/toastContext';
@@ -50,7 +50,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#000000] shrink-0 mt-0.5" aria-hidden="true" />
+                    {t.variant === 'error' ? (
+                      <AlertCircle className="w-4 h-4 text-[#000000] shrink-0 mt-0.5" aria-hidden="true" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4 text-[#000000] shrink-0 mt-0.5" aria-hidden="true" />
+                    )}
                     <div className="min-w-0">
                       <p className="type-ui-md font-bold text-[#000000]">{t.title}</p>
                       {t.description && (

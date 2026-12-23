@@ -5,6 +5,7 @@ export interface ToastItem {
   title: string;
   description?: string;
   durationMs?: number;
+  variant?: 'success' | 'error';
 }
 
 interface ToastContextValue {
