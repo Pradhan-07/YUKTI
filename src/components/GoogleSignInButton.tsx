@@ -45,7 +45,7 @@ export function GoogleSignInButton({
   const nonceRef = useRef<{ rawNonce: string; hashedNonce: string } | null>(null);
   const [renderAttempt, setRenderAttempt] = useState(0);
   const [gsiReady, setGsiReady] = useState(false);
-  const [gsiLoadFailed, setGsiLoadFailed] = useState(false);
+  const [gsiError, setGsiError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
   const [redirectLoading, setRedirectLoading] = useState(false);
 
@@ -89,8 +89,7 @@ export function GoogleSignInButton({
           client_id: clientId,
           nonce: noncePair.hashedNonce,
           auto_select: false,
-          use_fedcm_for_prompt: false,
-          use_fedcm_for_button: false,
+          use_fedcm_for_button: true,
           callback: async (response) => {
             if (!response.credential) {
               const msg = 'Google did not return an ID token. Please try again.';
@@ -143,10 +142,15 @@ export function GoogleSignInButton({
           logo_alignment: 'left',
         });
         setGsiReady(true);
-        setGsiLoadFailed(false);
-      } catch {
+        setGsiError(null);
+      } catch (err) {
         if (!cancelled) {
-          setGsiLoadFailed(true);
+          const msg =
+            err instanceof Error
+              ? err.message
+              : 'Could not initialize Google Sign-In script.';
+          setGsiError(msg);
+          onErrorRef.current?.(msg);
         }
       }
     })();
@@ -186,14 +190,20 @@ export function GoogleSignInButton({
     }
   };
 
-  if (!useDirectGsi || gsiLoadFailed) {
+  if (!useDirectGsi || gsiError) {
     return (
-      <button
-        type="button"
-        onClick={handleFallbackClick}
-        disabled={redirectLoading}
-        className="button-primary w-full max-w-[380px] inline-flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
-      >
+      <div className="space-y-2 w-full max-w-[380px]">
+        {gsiError && (
+          <p className="type-caption text-[#000000] bg-[#f0f2f9] border border-[#929496] rounded-[4px] p-2.5">
+            {gsiError}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={handleFallbackClick}
+          disabled={redirectLoading}
+          className="button-primary w-full inline-flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
         {redirectLoading ? (
           <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
         ) : (
@@ -218,6 +228,7 @@ export function GoogleSignInButton({
         )}
         <span>{redirectLoading ? 'Connecting to Google…' : 'Continue with Google'}</span>
       </button>
+      </div>
     );
   }
 

@@ -86,7 +86,7 @@ function loadGoogleIdentityScript(): Promise<void> {
     return Promise.reject(new Error('Google Sign-In is only available in the browser.'));
   }
 
-  if (window.google?.accounts?.oauth2) {
+  if (window.google?.accounts?.id && window.google?.accounts?.oauth2) {
     return Promise.resolve();
   }
 
@@ -106,7 +106,7 @@ function loadGoogleIdentityScript(): Promise<void> {
 
     const finishSuccess = () => {
       window.clearTimeout(timeoutId);
-      if (window.google?.accounts?.oauth2) {
+      if (window.google?.accounts?.id || window.google?.accounts?.oauth2) {
         resolve();
       } else {
         gsiLoadPromise = null;
@@ -126,6 +126,10 @@ function loadGoogleIdentityScript(): Promise<void> {
     };
 
     if (existing) {
+      if (existing.dataset.loaded === '1') {
+        finishSuccess();
+        return;
+      }
       existing.addEventListener('load', finishSuccess, { once: true });
       existing.addEventListener('error', () => finishError(existing), { once: true });
       return;
@@ -135,7 +139,10 @@ function loadGoogleIdentityScript(): Promise<void> {
     script.src = GSI_SCRIPT_SRC;
     script.async = true;
     script.defer = true;
-    script.onload = finishSuccess;
+    script.onload = () => {
+      script.dataset.loaded = '1';
+      finishSuccess();
+    };
     script.onerror = () => finishError(script);
     document.head.appendChild(script);
   });
